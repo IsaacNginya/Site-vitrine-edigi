@@ -18,7 +18,7 @@ Mise à jour par Marc (chef de projet) après chaque `/revue-livrable`.
 | **Phase 0 : Cadrage (16→22/12)** ||||||||
 | V01 | Créer le projet Astro (squelette, structure de dossiers, `tokens.css` vide) | frontend | P1 | — | 0,5 j | `npm run build` OK | À faire |
 | V02 | Guide pour créer les comptes GitHub et Cloudflare, `.gitignore`, `_headers` ; relier le dépôt à Cloudflare Pages | devops | P1 | V01 | 0,5 j | `docs/guides/publication.md`, squelette en ligne | À faire |
-| V03 | Arborescence, mots-clés FR/EN, plan de suivi, liens UTM | contenu-marketing | P1 | — | 1 j | `docs/arborescence.md`, `docs/plan-suivi.md` | À faire |
+| V03 | Arborescence, mots-clés FR/EN, plan de suivi, liens UTM | contenu-marketing | P1 | — | 1 j | `docs/arborescence.md`, `docs/plan-suivi.md` | Validé |
 | V04 | Inventaire des contenus : ce qui existe (`docs/source-plateforme/`) et ce qu'Isaac doit fournir | contenu-marketing | P1 | — | 0,5 j | `docs/contenus-a-fournir.md` | À faire |
 | V05 | Design system repris de la plateforme | design-uiux | P1 | V01 | 0,5 j | `src/styles/tokens.css` | À faire |
 | **Phase 1 : Maquettes (→23/12)** ||||||||
@@ -27,7 +27,8 @@ Mise à jour par Marc (chef de projet) après chaque `/revue-livrable`.
 | — | **Validation écrite des maquettes par Isaac** | Isaac | — | V06, V07 | — | Message « maquettes validées » | À faire |
 | **Phase 2 : V0 (→30/12)** ||||||||
 | V08 | Layout, en-tête, menu mobile, pied de page, bouton WhatsApp flottant, boutons d'action | frontend | P1 | validation | 1,5 j | Composants | À faire |
-| V09 | Page d'accueil FR | frontend | P1 | V08 | 1,5 j | `/fr/` | À faire |
+| V25a | Politique de confidentialité FR (modèle, à faire valider par un juriste), sortie de V25 | contenu-marketing | P1 | V03 | 0,5 j | Texte FR dans `src/content/` | À faire |
+| V09 | Page d'accueil FR et page politique de confidentialité FR | frontend | P1 | V08, V25a | 1,5 j | `/fr/`, `/fr/politique-confidentialite` | À faire |
 | V10 | Page `/fr/test-gratuit` : quiz repris de la plateforme | frontend | P1 | V08 | 1 j | Quiz fonctionnel | À faire |
 | V11 | Bannière cookies, GA4 et Meta Pixel après consentement, événements | backend | P1 | V03, V08 | 1 j | Événements visibles en mode débogage | À faire |
 | V12 | Recette de la V0 et mesure PageSpeed | qa-tests | P1 | V09–V11 | 0,5 j | `docs/qa/rapport-v0.md` | À faire |
@@ -45,7 +46,7 @@ Mise à jour par Marc (chef de projet) après chaque `/revue-livrable`.
 | **Phase 4 : Contenus (en continu)** ||||||||
 | V23 | Textes FR de toutes les pages (à partir des textes existants) | contenu-marketing | P1 | V03, V04 | 3 j | `src/content/` FR | À faire |
 | V24 | Fiches formations FR (objectifs, public, prérequis, FAQ) | contenu-marketing | P1 | V23 | 1,5 j | 4 fiches | À faire |
-| V25 | Modèles de pages légales, à faire valider par un juriste | contenu-marketing | P1 | — | 1 j | 3 pages | À faire |
+| V25 | Modèles de mentions légales et CGV, à faire valider par un juriste (confidentialité : V25a) | contenu-marketing | P1 | — | 0,5 j | 2 pages | À faire |
 | V26 | Titres et méta-descriptions FR et EN | contenu-marketing | P1 | V23 | 1 j | `docs/meta.md` | À faire |
 | V27 | 3 articles de blog | contenu-marketing | P2 | V03 | 3 j | 3 articles | À faire |
 | V28 | Contenus EN (à partir des traductions d'Isaac et des textes EN existants) | contenu-marketing | P1 | V14, V23 | 2 j | Site EN complet | À faire |
