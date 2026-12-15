@@ -1,0 +1,64 @@
+{
+  "_source": "Copié de la plateforme E-digi Learn Hub (src/lib/i18n.tsx et src/components/public-marketing-quiz.tsx), le 15/12/2026. Textes d'Isaac.",
+  "_logique": {
+    "nombre_questions": 8,
+    "score": "+1 par bonne réponse",
+    "niveau": "score <= 3 : beginner ; score <= 6 : intermediate ; sinon advanced",
+    "melange": "Les 4 réponses sont mélangées une fois au début de chaque partie (et au redémarrage). 'correct' donne l'index de la bonne réponse AVANT mélange.",
+    "fin": "Afficher le score /8, le message du niveau, puis 3 boutons : partager sur WhatsApp, commencer la formation (intro-marketing-digital), recommencer."
+  },
+  "fr": {
+    "title": "Testez votre niveau en marketing digital",
+    "question": "Question",
+    "next": "Question suivante",
+    "results": "Voir mon résultat",
+    "start": "Commencer la formation",
+    "restart": "Recommencer",
+    "correct": "Bonne réponse !",
+    "incorrect": "Pas tout à fait.",
+    "explanation": "Explication",
+    "score": "Votre score",
+    "beginner": "Vous débutez : c'est le moment idéal pour commencer !",
+    "intermediate": "De bonnes bases : passez au niveau supérieur.",
+    "advanced": "Bravo, vous êtes prêt pour nos formations avancées !",
+    "share": "Partager mon score sur WhatsApp",
+    "shareMessage": "J'ai eu {score}/8 au test de marketing digital d'E-digi Learning 🎯 Fais mieux que moi 👉 {url}",
+    "questions": [
+      { "q": "Le marketing digital, c'est…", "answers": ["Uniquement la publicité sur Facebook", "Promouvoir une marque ou un produit grâce aux canaux numériques", "Créer un site web", "Envoyer des SMS"], "correct": 1, "explanation": "Le marketing digital regroupe tous les canaux numériques : réseaux sociaux, moteurs de recherche, e-mail, site web, etc." },
+      { "q": "Le marketing entrant (inbound) consiste à…", "answers": ["Appeler des prospects au hasard", "Attirer les clients avec du contenu utile", "Acheter des fichiers de contacts", "Distribuer des flyers"], "correct": 1, "explanation": "L'inbound attire les clients vers vous grâce à du contenu qui répond à leurs besoins, au lieu d'aller les interrompre." },
+      { "q": "Que signifie SEA ?", "answers": ["Le référencement naturel", "La publicité payante sur les moteurs de recherche", "La gestion des réseaux sociaux", "Le marketing par e-mail"], "correct": 1, "explanation": "SEA = Search Engine Advertising, par exemple les annonces Google Ads. Le référencement naturel, c'est le SEO." },
+      { "q": "Le SMO sert à…", "answers": ["Optimiser son site pour Google", "Optimiser sa présence et sa visibilité sur les réseaux sociaux", "Envoyer des newsletters", "Gérer sa comptabilité"], "correct": 1, "explanation": "SMO = Social Media Optimization : soigner ses profils et ses publications pour gagner en visibilité sur les réseaux sociaux." },
+      { "q": "Le marketing de contenu repose surtout sur…", "answers": ["Des promotions permanentes", "Des contenus utiles qui apportent de la valeur", "Des publicités agressives", "Le bouche-à-oreille uniquement"], "correct": 1, "explanation": "Articles, vidéos, guides, posts éducatifs : on apporte de la valeur pour gagner la confiance du public." },
+      { "q": "Pourquoi avoir une stratégie de marketing digital ?", "answers": ["Pour publier plus souvent", "Pour fixer des objectifs, viser la bonne cible et mesurer les résultats", "Parce que c'est à la mode", "Ce n'est pas nécessaire"], "correct": 1, "explanation": "Sans stratégie, on publie au hasard. Avec une stratégie, chaque action sert un objectif mesurable." },
+      { "q": "Quel outil sert à analyser le trafic d'un site web ?", "answers": ["Google Analytics", "Canva", "WhatsApp", "CapCut"], "correct": 0, "explanation": "Google Analytics montre combien de visiteurs viennent sur votre site, d'où ils viennent et ce qu'ils y font." },
+      { "q": "Quel outil permet de programmer des publications sur Facebook et Instagram ?", "answers": ["Google Docs", "Meta Business Suite", "Excel", "Zoom"], "correct": 1, "explanation": "Meta Business Suite permet de planifier et de suivre vos publications Facebook et Instagram depuis un seul endroit." }
+    ]
+  },
+  "en": {
+    "title": "Test your digital marketing level",
+    "question": "Question",
+    "next": "Next question",
+    "results": "See my result",
+    "start": "Start learning",
+    "restart": "Try again",
+    "correct": "Correct answer!",
+    "incorrect": "Not quite.",
+    "explanation": "Explanation",
+    "score": "Your score",
+    "beginner": "You're just starting out: it's the perfect time to begin!",
+    "intermediate": "Solid basics: time to level up.",
+    "advanced": "Well done, you're ready for our advanced courses!",
+    "share": "Share my score on WhatsApp",
+    "shareMessage": "I scored {score}/8 on E-digi Learning's digital marketing test 🎯 Can you beat me? 👉 {url}",
+    "questions": [
+      { "q": "Digital marketing is…", "answers": ["Only Facebook advertising", "Promoting a brand or product through digital channels", "Building a website", "Sending text messages"], "correct": 1, "explanation": "Digital marketing covers all digital channels: social media, search engines, email, websites and more." },
+      { "q": "Inbound marketing means…", "answers": ["Calling random prospects", "Attracting customers with useful content", "Buying contact lists", "Handing out flyers"], "correct": 1, "explanation": "Inbound draws customers to you with content that meets their needs, instead of interrupting them." },
+      { "q": "What does SEA stand for?", "answers": ["Organic search optimization", "Paid advertising on search engines", "Social media management", "Email marketing"], "correct": 1, "explanation": "SEA = Search Engine Advertising, such as Google Ads. Organic search optimization is SEO." },
+      { "q": "SMO is used to…", "answers": ["Optimize your website for Google", "Optimize your presence and visibility on social media", "Send newsletters", "Manage your accounting"], "correct": 1, "explanation": "SMO = Social Media Optimization: improving your profiles and posts to gain visibility on social media." },
+      { "q": "Content marketing mainly relies on…", "answers": ["Constant promotions", "Useful content that brings value", "Aggressive ads", "Word of mouth only"], "correct": 1, "explanation": "Articles, videos, guides, educational posts: you bring value to earn your audience's trust." },
+      { "q": "Why have a digital marketing strategy?", "answers": ["To post more often", "To set goals, target the right audience and measure results", "Because it's trendy", "It isn't necessary"], "correct": 1, "explanation": "Without a strategy you post at random. With one, every action serves a measurable goal." },
+      { "q": "Which tool is used to analyze website traffic?", "answers": ["Google Analytics", "Canva", "WhatsApp", "CapCut"], "correct": 0, "explanation": "Google Analytics shows how many visitors come to your site, where they come from and what they do there." },
+      { "q": "Which tool lets you schedule posts on Facebook and Instagram?", "answers": ["Google Docs", "Meta Business Suite", "Excel", "Zoom"], "correct": 1, "explanation": "Meta Business Suite lets you schedule and track your Facebook and Instagram posts from one place." }
+    ]
+  }
+}
