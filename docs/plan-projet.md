@@ -22,8 +22,8 @@ Mise à jour par Marc (chef de projet) après chaque `/revue-livrable`.
 | V04 | Inventaire des contenus : ce qui existe (`docs/source-plateforme/`) et ce qu'Isaac doit fournir | contenu-marketing | P1 | — | 0,5 j | `docs/contenus-a-fournir.md` | À faire |
 | V05 | Design system repris de la plateforme | design-uiux | P1 | V01 | 0,5 j | `src/styles/tokens.css` | Validé |
 | **Phase 1 : Maquettes (→23/12)** ||||||||
-| V06 | Maquette de l'accueil, mobile 360 px et ordinateur | design-uiux | P1 | V03, V05 | 1,5 j | `maquettes/accueil.html` | À faire |
-| V07 | Maquette de la fiche formation, mobile et ordinateur | design-uiux | P1 | V06 | 1 j | `maquettes/fiche-formation.html` | À faire |
+| V06 | Maquette de l'accueil, mobile 360 px et ordinateur | design-uiux | P1 | V03, V05 | 1,5 j | `maquettes/accueil.html` | Validé |
+| V07 | Maquette de la fiche formation, mobile et ordinateur | design-uiux | P1 | V06 | 1 j | `maquettes/fiche-formation.html` | En cours |
 | — | **Validation écrite des maquettes par Isaac** | Isaac | — | V06, V07 | — | Message « maquettes validées » | À faire |
 | **Phase 2 : V0 (→30/12)** ||||||||
 | V08 | Layout, en-tête, menu mobile, pied de page, bouton WhatsApp flottant, boutons d'action | frontend | P1 | validation | 1,5 j | Composants | À faire |
