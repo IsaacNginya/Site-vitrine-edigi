@@ -1,0 +1,151 @@
+---
+// Bouton d'action. Cinq variantes :
+//   principal          : fond doré (UN SEUL par écran)
+//   secondaire         : contour bleu, sur fond clair
+//   secondaire-sombre  : contour doré, sur fond sombre
+//   lien               : lien texte avec flèche
+//   lien-simple        : lien texte sans flèche (.text-link de la bannière)
+// Le suivi se branche par attributs data-* (voir src/config/suivi.ts), sans script ici.
+import Icone, { type NomIcone } from './Icone.astro';
+import { textes, type Langue } from '../i18n';
+import { attributsExterne, attributsSuivi, type Emplacement, type Suivi } from '../config/suivi';
+
+interface Props {
+  href: string;
+  variante?: 'principal' | 'secondaire' | 'secondaire-sombre' | 'lien' | 'lien-simple';
+  /** Quitte le site. Par défaut : vrai si l'adresse commence par http. */
+  externe?: boolean;
+  suivi?: Suivi;
+  emplacement?: Emplacement;
+  /** Icône avant le texte. Le lien a toujours sa flèche après le texte. */
+  icone?: NomIcone;
+  /** Hauteur réduite (44 px), pour l'en-tête. */
+  petit?: boolean;
+  /** Pleine largeur (menu mobile). */
+  bloc?: boolean;
+  langue?: Langue;
+  class?: string;
+}
+
+const {
+  href,
+  variante = 'secondaire',
+  externe = /^https?:/.test(href),
+  suivi,
+  emplacement = 'section',
+  icone,
+  petit = false,
+  bloc = false,
+  langue = 'fr',
+  class: classe,
+} = Astro.props;
+
+const t = textes(langue);
+const estLien = variante === 'lien';
+const estLienSimple = variante === 'lien-simple';
+const classes = estLien
+  ? ['lien-fleche', classe]
+  : estLienSimple
+    ? ['lien-simple', classe]
+    : ['bouton', `bouton--${variante}`, petit && 'bouton--petit', bloc && 'bouton--bloc', classe];
+---
+
+<a
+  href={href}
+  class:list={classes}
+  {...attributsExterne(externe)}
+  {...attributsSuivi(suivi, emplacement)}
+>
+  {icone && !estLien && !estLienSimple && <Icone nom={icone} />}<slot />{externe && <span class="sr-only"> {t.accessibilite.nouvelOnglet}</span>}{estLien && <Icone nom="fleche" />}
+</a>
+
+<style>
+  .bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--button-min-height);
+    padding: var(--button-pad-y) var(--button-pad-x);
+    border: var(--button-border-width) solid transparent;
+    border-radius: var(--button-radius);
+    font-family: var(--font-body);
+    font-size: var(--button-font-size);
+    font-weight: var(--button-font-weight);
+    line-height: var(--leading-snug);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--transition-duration) var(--transition-ease),
+      color var(--transition-duration) var(--transition-ease),
+      box-shadow var(--transition-duration) var(--transition-ease);
+  }
+  .bouton--petit {
+    min-height: var(--tap-min);
+    padding: var(--space-2) var(--space-4);
+  }
+  .bouton--bloc {
+    display: flex;
+    width: 100%;
+  }
+
+  .bouton--principal {
+    background: var(--button-primary-bg);
+    color: var(--button-primary-text);
+    border-color: var(--button-primary-border);
+  }
+  .bouton--principal:hover {
+    color: var(--button-primary-text);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .bouton--secondaire {
+    background: transparent;
+    color: var(--button-secondary-text);
+    border-color: var(--button-secondary-border);
+  }
+  .bouton--secondaire:hover {
+    background: var(--button-secondary-bg-hover);
+    color: var(--button-secondary-text-hover);
+  }
+
+  .bouton--secondaire-sombre {
+    background: transparent;
+    color: var(--button-secondary-on-dark-text);
+    border-color: var(--button-secondary-on-dark-border);
+  }
+  .bouton--secondaire-sombre:hover {
+    background: var(--button-secondary-on-dark-bg-hover);
+    color: var(--button-secondary-on-dark-text-hover);
+  }
+
+  /* Lien texte sans flèche (bannière) : centré quand il occupe toute la largeur (mobile), à gauche dès 768 px */
+  .lien-simple {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap-min);
+    font-weight: var(--font-weight-semibold);
+  }
+  @media (min-width: 768px) {
+    .lien-simple {
+      justify-content: flex-start;
+    }
+  }
+
+  /* Lien texte fléché : la couleur vient du contexte (bleu sur fond clair, doré sur fond sombre) */
+  .lien-fleche {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-min);
+    font-weight: var(--font-weight-semibold);
+  }
+  .lien-fleche :global(.icone) {
+    transition: transform var(--transition-duration) var(--transition-ease);
+  }
+  .lien-fleche:hover :global(.icone) {
+    transform: translateX(4px);
+  }
+</style>

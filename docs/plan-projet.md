@@ -26,7 +26,7 @@ Mise à jour par Marc (chef de projet) après chaque `/revue-livrable`.
 | V07 | Maquette de la fiche formation, mobile et ordinateur | design-uiux | P1 | V06 | 1 j | `maquettes/fiche-formation.html` | Validé |
 | — | **Validation écrite des maquettes par Isaac** | Isaac | — | V06, V07 | — | Message « maquettes validées » | Validé |
 | **Phase 2 : V0 (→30/12)** ||||||||
-| V08 | Layout, en-tête, menu mobile, pied de page, bouton WhatsApp flottant, boutons d'action | frontend | P1 | validation | 1,5 j | Composants | À faire |
+| V08 | Layout, en-tête, menu mobile, pied de page, bouton WhatsApp flottant, boutons d'action | frontend | P1 | validation | 1,5 j | Composants | À valider |
 | V25a | Politique de confidentialité FR (modèle, à faire valider par un juriste), sortie de V25 | contenu-marketing | P1 | V03 | 0,5 j | Texte FR dans `src/content/` | À faire |
 | V09 | Page d'accueil FR et page politique de confidentialité FR | frontend | P1 | V08, V25a | 1,5 j | `/fr/`, `/fr/politique-confidentialite` | À faire |
 | V10 | Page `/fr/test-gratuit` : quiz repris de la plateforme | frontend | P1 | V08 | 1 j | Quiz fonctionnel | À faire |

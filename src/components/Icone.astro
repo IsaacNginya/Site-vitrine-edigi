@@ -1,0 +1,26 @@
+---
+// Icônes du site (jeu unique, trait fin 1,5), intégrées directement : aucun fichier à télécharger.
+// Les icônes sont décoratives (aria-hidden) : le texte voisin ou l'aria-label du lien porte le sens.
+export type NomIcone = 'fleche' | 'chat' | 'burger' | 'fermer';
+
+interface Props {
+  nom: NomIcone;
+  class?: string;
+}
+
+const { nom, class: classe } = Astro.props;
+
+const formes: Record<NomIcone, string[]> = {
+  fleche: ['M5 12h14M13 6l6 6-6 6'],
+  chat: [
+    'M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z',
+    'M9 8.5c0 3.6 2.9 6.5 6.5 6.5l.9-1.8-1.9-1-.9.8a4.2 4.2 0 0 1-2-2l.8-.9-1-1.9z',
+  ],
+  burger: ['M4 7h16M4 12h16M4 17h16'],
+  fermer: ['M6 6l12 12M18 6L6 18'],
+};
+---
+
+<svg class:list={['icone', classe]} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  {formes[nom].map((d) => <path d={d} />)}
+</svg>

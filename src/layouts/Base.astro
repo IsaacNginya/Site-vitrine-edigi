@@ -1,0 +1,70 @@
+---
+// Gabarit de toutes les pages : head, lien d'évitement, en-tête, <main id="contenu">, pied de page, WhatsApp.
+import '../styles/tokens.css';
+import '../styles/global.css';
+import EnTete from '../components/EnTete.astro';
+import PiedDePage from '../components/PiedDePage.astro';
+import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
+import { lienWhatsapp } from '../config/liens';
+import { messageParTypePage, type CleMessageWhatsapp, type TypePage } from '../config/suivi';
+import type { CleMenu } from '../config/navigation';
+import { textes, type Langue } from '../i18n';
+
+interface Props {
+  /** Contenu de <title>, déjà complet. */
+  titre: string;
+  description?: string;
+  langue?: Langue;
+  /** Valeur de `type_page` du plan de suivi : sert au message WhatsApp et au suivi. */
+  typePage: TypePage;
+  /** Entrée du menu à marquer comme page courante (aria-current). */
+  pageActive?: CleMenu;
+  /** Fiche formation : titre pour le message WhatsApp, slug pour le suivi. */
+  formation?: { slug: string; titre: string };
+  /** Remplace le message WhatsApp déduit du type de page. */
+  messageWhatsapp?: CleMessageWhatsapp;
+  noindex?: boolean;
+}
+
+const { titre, description, langue = 'fr', typePage, pageActive, formation, messageWhatsapp, noindex = false } = Astro.props;
+const t = textes(langue);
+
+// Une fiche sans formation retombe sur le message par défaut (sinon « {formation} » resterait vide).
+let cle = messageWhatsapp ?? messageParTypePage[typePage];
+if (cle === 'fiche' && !formation) cle = 'defaut';
+const urlWhatsapp = lienWhatsapp(t.whatsapp.messages[cle], { formation: formation?.titre });
+const urlApresResultat = typePage === 'test' ? lienWhatsapp(t.whatsapp.messages.test) : undefined;
+
+// Polices utilisées dès le premier affichage (texte et titres). Inter 600 se charge à la découverte du CSS.
+const policesPrechargees = ['inter-latin-400-normal.woff2', 'cormorant-garamond-latin-600-normal.woff2'];
+---
+
+<!doctype html>
+<html lang={langue}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    {
+      policesPrechargees.map((fichier) => (
+        <link rel="preload" href={`/fonts/${fichier}`} as="font" type="font/woff2" crossorigin />
+      ))
+    }
+    <!-- Emplacement réservé à l'agent backend (V11 suivi, V17 SEO technique) : ne rien y mettre ici -->
+    <slot name="head" />
+  </head>
+  <body data-langue={langue} data-type-page={typePage}>
+    <a class="lien-evitement" href="#contenu">{t.accessibilite.allerAuContenu}</a>
+    <EnTete langue={langue} pageActive={pageActive} />
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+    <PiedDePage urlWhatsapp={urlWhatsapp} formationSlug={formation?.slug} langue={langue} />
+    <BoutonWhatsApp url={urlWhatsapp} formationSlug={formation?.slug} urlApresResultat={urlApresResultat} langue={langue} />
+  </body>
+</html>

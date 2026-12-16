@@ -1,0 +1,148 @@
+/* ==========================================================================
+   E-digi Learning : base du site (tâche V08)
+   Toutes les valeurs viennent de tokens.css (chargé avant ce fichier).
+   Contenu : polices, base, focus, lien d'évitement, classes transverses.
+   Les styles propres à un composant restent dans le composant.
+   ========================================================================== */
+
+/* ----- Polices hébergées (sous-ensemble latin, woff2, font-display: swap) -----
+   Cormorant Garamond 600 (titres), Inter 400 (texte), Inter 600 (boutons, gras).
+   Licences : public/fonts/LICENSE-*-OFL.txt */
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/inter-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/inter-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ----- Base ----- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* Les ancres (#formations...) s'arrêtent sous l'en-tête fixe */
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-heading);
+  overflow-wrap: break-word;
+  font-variant-numeric: lining-nums;
+}
+h1 { font-size: var(--text-4xl); }
+h2 { font-size: var(--text-3xl); }
+h3 { font-size: var(--text-2xl); }
+
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+li { min-width: 0; }
+img { max-width: 100%; height: auto; }
+
+a { color: var(--color-link); text-underline-offset: 0.2em; }
+a:hover { color: var(--color-link-hover); }
+
+[hidden] { display: none !important; }
+
+/* ----- Focus visible : sombre sur fond clair, doré sur fond sombre ----- */
+:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+:where(.sombre) :focus-visible { outline-color: var(--color-focus-on-dark); }
+
+/* Cible du lien d'évitement : reçoit le focus par programme, sans cadre */
+main:focus { outline: none; }
+
+/* ----- Lien d'évitement ----- */
+.lien-evitement {
+  position: absolute;
+  left: var(--space-3);
+  top: var(--space-3);
+  z-index: var(--z-skip-link);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-gold);
+  color: var(--color-night);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-md);
+  transform: translateY(-200%);
+}
+.lien-evitement:hover { color: var(--color-night); }
+.lien-evitement:focus {
+  transform: none;
+  outline: var(--focus-width) solid var(--color-white);
+  outline-offset: var(--focus-offset);
+}
+
+/* ----- Classes transverses ----- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Conteneur : largeur maximale et gouttières */
+.conteneur {
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Zone sombre : texte clair, liens dorés (les boutons gardent leurs couleurs).
+   :where() = spécificité nulle, les composants peuvent la surcharger sans !important. */
+.sombre { color: var(--color-text-on-dark); }
+:where(.sombre) a:not(.bouton) { color: var(--color-link-on-dark); }
+:where(.sombre) a:not(.bouton):hover { color: var(--color-link-on-dark-hover); }
+
+/* Icônes : un seul jeu, trait fin */
+.icone {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

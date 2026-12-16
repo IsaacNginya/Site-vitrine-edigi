@@ -1,0 +1,172 @@
+---
+// En-tête fixe : logo, menu (déployé à partir de 1280 px, replié en dessous), connexion, inscription.
+// Le sélecteur FR/EN est absent en V0 (AFFICHER_SELECTEUR_LANGUE) : V14 ajoutera son composant.
+import MenuMobile from './MenuMobile.astro';
+import Bouton from './Bouton.astro';
+import { attributsExterne, attributsSuivi } from '../config/suivi';
+import { textes, type Langue } from '../i18n';
+import { adresse, lienConnexion, lienInscription, menuPrincipal, type CleMenu } from '../config/navigation';
+
+interface Props {
+  langue?: Langue;
+  pageActive?: CleMenu;
+}
+
+const { langue = 'fr', pageActive } = Astro.props;
+const t = textes(langue);
+const liens = menuPrincipal(langue, pageActive);
+const connexion = lienConnexion(langue);
+const inscription = lienInscription(langue);
+---
+
+<header class="entete sombre">
+  <div class="conteneur barre">
+    <a class="marque" href={adresse(langue, 'accueil')} aria-label={t.site.accueilLabel}>
+      <span class="embleme"><img src="/images/logo-embleme.webp" alt="" width="40" height="40" /></span>{t.site.nom}
+    </a>
+
+    <!-- Ordinateur : menu déployé -->
+    <nav class="nav-bureau" aria-label={t.accessibilite.navigationPrincipale}>
+      <ul>
+        {
+          liens.map((lien) => (
+            <li>
+              <a
+                href={lien.href}
+                aria-current={lien.actif ? 'page' : undefined}
+                {...attributsExterne(lien.externe)}
+                {...attributsSuivi(lien.suivi, 'entete')}
+              >
+                {lien.libelle}
+                {lien.externe && <span class="sr-only"> {t.accessibilite.nouvelOnglet}</span>}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="outils">
+      <a
+        class="connexion"
+        href={connexion.href}
+        {...attributsExterne(connexion.externe)}
+        {...attributsSuivi(connexion.suivi, 'entete')}
+      >
+        {connexion.libelle}
+        {connexion.externe && <span class="sr-only"> {t.accessibilite.nouvelOnglet}</span>}
+      </a>
+      <Bouton
+        href={inscription.href}
+        variante="secondaire-sombre"
+        petit
+        externe={inscription.externe}
+        suivi={inscription.suivi}
+        emplacement="entete"
+        langue={langue}
+      >
+        {inscription.libelle}
+      </Bouton>
+    </div>
+
+    <!-- Mobile et tablette : menu replié -->
+    <MenuMobile liens={liens} connexion={connexion} inscription={inscription} langue={langue} />
+  </div>
+</header>
+
+<style>
+  .entete {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    background: var(--color-bg-dark);
+    box-shadow: var(--shadow-header);
+  }
+  .barre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--header-height);
+  }
+
+  .marque {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-min);
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-xl);
+    line-height: 1;
+    color: var(--color-text-on-dark);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .marque:hover {
+    color: var(--color-text-on-dark);
+  }
+  .embleme {
+    display: inline-flex;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 2px;
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    overflow: hidden;
+  }
+  .embleme img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: var(--radius-pill);
+  }
+
+  .nav-bureau,
+  .outils {
+    display: none;
+  }
+
+  .connexion {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    color: var(--color-text-on-dark-muted);
+  }
+  .connexion:hover {
+    color: var(--color-text-on-dark);
+  }
+
+  @media (min-width: 1280px) {
+    .nav-bureau {
+      display: block;
+    }
+    .nav-bureau ul {
+      display: flex;
+      gap: var(--space-1);
+    }
+    .nav-bureau a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--tap-min);
+      padding-inline: var(--space-3);
+      color: var(--color-text-on-dark);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-bureau a:hover {
+      color: var(--color-text-on-dark);
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+    .nav-bureau a[aria-current='page'] {
+      border-bottom-color: var(--color-gold);
+    }
+    .outils {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+  }
+</style>

@@ -31,3 +31,7 @@
 | 16/12/2026 | Maquette de la fiche formation validée par écrit par Isaac (V07) : `maquettes/fiche-formation-page.html` sert de modèle aux 4 fiches (V19). Public visé, prérequis et photo compris | Message d'Isaac « fiche validée » | Validé (Isaac) |
 | 16/12/2026 | Jalon J2 atteint : les maquettes de l'accueil et de la fiche sont validées, l'intégration (V08) peut commencer | Accueil et fiche validés le même jour | Validé (Isaac) |
 | 16/12/2026 | À éclaircir avant V19 : inscription à la formation gratuite (WhatsApp et code d'accès ou non), titres des 16 chapitres et 20 leçons d'IA Mastery Program | Informations absentes des sources | À fournir par Isaac |
+| 16/12/2026 | Icône d'onglet créée à partir de l'emblème d'Isaac | Elle manquait ; l'emblème reste lisible en petit, pas le logo complet | Décidé (Marc) |
+| 16/12/2026 | CSS intégré dans chaque page au lieu d'un fichier séparé (`inlineStylesheets: 'always'`) | Un aller-retour réseau de moins sur connexion lente ; le CSS pèse moins de 4 Ko compressé. À revoir en V22 | Décidé (Marc) |
+| 16/12/2026 | Espace insécable ordinaire (U+00A0) dans tous les textes du site, y compris « 25 000 FCFA », et non l'espace fine (U+202F) | L'espace fine est absente des polices choisies : rendu variable selon les téléphones | Décidé (Marc), s'applique à V09, V10, V23 |
+| 16/12/2026 | Les liens des formations du pied de page déclenchent `clic_formation` (`emplacement = pied`) | Le plan de suivi ne citait que les cartes | Décidé (Marc), à reporter dans `docs/plan-suivi.md` en V11 |

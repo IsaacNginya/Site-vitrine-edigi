@@ -1,16 +1,103 @@
 ---
-import '../../styles/tokens.css';
+// PAGE PROVISOIRE (V08) : recette visuelle des composants. Toujours noindex. V09 la remplace par l'accueil.
+import Base from '../../layouts/Base.astro';
+import Bouton from '../../components/Bouton.astro';
+import { textes } from '../../i18n';
+import { adresse } from '../../config/navigation';
+import { liens, lienWhatsapp } from '../../config/liens';
+
+const t = textes('fr');
+const test = adresse('fr', 'testGratuit');
+const whatsapp = lienWhatsapp(t.whatsapp.messages.defaut);
 ---
 
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>E-digi Learning</title>
-  </head>
-  <body>
-    <p>Site en construction</p>
-  </body>
-</html>
+<Base titre={t.provisoire.titrePage} description={t.provisoire.description} typePage="accueil" pageActive="accueil" noindex>
+  <section class="bloc conteneur">
+    <h1>{t.provisoire.titre}</h1>
+    <p class="intro">{t.provisoire.intro}</p>
+
+    <h2>{t.provisoire.titreClair}</h2>
+    <div class="rangee">
+      <Bouton href={test} variante="principal" suivi={{ evenement: 'clic_test' }} emplacement="section">
+        {t.provisoire.principal}
+      </Bouton>
+      <Bouton href={adresse('fr', 'accueil', 'formations')} variante="secondaire">{t.provisoire.secondaire}</Bouton>
+      <Bouton href={whatsapp} variante="secondaire" icone="chat" suivi={{ evenement: 'clic_whatsapp' }} emplacement="section">
+        {t.provisoire.secondaireWhatsApp}
+      </Bouton>
+      <Bouton
+        href={liens.catalogue}
+        variante="lien"
+        suivi={{ evenement: 'clic_inscription', destination: 'catalogue_plateforme' }}
+        emplacement="section"
+      >
+        {t.provisoire.lien}
+      </Bouton>
+      <Bouton href={liens.catalogue} variante="lien-simple" externe>{t.provisoire.lienSimple}</Bouton>
+    </div>
+  </section>
+
+  <section class="bloc sombre fond-sombre">
+    <div class="conteneur">
+      <h2>{t.provisoire.titreSombre}</h2>
+      <div class="rangee">
+        <Bouton href={test} variante="principal" suivi={{ evenement: 'clic_test' }} emplacement="banniere">
+          {t.provisoire.principal}
+        </Bouton>
+        <Bouton href={adresse('fr', 'accueil', 'formations')} variante="secondaire-sombre">{t.provisoire.secondaire}</Bouton>
+        <Bouton href={whatsapp} variante="secondaire-sombre" icone="chat" suivi={{ evenement: 'clic_whatsapp' }} emplacement="banniere">
+          {t.provisoire.secondaireWhatsApp}
+        </Bouton>
+        <Bouton
+          href={liens.catalogue}
+          variante="lien"
+          suivi={{ evenement: 'clic_inscription', destination: 'catalogue_plateforme' }}
+          emplacement="banniere"
+        >
+          {t.provisoire.lien}
+        </Bouton>
+        <Bouton href={liens.catalogue} variante="lien-simple" externe>{t.provisoire.lienSimple}</Bouton>
+      </div>
+    </div>
+  </section>
+
+  <section id="formations" class="bloc conteneur ancre">
+    <h2>{t.provisoire.titreAncre}</h2>
+    <p class="intro">{t.provisoire.ancre}</p>
+  </section>
+</Base>
+
+<style>
+  .bloc {
+    padding-block: var(--space-section);
+  }
+  .fond-sombre {
+    background: var(--color-bg-dark);
+  }
+  .fond-sombre h2 {
+    color: var(--color-text-on-dark);
+  }
+  .intro {
+    margin-block: var(--space-4) var(--space-6);
+    max-width: var(--measure);
+  }
+  h2 {
+    margin-bottom: var(--space-4);
+  }
+  .rangee {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+  }
+  /* Pour que l'ancre puisse défiler : la page est plus haute que l'écran */
+  .ancre {
+    min-height: 80vh;
+  }
+  @media (max-width: 767px) {
+    .rangee {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>

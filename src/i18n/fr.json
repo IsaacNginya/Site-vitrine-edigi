@@ -1,0 +1,93 @@
+{
+  "site": {
+    "nom": "E-digi Learning",
+    "accroche": "La meilleure école digitale en ligne",
+    "accueilLabel": "E-digi Learning, accueil",
+    "copyright": "© 2026 E-digi Learning. Tous droits réservés."
+  },
+  "accessibilite": {
+    "allerAuContenu": "Aller au contenu",
+    "nouvelOnglet": "(s'ouvre dans un nouvel onglet)",
+    "navigationPrincipale": "Navigation principale",
+    "langue": "Langue"
+  },
+  "menu": {
+    "bouton": "Menu",
+    "liens": {
+      "accueil": "Accueil",
+      "formations": "Formations",
+      "aPropos": "À propos",
+      "tarifs": "Tarifs",
+      "blog": "Blog",
+      "contact": "Contact"
+    }
+  },
+  "actions": {
+    "seConnecter": "Se connecter",
+    "sInscrire": "S'inscrire",
+    "ecrireSurWhatsApp": "Écrire sur WhatsApp"
+  },
+  "pied": {
+    "question": "Une question ? Écrivez-nous.",
+    "titres": {
+      "formations": "Formations",
+      "ecole": "E-digi Learning",
+      "informations": "Informations",
+      "contact": "Nous joindre"
+    },
+    "liens": {
+      "toutesLesFormations": "Voir toutes les formations",
+      "aPropos": "À propos",
+      "accompagnement": "Accompagnement",
+      "tarifs": "Tarifs",
+      "blog": "Blog",
+      "testGratuit": "Test gratuit",
+      "contact": "Contact",
+      "mentionsLegales": "Mentions légales",
+      "confidentialite": "Politique de confidentialité",
+      "cgv": "CGV"
+    },
+    "gererCookies": "Gérer les cookies",
+    "formations": {
+      "intro-marketing-digital": "Introduction au Marketing Digital",
+      "social-media-management": "Social Media Management",
+      "community-management-pro": "Community Management Pro",
+      "ia-mastery-program": "IA Mastery Program"
+    },
+    "contact": {
+      "whatsapp": "WhatsApp",
+      "ville": "Douala (Cameroun)",
+      "facebook": "Facebook"
+    }
+  },
+  "whatsapp": {
+    "libelleFlottant": "Écrire sur WhatsApp",
+    "messages": {
+      "defaut": "Bonjour, je souhaite avoir des informations sur les formations E-digi Learning.",
+      "catalogue": "Bonjour, pouvez-vous m'aider à choisir une formation ?",
+      "fiche": "Bonjour, je suis intéressé(e) par la formation « {formation} ». Pouvez-vous m'aider pour l'inscription ?",
+      "test": "Bonjour, j'ai fait le test gratuit et je voudrais savoir quelle formation choisir.",
+      "accompagnement": "Bonjour, je souhaite en savoir plus sur l'accompagnement personnalisé.",
+      "tarifs": "Bonjour, j'ai une question sur les tarifs et le paiement (MTN MoMo / Orange Money).",
+      "aPropos": "Bonjour, je voudrais échanger avec l'équipe E-digi Learning.",
+      "blog": "Bonjour, j'ai lu votre article et j'aimerais en savoir plus sur vos formations.",
+      "contact": "Bonjour, j'ai une question.",
+      "entreprise": "Bonjour, je représente une entreprise et je souhaite une formation pour mon équipe."
+    }
+  },
+  "provisoire": {
+    "titrePage": "Page provisoire : recette visuelle des composants",
+    "description": "Page de recette de la V08, remplacée par l'accueil en V09.",
+    "titre": "Page provisoire",
+    "intro": "Cette page sert à vérifier l'en-tête, le menu, le pied de page, le bouton WhatsApp et les boutons. Elle est remplacée par l'accueil (V09) et n'est pas indexée. Elle montre deux boutons principaux pour la recette : une vraie page n'en a qu'un par écran.",
+    "titreClair": "Boutons sur fond clair",
+    "titreSombre": "Boutons sur fond sombre",
+    "principal": "Faire le test gratuit",
+    "secondaire": "Voir les formations",
+    "secondaireWhatsApp": "Poser une question sur WhatsApp",
+    "lien": "S'inscrire maintenant",
+    "lienSimple": "Lien texte sans flèche",
+    "titreAncre": "Ancre « formations »",
+    "ancre": "Cette section sert à vérifier que l'ancre #formations s'arrête sous l'en-tête fixe, et que le menu mobile se ferme après un clic sur « Formations »."
+  }
+}

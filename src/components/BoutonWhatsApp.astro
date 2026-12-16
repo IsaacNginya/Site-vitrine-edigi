@@ -1,0 +1,65 @@
+---
+// Bouton WhatsApp flottant, sur toutes les pages. Vert de la charte (décision d'Isaac, 16/12/2026).
+import Icone from './Icone.astro';
+import { attributsSuivi } from '../config/suivi';
+import { textes, type Langue } from '../i18n';
+
+interface Props {
+  /** Lien WhatsApp avec le message de la page. */
+  url: string;
+  formationSlug?: string;
+  /**
+   * Page du test seulement : lien avec le message « après résultat ». V10 remplace le href
+   * par cette valeur quand le résultat s'affiche.
+   */
+  urlApresResultat?: string;
+  langue?: Langue;
+}
+
+const { url, formationSlug, urlApresResultat, langue = 'fr' } = Astro.props;
+const t = textes(langue);
+const libelle = `${t.whatsapp.libelleFlottant} ${t.accessibilite.nouvelOnglet}`;
+---
+
+<a
+  class="whatsapp-flottant"
+  href={url}
+  target="_blank"
+  rel="noopener"
+  aria-label={libelle}
+  data-whatsapp-flottant
+  data-url-apres-resultat={urlApresResultat}
+  {...attributsSuivi({ evenement: 'clic_whatsapp', formationSlug }, 'flottant')}
+>
+  <Icone nom="chat" />
+</a>
+
+<style>
+  .whatsapp-flottant {
+    position: fixed;
+    right: var(--space-4);
+    bottom: var(--space-4);
+    z-index: var(--z-whatsapp);
+    display: grid;
+    place-items: center;
+    width: var(--whatsapp-size);
+    height: var(--whatsapp-size);
+    border-radius: var(--radius-pill);
+    background: var(--whatsapp-bg);
+    color: var(--whatsapp-icon);
+    box-shadow: var(--shadow-lg);
+  }
+  .whatsapp-flottant:hover {
+    color: var(--whatsapp-icon);
+  }
+  .whatsapp-flottant :global(.icone) {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  /* Anneau blanc + anneau nuit : visible sur fond clair comme sur fond sombre */
+  .whatsapp-flottant:focus-visible {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+    box-shadow: 0 0 0 var(--focus-offset) var(--color-white);
+  }
+</style>

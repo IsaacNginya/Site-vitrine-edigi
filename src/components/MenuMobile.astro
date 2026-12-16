@@ -1,0 +1,180 @@
+---
+// Menu replié (mobile et tablette, jusqu'à 1279 px). <details> natif : il marche sans JavaScript.
+// Le petit script en bas ajoute seulement : fermeture avec Échap et après un clic sur un lien.
+import Icone from './Icone.astro';
+import Bouton from './Bouton.astro';
+import { attributsExterne, attributsSuivi } from '../config/suivi';
+import { textes, type Langue } from '../i18n';
+import type { LienResolu } from '../config/navigation';
+
+interface Props {
+  liens: LienResolu[];
+  connexion: LienResolu;
+  inscription: LienResolu;
+  langue?: Langue;
+}
+
+const { liens, connexion, inscription, langue = 'fr' } = Astro.props;
+const t = textes(langue);
+---
+
+<details class="menu-mobile" data-menu-mobile>
+  <summary>
+    <Icone nom="burger" class="i-burger" />
+    <Icone nom="fermer" class="i-fermer" />
+    <span>{t.menu.bouton}</span>
+  </summary>
+  <div class="panneau">
+    <nav aria-label={t.accessibilite.navigationPrincipale}>
+      <ul>
+        {
+          liens.map((lien) => (
+            <li>
+              <a
+                href={lien.href}
+                aria-current={lien.actif ? 'page' : undefined}
+                {...attributsExterne(lien.externe)}
+                {...attributsSuivi(lien.suivi, 'entete')}
+              >
+                {lien.libelle}
+                {lien.externe && <span class="sr-only"> {t.accessibilite.nouvelOnglet}</span>}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="actions">
+      <a
+        class="connexion"
+        href={connexion.href}
+        {...attributsExterne(connexion.externe)}
+        {...attributsSuivi(connexion.suivi, 'entete')}
+      >
+        {connexion.libelle}
+        {connexion.externe && <span class="sr-only"> {t.accessibilite.nouvelOnglet}</span>}
+      </a>
+      <Bouton
+        href={inscription.href}
+        variante="secondaire-sombre"
+        bloc
+        externe={inscription.externe}
+        suivi={inscription.suivi}
+        emplacement="entete"
+        langue={langue}
+      >
+        {inscription.libelle}
+      </Bouton>
+    </div>
+  </div>
+</details>
+
+<style>
+  summary {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-min);
+    min-width: var(--tap-min);
+    padding: 0 var(--space-3);
+    border: var(--button-border-width) solid var(--color-gold);
+    border-radius: var(--radius-md);
+    color: var(--color-gold);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] summary {
+    background: var(--color-gold);
+    color: var(--color-night);
+  }
+  /* Les icônes sont dans un autre composant : :global() est nécessaire */
+  summary :global(.i-fermer) {
+    display: none;
+  }
+  details[open] summary :global(.i-fermer) {
+    display: block;
+  }
+  details[open] summary :global(.i-burger) {
+    display: none;
+  }
+
+  .panneau {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    max-height: calc(100vh - var(--header-height));
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    padding: var(--space-3) var(--gutter) var(--space-5);
+    background: var(--color-bg-dark);
+    border-top: 1px solid var(--color-blue);
+    box-shadow: var(--shadow-lg);
+  }
+  li {
+    border-bottom: 1px solid var(--color-blue);
+  }
+  li a {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    color: var(--color-text-on-dark);
+    text-decoration: none;
+  }
+  li a:hover {
+    color: var(--color-text-on-dark);
+    text-decoration: underline;
+  }
+  li a[aria-current='page'] {
+    color: var(--color-gold);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .actions {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+  .connexion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap-min);
+    color: var(--color-text-on-dark-muted);
+    text-decoration: underline;
+  }
+  .connexion:hover {
+    color: var(--color-text-on-dark);
+  }
+
+  /* Ordinateur : le menu déployé de l'en-tête prend le relais */
+  @media (min-width: 1280px) {
+    .menu-mobile {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Fermeture du menu : Échap (le focus revient sur le bouton « Menu ») et clic sur un lien.
+  const menu = document.querySelector<HTMLDetailsElement>('[data-menu-mobile]');
+  if (menu) {
+    document.addEventListener('keydown', (evenement) => {
+      if (evenement.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    menu.addEventListener('click', (evenement) => {
+      if ((evenement.target as Element).closest('a')) menu.open = false;
+    });
+    // Retour arrière du navigateur : la page revient avec le menu fermé
+    window.addEventListener('pageshow', () => {
+      menu.open = false;
+    });
+  }
+</script>
