@@ -127,7 +127,8 @@
        Inter              : 400 normal (texte) et 600 normal (boutons, gras)
      Pas d'italique, pas de 500 ni de 700. Format woff2.
      Le sous-ensemble latin doit couvrir é è ê à ç œ « » ’ et l'espace
-     fine insécable (U+202F) utilisée dans « 25 000 FCFA ».
+     insécable ordinaire (U+00A0) utilisée dans « 25 000 FCFA »
+     (décision du 16/12/2026 : U+00A0 partout, pas d'espace fine U+202F).
      ------------------------------------------------------------------ */
   --font-heading: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;

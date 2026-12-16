@@ -172,9 +172,12 @@ const t = textes(langue);
     menu.addEventListener('click', (evenement) => {
       if ((evenement.target as Element).closest('a')) menu.open = false;
     });
-    // Retour arrière du navigateur : la page revient avec le menu fermé
-    window.addEventListener('pageshow', () => {
-      menu.open = false;
+    // Retour arrière du navigateur : la page revient du cache avec le menu fermé.
+    // On ne ferme que si la page est restaurée (persisted) : pageshow se
+    // déclenche aussi à la fin du chargement initial, ce qui refermerait un
+    // menu ouvert pendant le chargement (connexion lente).
+    window.addEventListener('pageshow', (evenement) => {
+      if (evenement.persisted) menu.open = false;
     });
   }
 </script>
