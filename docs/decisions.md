@@ -28,3 +28,6 @@
 | 16/12/2026 | La vidéo de la plateforme fournie par Isaac sert de source pour les textes ; elle n'est pas publiée sur le site | Elle montre l'interface d'administration et pèse 9 Mo | Décidé (Marc) |
 | 16/12/2026 | Maquette de l'accueil validée par écrit par Isaac (V06), telle que montrée : `maquettes/accueil-page.html` sert de référence à V07, V08 et V09 | Message d'Isaac « accueil validé » | Validé (Isaac) |
 | 16/12/2026 | Durée d'IA Mastery Program affichée : 64 h (catalogue de la plateforme), alors que sa fiche indique 25 h | Contradiction vue dans la vidéo d'Isaac | Hypothèse, à confirmer par Isaac avant V09 |
+| 16/12/2026 | Maquette de la fiche formation validée par écrit par Isaac (V07) : `maquettes/fiche-formation-page.html` sert de modèle aux 4 fiches (V19). Public visé, prérequis et photo compris | Message d'Isaac « fiche validée » | Validé (Isaac) |
+| 16/12/2026 | Jalon J2 atteint : les maquettes de l'accueil et de la fiche sont validées, l'intégration (V08) peut commencer | Accueil et fiche validés le même jour | Validé (Isaac) |
+| 16/12/2026 | À éclaircir avant V19 : inscription à la formation gratuite (WhatsApp et code d'accès ou non), titres des 16 chapitres et 20 leçons d'IA Mastery Program | Informations absentes des sources | À fournir par Isaac |

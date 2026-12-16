@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Social Media Management : fiche formation | E-digi Learning</title>
+
+<!-- Polices : chargées depuis Google Fonts DANS LA MAQUETTE SEULEMENT.
+     Le site final les hébergera lui-même (V08). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap">
+
+<!-- Variables de la charte (V05) : ne pas les recopier ici -->
+<link rel="stylesheet" href="../src/styles/tokens.css">
+
+<style>
+/* ===== Base (identique à l'accueil) ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-height) + var(--space-4)); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  overflow-wrap: break-word;
+}
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-heading);
+  overflow-wrap: break-word;
+  font-variant-numeric: lining-nums;
+}
+h2 { font-size: var(--text-3xl); }
+h3 { font-size: var(--text-2xl); }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+li { min-width: 0; }
+a { color: var(--color-link); text-underline-offset: 0.2em; }
+a:hover { color: var(--color-link-hover); }
+[hidden] { display: none !important; }
+:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.dark { color: var(--color-text-on-dark); }
+.dark a:not(.btn) { color: var(--color-link-on-dark); }
+.dark a:not(.btn):hover { color: var(--color-link-on-dark-hover); }
+.dark :focus-visible { outline-color: var(--color-focus-on-dark); }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.lead { font-size: var(--text-lg); line-height: var(--leading-body); max-width: var(--measure); }
+
+.icon {
+  width: 1.5rem; height: 1.5rem; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ===== Boutons (identiques à l'accueil) ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--button-min-height);
+  padding: var(--button-pad-y) var(--button-pad-x);
+  border: var(--button-border-width) solid transparent;
+  border-radius: var(--button-radius);
+  font-family: var(--font-body);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  line-height: var(--leading-snug);
+  text-align: center; text-decoration: none; cursor: pointer;
+  transition: background-color var(--transition-duration) var(--transition-ease),
+              color var(--transition-duration) var(--transition-ease),
+              box-shadow var(--transition-duration) var(--transition-ease);
+}
+.btn-primary {
+  background: var(--button-primary-bg); color: var(--button-primary-text);
+  border-color: var(--button-primary-border);
+}
+.btn-primary:hover { color: var(--button-primary-text); box-shadow: var(--shadow-lg); }
+.btn-secondary-dark {
+  background: transparent; color: var(--button-secondary-on-dark-text);
+  border-color: var(--button-secondary-on-dark-border);
+}
+.btn-secondary-dark:hover {
+  background: var(--button-secondary-on-dark-bg-hover);
+  color: var(--button-secondary-on-dark-text-hover);
+}
+.btn-sm { min-height: var(--tap-min); padding: var(--space-2) var(--space-4); }
+
+.link-arrow {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: var(--tap-min);
+  font-weight: var(--font-weight-semibold);
+}
+.link-arrow .icon { transition: transform var(--transition-duration) var(--transition-ease); }
+.link-arrow:hover .icon { transform: translateX(4px); }
+
+.missing {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  border: 2px dashed var(--color-steel);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.ico {
+  display: grid; place-items: center; flex: none;
+  width: var(--tap-min); height: var(--tap-min);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-dark); color: var(--color-accent-on-dark);
+}
+.pill-momo, .pill-om {
+  display: inline-block; padding: 0 var(--space-2); border-radius: var(--radius-sm);
+  font-weight: var(--font-weight-semibold); white-space: nowrap;
+}
+.pill-momo { background: var(--color-momo); color: var(--color-on-momo); }
+.pill-om { background: var(--color-orange-money); color: var(--color-on-orange-money); }
+.badge-free {
+  display: inline-block; padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-dark); color: var(--color-accent-on-dark);
+  font-weight: var(--font-weight-semibold);
+}
+.meta { display: inline-flex; align-items: center; gap: var(--space-2); }
+
+/* ===== Lien d'évitement ===== */
+.skip-link {
+  position: absolute; left: var(--space-3); top: var(--space-3);
+  z-index: var(--z-skip-link);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-gold); color: var(--color-night);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-md);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; outline: var(--focus-width) solid var(--color-white); outline-offset: var(--focus-offset); }
+
+/* ===== En-tête (identique à l'accueil) ===== */
+.site-header {
+  position: sticky; top: 0; z-index: var(--z-header);
+  background: var(--color-bg-dark);
+  box-shadow: var(--shadow-header);
+}
+.header-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--header-height);
+}
+.brand {
+  display: inline-flex; align-items: center; min-height: var(--tap-min);
+  font-family: var(--font-heading); font-weight: var(--font-weight-semibold);
+  font-size: var(--text-xl); line-height: 1; gap: var(--space-2);
+  color: var(--color-text-on-dark) !important; text-decoration: none;
+  white-space: nowrap;
+}
+.brand-mark {
+  display: inline-flex; flex: none; width: 2.5rem; height: 2.5rem; padding: 2px;
+  border-radius: var(--radius-pill); background: var(--color-white); overflow: hidden;
+}
+.brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: var(--radius-pill); }
+.brand-mark-lg { width: 3rem; height: 3rem; }
+.nav-desktop, .header-tools { display: none; }
+
+.nav-mobile summary {
+  list-style: none; display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: var(--tap-min); min-width: var(--tap-min);
+  padding: 0 var(--space-3);
+  border: var(--button-border-width) solid var(--color-gold);
+  border-radius: var(--radius-md);
+  color: var(--color-gold);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+.nav-mobile summary::-webkit-details-marker { display: none; }
+.nav-mobile[open] summary { background: var(--color-gold); color: var(--color-night); }
+.nav-mobile .i-close { display: none; }
+.nav-mobile[open] .i-close { display: block; }
+.nav-mobile[open] .i-burger { display: none; }
+
+.menu-panel {
+  position: absolute; left: 0; right: 0; top: 100%;
+  max-height: calc(100vh - var(--header-height)); overflow-y: auto;
+  padding: var(--space-3) var(--gutter) var(--space-5);
+  background: var(--color-bg-dark);
+  border-top: 1px solid var(--color-blue);
+  box-shadow: var(--shadow-lg);
+}
+.menu-panel li { border-bottom: 1px solid var(--color-blue); }
+.menu-panel a:not(.btn) {
+  display: flex; align-items: center; min-height: var(--tap-min);
+  color: var(--color-text-on-dark); text-decoration: none;
+}
+.menu-panel a:not(.btn):hover { text-decoration: underline; }
+.menu-panel a[aria-current="page"] { color: var(--color-gold); font-weight: var(--font-weight-semibold); }
+.menu-actions { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+.menu-actions .btn { width: 100%; }
+.menu-panel a.login-link:not(.btn) { color: var(--color-text-on-dark-muted); text-decoration: underline; justify-content: center; }
+.lang-switch { display: flex; gap: var(--space-2); }
+.menu-panel .lang-switch a[aria-current="true"] { color: var(--color-gold); font-weight: var(--font-weight-semibold); }
+.lang-switch a:not(.btn) { min-width: var(--tap-min); justify-content: center; }
+
+/* ===== Mise en page de la fiche =====
+   Mobile et tablette : une seule colonne, dans l'ordre du HTML.
+   Ordinateur (1280 px) : colonne de contenu à gauche, bloc prix collant à droite. */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+/* ===== 1. Bannière (même esprit que l'accueil : bleu nuit, titre Cormorant, doré) =====
+   Le fond sombre est prolongé jusqu'aux bords de l'écran sans largeur de 100vw (pas de débordement). */
+.hero {
+  display: flex; flex-direction: column;
+  padding-block: var(--space-2) var(--space-7);
+  background: var(--color-bg-dark);
+  box-shadow: 0 0 0 100vmax var(--color-bg-dark);
+  clip-path: inset(0 -100vmax);
+}
+.crumbs { order: 1; }
+.crumbs ol { display: flex; flex-wrap: wrap; align-items: center; }
+.crumbs li { display: inline-flex; align-items: center; min-height: var(--tap-min); color: var(--color-text-on-dark-muted); }
+.crumbs li + li::before { content: "\203A"; content: "\203A" / ""; margin-inline: var(--space-2); }
+.crumbs a { display: inline-flex; align-items: center; min-height: var(--tap-min); }
+.crumbs [aria-current="page"] { color: var(--color-text-on-dark); font-weight: var(--font-weight-semibold); }
+.eyebrow {
+  order: 2;
+  display: flex; align-items: center; gap: var(--space-3);
+  margin-top: var(--space-2); margin-bottom: var(--space-3);
+  color: var(--color-accent-on-dark); font-weight: var(--font-weight-semibold);
+}
+.eyebrow::before { content: ""; width: 2rem; height: 2px; background: var(--color-gold); flex: none; }
+.hero h1 { order: 3; font-size: var(--text-4xl); color: var(--color-text-on-dark); }
+.hero-meta {
+  order: 4;
+  display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-4);
+  color: var(--color-text-on-dark-muted);
+}
+.hero-meta .icon { color: var(--color-accent-on-dark); }
+.hero-price {
+  order: 5;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-4);
+}
+.hero-price strong {
+  font-family: var(--font-heading); font-weight: var(--font-weight-semibold);
+  font-size: var(--text-2xl); line-height: 1; color: var(--color-accent-on-dark);
+  white-space: nowrap; font-variant-numeric: lining-nums;
+}
+.hero-price span { color: var(--color-text-on-dark-muted); }
+.hero-actions { order: 6; display: grid; gap: var(--space-3); margin-top: var(--space-5); }
+.hero .lead { order: 7; margin-top: var(--space-5); font-size: var(--text-base); color: var(--color-text-on-dark-muted); }
+
+/* ===== Sections de contenu ===== */
+.sec { padding-block: calc(var(--space-section) / 2); }
+.sec + .sec { border-top: 1px solid var(--color-border); }
+.sec > h2 + * { margin-top: var(--space-4); }
+.sec-intro { max-width: var(--measure); }
+
+/* 3. Objectifs */
+.goals { display: grid; margin-top: var(--space-5); border-bottom: 1px solid var(--color-border-strong); }
+.goals li {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-border-strong);
+}
+
+/* 4. Public visé et prérequis */
+.audience { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
+.audience > div {
+  padding: var(--space-5);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+}
+.audience h3 { font-size: var(--text-xl); margin-bottom: var(--space-3); }
+
+/* 5. Programme */
+.chapters { counter-reset: lesson; display: grid; gap: var(--space-3); margin-top: var(--space-5); }
+.chap {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.chap > summary {
+  list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  min-height: var(--tap-min); padding: var(--space-4);
+  cursor: pointer;
+}
+.chap > summary::-webkit-details-marker { display: none; }
+.chap-title { font-family: var(--font-heading); font-weight: var(--font-weight-semibold); font-size: var(--text-xl); line-height: var(--leading-heading); }
+.chap-title { min-width: 0; }
+.chap-count { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-text-muted); white-space: nowrap; }
+.chap-count .icon { transition: transform var(--transition-duration) var(--transition-ease); }
+.chap[open] .chap-count .icon { transform: rotate(180deg); }
+.lessons { padding: 0 var(--space-4) var(--space-3); border-top: 1px solid var(--color-border); }
+.lessons li {
+  counter-increment: lesson;
+  display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+.lessons li:first-child { border-top: 0; }
+.lessons li::before {
+  content: counter(lesson);
+  font-family: var(--font-heading); font-weight: var(--font-weight-semibold);
+  font-size: var(--text-2xl); line-height: 1.1; font-variant-numeric: lining-nums;
+  color: var(--color-text-accent);
+}
+.l-title { font-weight: var(--font-weight-semibold); }
+.l-ex { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-1); color: var(--color-text-muted); }
+.l-ex .icon { width: 1rem; height: 1rem; }
+
+/* 6. Format et contenu du module */
+.facts { margin-top: var(--space-5); padding: var(--space-4) var(--space-5); background: var(--color-bg-dark-alt); border-radius: var(--radius-lg); color: var(--color-text-on-dark); }
+.facts li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; gap: var(--space-3); padding-block: var(--space-3); border-top: 1px solid var(--color-steel); }
+.facts li:first-child { border-top: 0; }
+.fact-n { font-family: var(--font-heading); font-weight: var(--font-weight-semibold); font-size: var(--text-3xl); line-height: 1; font-variant-numeric: lining-nums; color: var(--color-accent-on-dark); white-space: nowrap; }
+.fact-l { color: var(--color-text-on-dark-muted); }
+.module { margin-top: var(--space-5); padding: var(--space-5); background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.module h3 { font-size: var(--text-2xl); }
+.checks { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+.checks li { display: flex; gap: var(--space-3); align-items: flex-start; }
+.checks .icon { color: var(--color-success); margin-top: 0.125rem; }
+
+/* 7. Certificat (illustration en HTML/CSS) */
+.cert-grid { display: grid; gap: var(--space-5); margin-top: var(--space-5); align-items: center; }
+.cert-fig { margin: 0; }
+.cert-fig figcaption { margin-top: var(--space-2); color: var(--color-text-muted); }
+.cert {
+  position: relative; display: flex; width: 100%; max-width: 26rem; aspect-ratio: 1.414 / 1;
+  padding: 0.625rem; background: var(--color-white);
+  border: 2px solid var(--color-gold-dark);
+  box-shadow: var(--shadow-lg);
+}
+.cert-in {
+  position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.375rem; padding: 0.75rem; text-align: center;
+  border: 1px solid var(--color-gold-dark);
+}
+.cert-seal { position: absolute; top: 0.5rem; right: 0.5rem; width: 1.25rem; height: 1.25rem; color: var(--color-gold-dark); }
+.cert-brand { font-size: 0.6875rem; line-height: 1.3; letter-spacing: 0.14em; font-weight: var(--font-weight-semibold); color: var(--color-steel); }
+.cert-title { font-family: var(--font-heading); font-weight: var(--font-weight-semibold); font-size: 1.5rem; line-height: 1.1; color: var(--color-night); }
+.cert-small { font-size: 0.6875rem; line-height: 1.3; color: var(--color-steel); }
+.cert-name { padding: 0 1rem 0.125rem; border-bottom: 1px solid var(--color-gold-dark); font-family: var(--font-heading); font-weight: var(--font-weight-semibold); font-size: 1.5rem; line-height: 1.2; color: var(--color-night); }
+.cert-mod { font-family: var(--font-heading); font-weight: var(--font-weight-semibold); font-size: 1.25rem; line-height: 1.15; color: var(--color-blue); }
+
+/* 8. Formateur */
+.trainer {
+  display: grid; gap: var(--space-5); margin-top: var(--space-5); padding: var(--space-5);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+}
+.trainer-photo {
+  display: block; width: 100%; max-width: 15rem; height: auto; aspect-ratio: 4 / 5;
+  object-fit: cover; object-position: top; border-radius: var(--radius-md);
+}
+.plain-list { display: grid; gap: var(--space-3); list-style: disc; padding-left: var(--space-5); }
+.plain-list li { padding-left: var(--space-1); }
+.plain-list li::marker { color: var(--color-text-accent); }
+.trainer-role { margin-top: var(--space-1); color: var(--color-text-muted); }
+.trainer-bio { margin-top: var(--space-4); max-width: var(--measure); }
+.honors { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+.honors li { display: flex; align-items: center; gap: var(--space-3); }
+
+/* 9. Prix et paiement (bloc collant sur ordinateur) */
+.buy {
+  margin-block: var(--space-4) 0; padding: var(--space-6) var(--space-5);
+  background: var(--color-bg-dark-alt);
+  border: 1px solid var(--color-steel); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+.buy h2 { color: var(--color-text-on-dark); }
+.buy-price {
+  margin-top: var(--space-4);
+  font-family: var(--font-heading); font-weight: var(--font-weight-semibold);
+  font-size: var(--text-3xl); line-height: 1; font-variant-numeric: lining-nums;
+  color: var(--color-accent-on-dark); white-space: nowrap;
+}
+.buy-note { margin-top: var(--space-2); color: var(--color-text-on-dark-muted); }
+.pay-label { margin-top: var(--space-5); color: var(--color-text-on-dark-muted); }
+.pay-list { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.buy .pill-momo, .buy .pill-om { padding: var(--space-1) var(--space-3); }
+.buy-wa { display: flex; align-items: flex-start; gap: var(--space-2); margin-top: var(--space-3); color: var(--color-text-on-dark-muted); }
+.buy-wa .icon { color: var(--color-accent-on-dark); margin-top: 0.125rem; }
+.buy-actions { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
+.buy-test { display: none; }
+
+/* 10. FAQ (identique à l'accueil) */
+.faq details { border-bottom: 1px solid var(--color-border-strong); }
+.faq details:first-of-type { border-top: 1px solid var(--color-border-strong); }
+.faq summary {
+  list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  min-height: var(--tap-min); padding-block: var(--space-3);
+  font-weight: var(--font-weight-semibold); cursor: pointer;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .icon { transition: transform var(--transition-duration) var(--transition-ease); }
+.faq details[open] summary .icon { transform: rotate(180deg); }
+.faq details p { padding-bottom: var(--space-4); max-width: var(--measure); }
+
+/* 11. Appel final */
+.cta-final {
+  margin-block: calc(var(--space-section) / 2) var(--space-section);
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-bg-dark); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+}
+.cta-final h2 { color: var(--color-text-on-dark); }
+.cta-final p { margin-top: var(--space-3); color: var(--color-text-on-dark-muted); max-width: var(--measure); }
+.cta-actions { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
+
+/* ===== Pied de page (identique à l'accueil) ===== */
+.site-footer {
+  background: var(--color-bg-dark);
+  padding-block: var(--space-7) calc(var(--whatsapp-size) + var(--space-6));
+}
+.footer-top { display: grid; gap: var(--space-5); padding-bottom: var(--space-6); border-bottom: 1px solid var(--color-blue); }
+.footer-brand { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-heading); font-weight: var(--font-weight-semibold); font-size: var(--text-3xl); line-height: 1; }
+.footer-tag { margin-top: var(--space-2); color: var(--color-text-on-dark-muted); }
+.footer-cta-text { margin-bottom: var(--space-3); font-size: var(--text-lg); }
+.footer-cols { display: grid; gap: var(--space-6); padding-block: var(--space-6); }
+.footer-cols h2 { font-family: var(--font-body); font-size: var(--text-base); line-height: var(--leading-snug); color: var(--color-accent-on-dark); margin-bottom: var(--space-2); }
+.footer-cols a:not(.btn), .linklike {
+  display: inline-flex; align-items: center; min-height: var(--tap-min);
+}
+.linklike {
+  padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: var(--color-link-on-dark); text-decoration: underline; text-underline-offset: 0.2em;
+}
+.linklike:hover { color: var(--color-link-on-dark-hover); }
+.contact-list li { padding-block: var(--space-1); }
+.footer-legal { padding-top: var(--space-5); border-top: 1px solid var(--color-blue); color: var(--color-text-on-dark-muted); }
+
+/* ===== Bouton WhatsApp flottant (identique à l'accueil) ===== */
+.wa-float {
+  position: fixed; right: var(--space-4); bottom: var(--space-4); z-index: var(--z-whatsapp);
+  display: grid; place-items: center;
+  width: var(--whatsapp-size); height: var(--whatsapp-size);
+  border-radius: var(--radius-pill);
+  background: var(--whatsapp-bg); color: var(--whatsapp-icon);
+  box-shadow: var(--shadow-lg);
+}
+.wa-float .icon { width: 1.75rem; height: 1.75rem; }
+.wa-float:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset);
+  box-shadow: 0 0 0 var(--focus-offset) var(--color-white);
+}
+
+/* ===== Tablette (768 px) ===== */
+@media (min-width: 768px) {
+  .hero { padding-block: var(--space-3) var(--space-8); }
+  .hero .lead { order: 4; margin-top: var(--space-4); font-size: var(--text-lg); }
+  .hero-meta { order: 5; }
+  .hero-price { order: 6; }
+  .hero-actions { order: 7; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-4); }
+  .goals { grid-template-columns: 1fr 1fr; column-gap: var(--space-6); }
+  .audience { grid-template-columns: 1fr 1fr; }
+  .chap > summary { padding: var(--space-4) var(--space-5); }
+  .lessons { padding-inline: var(--space-5); }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); padding: var(--space-5); column-gap: var(--space-5); }
+  .facts li { grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-2); padding-block: 0; border-top: 0; }
+  .facts li + li { padding-left: var(--space-5); border-left: 1px solid var(--color-steel); }
+  .checks { grid-template-columns: 1fr 1fr; column-gap: var(--space-6); }
+  .cert-grid { grid-template-columns: 1fr 1fr; column-gap: var(--space-6); }
+  .trainer { grid-template-columns: 15rem minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }
+  .buy-actions { grid-template-columns: auto auto; justify-content: start; }
+  .cta-final { padding: var(--space-7) var(--space-6); }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-4); }
+  /* Un seul doré à l'écran : le bloc prix garde le bouton principal, l'appel final propose les deux secondaires */
+  .cta-final .btn-primary { display: none; }
+  .footer-cols { grid-template-columns: 1fr 1fr; }
+}
+
+/* ===== Ordinateur (1280 px) ===== */
+@media (min-width: 1280px) {
+  .site-header .wrap { max-width: calc(var(--container-max) + 2 * var(--gutter)); }
+  .nav-mobile { display: none; }
+  .nav-desktop { display: block; }
+  .nav-desktop ul { display: flex; gap: var(--space-1); }
+  .site-header .nav-desktop a {
+    display: inline-flex; align-items: center; min-height: var(--tap-min);
+    padding-inline: var(--space-3);
+    color: var(--color-text-on-dark); text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-desktop a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+  .nav-desktop a[aria-current="page"] { border-bottom-color: var(--color-gold); }
+  .header-tools { display: flex; align-items: center; gap: var(--space-3); }
+  .header-tools .lang-switch { gap: 0; }
+  .header-tools .lang-switch a {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: var(--tap-min); min-height: var(--tap-min);
+    color: var(--color-text-on-dark-muted); text-decoration: none;
+  }
+  .header-tools .lang-switch a[aria-current="true"] { color: var(--color-gold); font-weight: var(--font-weight-semibold); }
+  .header-tools .login-link { display: inline-flex; align-items: center; min-height: var(--tap-min); color: var(--color-text-on-dark-muted) !important; }
+
+  /* Deux colonnes : le bloc prix (droite) suit la lecture, de la bannière à l'appel final */
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    column-gap: var(--space-8);
+    grid-template-areas: "hero buy" "a buy" "b buy" "c buy";
+    grid-template-rows: auto auto auto auto;
+  }
+  .hero { grid-area: hero; padding-block: var(--space-3) var(--space-8); }
+  .col-a { grid-area: a; }
+  .col-b { grid-area: b; }
+  .cta-final { grid-area: c; }
+  .buy {
+    grid-area: buy; align-self: start; z-index: 1;
+    position: sticky; top: calc(var(--header-height) + var(--space-4));
+    margin-block: var(--space-6) 0;
+  }
+  .buy-actions { grid-template-columns: 1fr; }
+  .buy-test { display: inline-flex; }
+  /* Prix et boutons de la bannière : repris dans le bloc prix */
+  .hero-price, .hero-actions { display: none; }
+  .hero .lead { max-width: var(--measure); }
+
+  .footer-top { grid-template-columns: 1fr auto; align-items: end; }
+  .footer-cols { grid-template-columns: 1.2fr 1fr 1fr 1.2fr; gap: var(--space-6); }
+}
+</style>
+</head>
+<body>
+
+<!-- Icônes : même jeu que l'accueil -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-level" viewBox="0 0 24 24"><path d="M5 19v-5M12 19V9M19 19V4"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.500-7"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M9 21h6M10 17h4"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.500l5-3v9l-5-3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M11 18.500h2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-burger" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.500V16c0 1.500 2.700 3 6 3s6-1.500 6-3v-4.500"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 7l11-3v3M16 13.500h2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3z"/><path d="M9 8.500c0 3.600 2.900 6.500 6.500 6.500l.9-1.800-1.900-1-.9.800a4.200 4.200 0 0 1-2-2l.8-.9-1-1.900z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<!-- ===== EN-TÊTE (identique à l'accueil ; « Formations » actif) ===== -->
+<header class="site-header dark">
+  <div class="wrap header-bar">
+    <a class="brand" href="#" data-href="/fr/" aria-label="E-digi Learning, accueil"><span class="brand-mark"><img src="../public/images/logo-embleme.webp" alt="" width="40" height="40"></span>E-digi Learning</a>
+
+    <nav class="nav-desktop" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#" data-href="/fr/">Accueil</a></li>
+        <li><a href="#" data-href="/fr/formations" aria-current="page">Formations</a></li>
+        <li><a href="#" data-href="/fr/a-propos">À propos</a></li>
+        <li><a href="#" data-href="/fr/tarifs">Tarifs</a></li>
+        <li><a href="#" data-href="/fr/blog">Blog</a></li>
+        <li><a href="#" data-href="/fr/contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <div class="lang-switch" role="group" aria-label="Langue">
+        <a href="#" data-href="/fr/formations/social-media-management" aria-current="true" lang="fr">FR</a>
+        <a href="#" data-href="/en/courses/social-media-management" lang="en" hreflang="en">EN</a>
+      </div>
+      <a class="login-link" href="https://edigi-learning.lovable.app/auth" target="_blank" rel="noopener">Se connecter<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a>
+      <a class="btn btn-secondary-dark btn-sm" href="#" data-href="/fr/formations">S'inscrire</a>
+    </div>
+
+    <details class="nav-mobile">
+      <summary>
+        <svg class="icon i-burger" aria-hidden="true"><use href="#i-burger"/></svg>
+        <svg class="icon i-close" aria-hidden="true"><use href="#i-close"/></svg>
+        <span>Menu</span>
+      </summary>
+      <div class="menu-panel">
+        <nav aria-label="Navigation principale">
+          <ul>
+            <li><a href="#" data-href="/fr/">Accueil</a></li>
+            <li><a href="#" data-href="/fr/formations" aria-current="page">Formations</a></li>
+            <li><a href="#" data-href="/fr/a-propos">À propos</a></li>
+            <li><a href="#" data-href="/fr/tarifs">Tarifs</a></li>
+            <li><a href="#" data-href="/fr/blog">Blog</a></li>
+            <li><a href="#" data-href="/fr/contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="menu-actions">
+          <div class="lang-switch" role="group" aria-label="Langue">
+            <a href="#" data-href="/fr/formations/social-media-management" aria-current="true" lang="fr">FR</a>
+            <a href="#" data-href="/en/courses/social-media-management" lang="en" hreflang="en">EN</a>
+          </div>
+          <a class="login-link" href="https://edigi-learning.lovable.app/auth" target="_blank" rel="noopener">Se connecter<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a>
+          <a class="btn btn-secondary-dark" href="#" data-href="/fr/formations">S'inscrire</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<div class="wrap layout">
+
+<!-- ===== 2. BANNIÈRE ===== -->
+<section class="hero dark" aria-labelledby="titre-fiche">
+  <nav class="crumbs" aria-label="Fil d'Ariane">
+    <ol>
+      <li><a href="#" data-href="/fr/formations">Formations</a></li>
+      <li><span aria-current="page">Social Media Management</span></li>
+    </ol>
+  </nav>
+  <p class="eyebrow">Module de formation</p>
+  <h1 id="titre-fiche">Social Media Management</h1>
+  <ul class="hero-meta" aria-label="Caractéristiques de la formation">
+    <li class="meta"><svg class="icon" aria-hidden="true"><use href="#i-level"/></svg>Intermédiaire</li>
+    <li class="meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>20&nbsp;h</li>
+    <li class="meta"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>1 chapitre · 10 leçons</li>
+    <li class="meta"><svg class="icon" aria-hidden="true"><use href="#i-live"/></svg>3 sessions en direct par semaine</li>
+  </ul>
+  <p class="hero-price"><strong>25&#8239;000&nbsp;FCFA</strong><span>Paiement unique pour ce module</span></p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="https://edigi-learning.lovable.app/courses/social-media-management" target="_blank" rel="noopener">S'inscrire à cette formation<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a>
+    <a class="btn btn-secondary-dark" href="#" data-href="/fr/test-gratuit">Faire le test gratuit</a>
+    <a class="btn btn-secondary-dark" href="https://wa.me/237682830316?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20la%20formation%20%C2%AB%20Social%20Media%20Management%20%C2%BB.%20Pouvez-vous%20m'aider%20pour%20l'inscription%20%3F" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Poser une question sur WhatsApp<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a>
+  </div>
+  <p class="lead">Formation complète pour apprendre à gérer professionnellement les réseaux sociaux, construire une stratégie digitale, créer du contenu performant, analyser les résultats et piloter des campagnes publicitaires.</p>
+</section>
+
+<div class="col-a">
+
+<!-- ===== 3. OBJECTIFS ===== -->
+<section class="sec" aria-labelledby="titre-objectifs">
+  <h2 id="titre-objectifs">Objectifs de la formation</h2>
+  <p class="sec-intro">À la fin du module, vous saurez&nbsp;:</p>
+  <ul class="goals">
+    <li><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>Définir une stratégie Social Media</span></li>
+    <li><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>Construire une identité de marque</span></li>
+    <li><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>Planifier du contenu</span></li>
+    <li><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>Utiliser Canva et l'IA</span></li>
+    <li><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>Gérer des campagnes publicitaires</span></li>
+    <li><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>Produire un reporting professionnel</span></li>
+  </ul>
+</section>
+
+<!-- ===== 4. PUBLIC VISÉ ET PRÉREQUIS (textes non fournis : marqueurs visibles) ===== -->
+<section class="sec" aria-labelledby="titre-public">
+  <h2 id="titre-public">Public visé et prérequis</h2>
+  <div class="audience">
+    <div>
+      <h3>Public visé</h3>
+      <ul class="plain-list">
+        <li>Étudiants et jeunes diplômés qui veulent une compétence recherchée dans le digital</li>
+        <li>Entrepreneurs et commerçants qui veulent mieux vendre sur les réseaux sociaux</li>
+        <li>Salariés en reconversion vers les métiers des réseaux sociaux</li>
+        <li>Entreprises et organisations qui gèrent leur communication en interne</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Prérequis</h3>
+      <ul class="plain-list">
+        <li>Connaître les bases du marketing digital. Vous débutez&nbsp;? Commencez par notre formation gratuite «&nbsp;<a href="#" data-href="/fr/formations/intro-marketing-digital">Introduction au Marketing Digital</a>&nbsp;».</li>
+        <li>Savoir utiliser au moins un réseau social, comme Facebook ou Instagram</li>
+        <li>Avoir un téléphone et une connexion internet. Un ordinateur est recommandé pour être plus à l'aise dans les exercices pratiques.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. PROGRAMME ===== -->
+<section class="sec" aria-labelledby="titre-programme">
+  <h2 id="titre-programme">Programme</h2>
+  <p class="sec-intro">Un exercice après chaque leçon (50&nbsp;% pour avancer).</p>
+  <div class="chapters">
+    <details class="chap" open>
+      <summary>
+        <span class="chap-title">Chapitre 1&nbsp;: Social Media Management</span>
+        <span class="chap-count">10 leçons<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+      </summary>
+      <ol class="lessons">
+        <li><div><p class="l-title">Introduction au Social Media Management</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li>
+        <li><div><p class="l-title">Élaborer une stratégie Social Media</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li>
+        <li><div><p class="l-title">Branding et identité de marque</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li>
+        <li><div><p class="l-title">Stratégie de contenu (Content Strategy)</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li>
+        <li><div><p class="l-title">Création de contenus avec Canva et l'Intelligence Artificielle</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li>
+        <li><div><p class="l-title">Gestion professionnelle des réseaux sociaux</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li>
+        <li><div><p class="l-title">Social Media Advertising</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li>
+        <li><div><p class="l-title">Analytics et Reporting</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li>
+        <li><div><p class="l-title">Gestion avancée du Social Media</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li>
+        <li><div><p class="l-title">Projet professionnel</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<!-- ===== 6. FORMAT ET CONTENU DU MODULE ===== -->
+<section class="sec" aria-labelledby="titre-format">
+  <h2 id="titre-format">Format et contenu du module</h2>
+  <ul class="facts">
+    <li><span class="fact-n">100&nbsp;%</span><span class="fact-l">en ligne, sur téléphone ou ordinateur</span></li>
+    <li><span class="fact-n">3</span><span class="fact-l">sessions en direct par semaine</span></li>
+    <li><span class="fact-n">2&nbsp;h</span><span class="fact-l">par séance</span></li>
+  </ul>
+  <div class="module">
+    <h3>Ce que comprend le module</h3>
+    <ul class="checks">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Un exercice après chaque leçon (50&nbsp;% pour avancer)</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>3 sessions en direct par semaine, 2&nbsp;h chacune</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Un examen final sur tout le module</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Un certificat E-digi Learning en PDF</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Accès pendant toute la durée du module</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Paiement finalisé sur WhatsApp</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 7. CERTIFICAT ===== -->
+<section class="sec" aria-labelledby="titre-certificat">
+  <h2 id="titre-certificat">Certificat</h2>
+  <div class="cert-grid">
+    <p class="sec-intro">Réussissez l'exercice de chaque leçon puis l'examen final (60&nbsp;%)&nbsp;: vous recevez votre certificat E-digi Learning en PDF, à télécharger et à partager sur LinkedIn ou WhatsApp.</p>
+    <figure class="cert-fig">
+      <div class="cert" role="img" aria-label="Exemple de certificat : E-digi Learning, certificat de réussite. E-digi Learning certifie que [Votre nom] a validé le module de formation Social Media Management.">
+        <div class="cert-in" aria-hidden="true">
+          <svg class="icon cert-seal"><use href="#i-badge"/></svg>
+          <span class="cert-brand">E-DIGI LEARNING</span>
+          <span class="cert-title">Certificat de réussite</span>
+          <span class="cert-small">E-digi Learning certifie que</span>
+          <span class="cert-name">[Votre nom]</span>
+          <span class="cert-small">a validé le module de formation</span>
+          <span class="cert-mod">Social Media Management</span>
+        </div>
+      </div>
+      <figcaption>Exemple de certificat</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== 8. FORMATEUR ===== -->
+<section class="sec" aria-labelledby="titre-formateur">
+  <h2 id="titre-formateur">Votre formateur</h2>
+  <div class="trainer">
+    <img class="trainer-photo" src="../public/images/isaac-nginya-njoh.webp" width="480" height="600" loading="lazy" alt="Portrait d'Isaac Nginya Njoh, formateur et fondateur d'E-digi Learning">
+    <div>
+      <h3>Isaac Nginya Njoh</h3>
+      <p class="trainer-role">Marketeur digital · Fondateur d'E-digi Learning · Douala</p>
+      <p class="trainer-bio">Passionné par le marketing digital, j'ai développé une expertise en stratégie digitale, publicité en ligne (Facebook et Instagram Ads), SEO, email marketing et analytics, puis j'ai fondé E-digi Learning pour transmettre ces compétences. Mon objectif&nbsp;: transmettre, innover et accompagner la performance digitale des marques.</p>
+      <ul class="honors">
+        <li><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-badge"/></svg></span><span>Certifié en marketing numérique — D-CLIC (OIF), 2025</span></li>
+        <li><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg></span><span>Prix du Génie Digital — Digital College Cameroun, 2025</span></li>
+      </ul>
+      <p><a class="link-arrow" href="#" data-href="/fr/a-propos">Voir son parcours complet <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </div>
+</section>
+
+</div><!-- /col-a -->
+
+<!-- ===== 9. PRIX ET PAIEMENT (collant sur ordinateur) ===== -->
+<section class="buy dark" aria-labelledby="titre-prix">
+  <h2 id="titre-prix">Prix et paiement</h2>
+  <p class="buy-price">25&#8239;000&nbsp;FCFA</p>
+  <p class="buy-note">Paiement unique pour ce module</p>
+  <p class="pay-label" id="pay-label">Paiement par</p>
+  <ul class="pay-list" aria-labelledby="pay-label">
+    <li class="pill-momo">MTN MoMo</li>
+    <li class="pill-om">Orange Money</li>
+  </ul>
+  <p class="buy-wa"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Paiement finalisé sur WhatsApp</span></p>
+  <div class="buy-actions">
+    <a class="btn btn-primary" href="https://edigi-learning.lovable.app/courses/social-media-management" target="_blank" rel="noopener">S'inscrire à cette formation<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a>
+    <a class="btn btn-secondary-dark buy-test" href="#" data-href="/fr/test-gratuit">Faire le test gratuit</a>
+    <a class="btn btn-secondary-dark" href="https://wa.me/237682830316?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20la%20formation%20%C2%AB%20Social%20Media%20Management%20%C2%BB.%20Pouvez-vous%20m'aider%20pour%20l'inscription%20%3F" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Poser une question sur WhatsApp<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a>
+  </div>
+</section>
+
+<div class="col-b">
+<!-- ===== 10. FAQ ===== -->
+<section class="sec faq" aria-labelledby="titre-faq">
+  <h2 id="titre-faq">Questions fréquentes</h2>
+  <div>
+    <details>
+      <summary>Comment payer&nbsp;?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <p>Par MTN MoMo ou Orange Money. Faites votre demande d'inscription sur la page de la formation&nbsp;: vous serez redirigé vers notre WhatsApp (+237&nbsp;682&nbsp;830&nbsp;316) pour finaliser le paiement.</p>
+    </details>
+    <details>
+      <summary>Quand vais-je recevoir mon code d'accès&nbsp;?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <p>Dès la confirmation de votre paiement. Vous le saisissez dans «&nbsp;J'ai déjà un code d'accès&nbsp;» pour débloquer le module.</p>
+    </details>
+    <details>
+      <summary>Combien de temps dure l'accès&nbsp;?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <p>L'accès est limité à la durée du module&nbsp;: il prend fin quand le module se termine.</p>
+    </details>
+    <details>
+      <summary>Y a-t-il des cours en direct&nbsp;?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <p>Oui&nbsp;: 3 sessions en direct par semaine, de 2&nbsp;h chacune. Les jours et heures sont fixés selon votre disponibilité.</p>
+    </details>
+    <details>
+      <summary>Puis-je suivre la formation sur mon téléphone&nbsp;?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <p>Oui, toute la plateforme est pensée pour le téléphone.</p>
+    </details>
+  </div>
+</section>
+</div><!-- /col-b -->
+
+<!-- ===== 11. APPEL FINAL ===== -->
+<section class="cta-final dark" aria-labelledby="titre-cta">
+  <h2 id="titre-cta">Prêt à commencer&nbsp;?</h2>
+  <p>Une question avant de vous inscrire&nbsp;? Écrivez-nous sur WhatsApp, ou faites le test gratuit pour connaître votre niveau.</p>
+  <div class="cta-actions">
+    <a class="btn btn-primary" href="https://edigi-learning.lovable.app/courses/social-media-management" target="_blank" rel="noopener">S'inscrire à cette formation<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a>
+    <a class="btn btn-secondary-dark" href="#" data-href="/fr/test-gratuit">Faire le test gratuit</a>
+    <a class="btn btn-secondary-dark" href="https://wa.me/237682830316?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20la%20formation%20%C2%AB%20Social%20Media%20Management%20%C2%BB.%20Pouvez-vous%20m'aider%20pour%20l'inscription%20%3F" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Poser une question sur WhatsApp<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a>
+  </div>
+</section>
+
+</div><!-- /layout -->
+</main>
+
+<!-- ===== PIED DE PAGE (identique à l'accueil) ===== -->
+<footer class="site-footer dark">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <p class="footer-brand"><span class="brand-mark brand-mark-lg"><img src="../public/images/logo-embleme.webp" alt="" width="48" height="48"></span>E-digi Learning</p>
+        <p class="footer-tag">La meilleure école digitale en ligne</p>
+      </div>
+      <div class="footer-cta">
+        <p class="footer-cta-text">Une question&nbsp;? Écrivez-nous.</p>
+        <a class="btn btn-secondary-dark" href="https://wa.me/237682830316?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20la%20formation%20%C2%AB%20Social%20Media%20Management%20%C2%BB.%20Pouvez-vous%20m'aider%20pour%20l'inscription%20%3F" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Écrire sur WhatsApp<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a>
+      </div>
+    </div>
+
+    <div class="footer-cols">
+      <nav aria-labelledby="pied-formations">
+        <h2 id="pied-formations">Formations</h2>
+        <ul>
+          <li><a href="#" data-href="/fr/formations/intro-marketing-digital">Introduction au Marketing Digital</a></li>
+          <li><a href="#" data-href="/fr/formations/social-media-management">Social Media Management</a></li>
+          <li><a href="#" data-href="/fr/formations/community-management-pro">Community Management Pro</a></li>
+          <li><a href="#" data-href="/fr/formations/ia-mastery-program">IA Mastery Program</a></li>
+          <li><a href="#" data-href="/fr/formations">Voir toutes les formations</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="pied-ecole">
+        <h2 id="pied-ecole">E-digi Learning</h2>
+        <ul>
+          <li><a href="#" data-href="/fr/a-propos">À propos</a></li>
+          <li><a href="#" data-href="/fr/accompagnement">Accompagnement</a></li>
+          <li><a href="#" data-href="/fr/tarifs">Tarifs</a></li>
+          <li><a href="#" data-href="/fr/blog">Blog</a></li>
+          <li><a href="#" data-href="/fr/test-gratuit">Test gratuit</a></li>
+          <li><a href="#" data-href="/fr/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="pied-infos">
+        <h2 id="pied-infos">Informations</h2>
+        <ul>
+          <li><a href="#" data-href="/fr/mentions-legales">Mentions légales</a></li>
+          <li><a href="#" data-href="/fr/politique-confidentialite">Politique de confidentialité</a></li>
+          <li><a href="#" data-href="/fr/cgv">CGV</a></li>
+          <li><button type="button" class="linklike">Gérer les cookies</button></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Nous joindre</h2>
+        <ul class="contact-list">
+          <li><a href="https://wa.me/237682830316" target="_blank" rel="noopener">WhatsApp +237&nbsp;682&nbsp;830&nbsp;316<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a></li>
+          <li>Douala (Cameroun)</li>
+          <li><a href="mailto:isaacnginya08@gmail.com" style="overflow-wrap:anywhere">isaacnginya08@gmail.com</a></li>
+          <li><a href="https://www.facebook.com/share/19wsVMepjo/" target="_blank" rel="noopener">Facebook<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer-legal">© 2026 E-digi Learning. Tous droits réservés.</p>
+  </div>
+</footer>
+
+<!-- Bouton WhatsApp flottant (vert de la charte, validé par Isaac sur l'accueil) : message « Fiche formation » -->
+<a class="wa-float" href="https://wa.me/237682830316?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20la%20formation%20%C2%AB%20Social%20Media%20Management%20%C2%BB.%20Pouvez-vous%20m'aider%20pour%20l'inscription%20%3F" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp (s'ouvre dans un nouvel onglet)">
+  <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+</a>
+
+</body>
+</html>

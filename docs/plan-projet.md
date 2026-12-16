@@ -7,7 +7,7 @@ Mise à jour par Marc (chef de projet) après chaque `/revue-livrable`.
 | Jalon | Date cible | Statut |
 |---|---|---|
 | J1 : comptes gratuits créés, squelette en ligne, design system | 22/12/2026 | À faire |
-| J2 : maquettes accueil + fiche formation validées par Isaac | 23/12/2026 | À faire |
+| J2 : maquettes accueil + fiche formation validées par Isaac | 23/12/2026 | Validé (16/12/2026) |
 | J3 : **V0 en ligne** sur edigilearning.pages.dev (accueil FR, test gratuit, WhatsApp, suivi) | 30/12/2026 | À faire |
 | J4 : bilingue, contenus éditables, toutes les pages créées | 19/01/2027 | À faire |
 | J5 : **V1 en ligne après recette** | 26/01/2027 (marge : 02/02) | À faire |
@@ -23,8 +23,8 @@ Mise à jour par Marc (chef de projet) après chaque `/revue-livrable`.
 | V05 | Design system repris de la plateforme | design-uiux | P1 | V01 | 0,5 j | `src/styles/tokens.css` | Validé |
 | **Phase 1 : Maquettes (→23/12)** ||||||||
 | V06 | Maquette de l'accueil, mobile 360 px et ordinateur | design-uiux | P1 | V03, V05 | 1,5 j | `maquettes/accueil.html` | Validé |
-| V07 | Maquette de la fiche formation, mobile et ordinateur | design-uiux | P1 | V06 | 1 j | `maquettes/fiche-formation.html` | En cours |
-| — | **Validation écrite des maquettes par Isaac** | Isaac | — | V06, V07 | — | Message « maquettes validées » | À faire |
+| V07 | Maquette de la fiche formation, mobile et ordinateur | design-uiux | P1 | V06 | 1 j | `maquettes/fiche-formation.html` | Validé |
+| — | **Validation écrite des maquettes par Isaac** | Isaac | — | V06, V07 | — | Message « maquettes validées » | Validé |
 | **Phase 2 : V0 (→30/12)** ||||||||
 | V08 | Layout, en-tête, menu mobile, pied de page, bouton WhatsApp flottant, boutons d'action | frontend | P1 | validation | 1,5 j | Composants | À faire |
 | V25a | Politique de confidentialité FR (modèle, à faire valider par un juriste), sortie de V25 | contenu-marketing | P1 | V03 | 0,5 j | Texte FR dans `src/content/` | À faire |
