@@ -16,7 +16,7 @@ Mise à jour par Marc (chef de projet) après chaque `/revue-livrable`.
 | # | Tâche | Agent | Prio | Dépend de | Durée | Livrable | Statut |
 |---|---|---|---|---|---|---|---|
 | **Phase 0 : Cadrage (16→22/12)** ||||||||
-| V01 | Créer le projet Astro (squelette, structure de dossiers, `tokens.css` vide) | frontend | P1 | — | 0,5 j | `npm run build` OK | À valider |
+| V01 | Créer le projet Astro (squelette, structure de dossiers, `tokens.css` vide) | frontend | P1 | — | 0,5 j | `npm run build` OK | Validé |
 | V02 | Guide pour créer les comptes GitHub et Cloudflare, `.gitignore`, `_headers` ; relier le dépôt à Cloudflare Pages | devops | P1 | V01 | 0,5 j | `docs/guides/publication.md`, squelette en ligne | À faire |
 | V03 | Arborescence, mots-clés FR/EN, plan de suivi, liens UTM | contenu-marketing | P1 | — | 1 j | `docs/arborescence.md`, `docs/plan-suivi.md` | Validé |
 | V04 | Inventaire des contenus : ce qui existe (`docs/source-plateforme/`) et ce qu'Isaac doit fournir | contenu-marketing | P1 | — | 0,5 j | `docs/contenus-a-fournir.md` | À faire |
