@@ -23,6 +23,18 @@ export const ficheFormation = (slug: string): string => `${PLATEFORME}/courses/$
  * (remplacées par `variables`, ou par du vide si absentes). Aucune donnée personnelle dans le message.
  */
 export function lienWhatsapp(modele: string, variables: Record<string, string | undefined> = {}): string {
+  return `${liens.whatsapp}?text=${messageEncode(modele, variables)}`;
+}
+
+/**
+ * Lien de PARTAGE WhatsApp : sans numéro, le visiteur choisit ses contacts (quiz, V10).
+ * Même remplacement des variables et même encodage que `lienWhatsapp`.
+ */
+export function lienPartageWhatsapp(modele: string, variables: Record<string, string | undefined> = {}): string {
+  return `https://wa.me/?text=${messageEncode(modele, variables)}`;
+}
+
+function messageEncode(modele: string, variables: Record<string, string | undefined>): string {
   const texte = modele.replace(/\{(\w+)\}/g, (_, nom: string) => variables[nom] ?? '');
-  return `${liens.whatsapp}?text=${encodeURIComponent(texte)}`;
+  return encodeURIComponent(texte);
 }

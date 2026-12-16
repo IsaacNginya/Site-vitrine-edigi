@@ -1,0 +1,534 @@
+---
+// Quiz du test gratuit (V10) : 8 questions, une à la fois. Textes : src/i18n/quiz-fr.json (quiz.json d'Isaac).
+// Le HTML est rendu ici ; le script en bas de fichier (sans dépendance) pilote la partie.
+// Événements de suivi : contrat documenté dans src/config/suivi.ts (CustomEvent `edigi:suivi`).
+import Bouton from './Bouton.astro';
+import Icone from './Icone.astro';
+import { textesQuiz } from '../i18n/quiz';
+import { textes, type Langue } from '../i18n';
+import { adresse } from '../config/navigation';
+import { ficheFormation, lienWhatsapp } from '../config/liens';
+
+interface Props {
+  langue?: Langue;
+}
+
+const { langue = 'fr' } = Astro.props;
+const q = textesQuiz(langue);
+const a = q.ajouts;
+const total = q.questions.length;
+const slug = 'intro-marketing-digital';
+// Adresse absolue de la page du test, pour le message de partage (Astro.site = astro.config.mjs).
+const urlTest = new URL(adresse(langue, 'testGratuit'), Astro.site).href;
+
+// Données lues par le script : tout ce qui s'affiche vient d'ici, rien n'est écrit en dur dans le script.
+const donnees = {
+  total,
+  questions: q.questions.map(({ q: question, answers, correct, explanation }) => ({ question, answers, correct, explanation })),
+  textes: {
+    question: q.question,
+    progression: a.progression,
+    suivante: q.next,
+    resultat: q.results,
+    correct: q.correct,
+    incorrect: q.incorrect,
+    bonneReponseMarque: a.bonneReponseMarque,
+    votreReponseIncorrecte: a.votreReponseIncorrecte,
+    explication: q.explanation,
+    score: q.score,
+    niveaux: { debutant: q.beginner, intermediaire: q.intermediate, avance: q.advanced },
+  },
+  // Message de partage de quiz.json, non modifié ({score} et {url} remplacés par le script).
+  modelePartage: q.shareMessage,
+  urlTest,
+};
+
+const urlSansJs = lienWhatsapp(textes(langue).whatsapp.messages.defaut);
+---
+
+<noscript>
+  <div class="quiz-sans-js">
+    <p>{a.sansJavascript}</p>
+    <Bouton href={urlSansJs} variante="secondaire" icone="chat" langue={langue}>{a.sansJavascriptBouton}</Bouton>
+  </div>
+</noscript>
+
+<div class="quiz" data-quiz hidden>
+  <script type="application/json" data-quiz-donnees set:html={JSON.stringify(donnees)} />
+
+  <!-- Modèles d'icônes copiés par le script (réponse juste / réponse choisie fausse) -->
+  <template data-quiz-icone-coche><Icone nom="coche" /></template>
+  <template data-quiz-icone-croix><Icone nom="fermer" /></template>
+
+  <!-- ===== Une question ===== -->
+  <div data-quiz-vue-question>
+    <p class="quiz__progression" id="quiz-progression" data-quiz-progression>{q.question} 1/{total}</p>
+    <div class="quiz__barre" aria-hidden="true"><span data-quiz-barre></span></div>
+
+    <h2 class="quiz__question" id="quiz-question" tabindex="-1" aria-describedby="quiz-progression" data-quiz-titre></h2>
+    <div class="quiz__reponses" role="group" aria-labelledby="quiz-question" data-quiz-reponses></div>
+
+    <!-- Zone annoncée aux lecteurs d'écran : toujours présente, son contenu apparaît après la réponse -->
+    <div class="quiz__annonce" aria-live="polite" data-quiz-retour>
+      <div class="quiz__retour" hidden data-quiz-retour-boite>
+        <p class="quiz__verdict">
+          <span class="quiz__verdict-icone quiz__verdict-icone--ok" data-quiz-icone-ok hidden><Icone nom="coche" /></span>
+          <span class="quiz__verdict-icone quiz__verdict-icone--ko" data-quiz-icone-ko hidden><Icone nom="fermer" /></span>
+          <span data-quiz-verdict></span>
+        </p>
+        <p class="quiz__explication"><strong>{q.explanation}{langue === 'fr' ? ' :' : ':'}</strong> <span data-quiz-explication></span></p>
+      </div>
+    </div>
+
+    <div class="quiz__actions" hidden data-quiz-actions>
+      <Bouton variante="principal" langue={langue} attrs={{ 'data-quiz-suivant': '' }}>{q.next}</Bouton>
+    </div>
+  </div>
+
+  <!-- ===== Résultat ===== -->
+  <div class="quiz__resultat" hidden data-quiz-vue-resultat>
+    <h2 class="quiz__titre-resultat" tabindex="-1" data-quiz-titre-resultat>
+      <span class="quiz__score-libelle">{q.score}</span>{" "}
+      <span class="quiz__score" data-quiz-score></span>
+    </h2>
+    <p class="quiz__message" data-quiz-message></p>
+    <div class="quiz__resultat-actions">
+      <Bouton
+        href={ficheFormation(slug)}
+        variante="principal"
+        suivi={{ evenement: 'clic_inscription', destination: 'fiche_plateforme', formationSlug: slug }}
+        emplacement="quiz"
+        langue={langue}
+      >
+        {q.start}
+      </Bouton>
+      <Bouton
+        href="https://wa.me/"
+        variante="secondaire"
+        icone="chat"
+        suivi={{ evenement: 'clic_partage_test' }}
+        emplacement="quiz"
+        attrs={{ 'data-quiz-partage': '' }}
+        langue={langue}
+      >
+        {q.share}
+      </Bouton>
+      <Bouton variante="secondaire" langue={langue} attrs={{ 'data-quiz-recommencer': '' }}>{q.restart}</Bouton>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  /* Bloc noscript */
+  .quiz-sans-js {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+    padding: var(--space-5);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  /* Carte du quiz : même carte blanche que les formations de l'accueil */
+  .quiz {
+    padding: var(--space-4);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .quiz__progression {
+    margin-bottom: var(--space-2);
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-semibold);
+  }
+  .quiz__barre {
+    height: 0.5rem;
+    margin-bottom: var(--space-5);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg-alt);
+    overflow: hidden;
+  }
+  .quiz__barre span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-blue);
+    transition: width calc(var(--transition-duration) * 2) var(--transition-ease);
+  }
+
+  .quiz__question {
+    margin-bottom: var(--space-5);
+    font-size: var(--text-2xl);
+  }
+
+  .quiz__reponses {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .quiz__reponse {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: var(--button-min-height);
+    padding: var(--space-3) var(--space-4);
+    border: var(--button-border-width) solid var(--color-border-strong);
+    border-radius: var(--button-radius);
+    background: var(--color-bg-card);
+    color: var(--color-text);
+    font: inherit;
+    line-height: var(--leading-snug);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color var(--transition-duration) var(--transition-ease),
+      border-color var(--transition-duration) var(--transition-ease);
+  }
+  .quiz__reponse:hover {
+    background: var(--color-bg);
+    border-color: var(--color-blue);
+  }
+  /* Après la réponse : les boutons ne sont plus cliquables. Le texte garde sa couleur (contraste). */
+  .quiz__reponse[aria-disabled='true'],
+  .quiz__reponse:disabled {
+    cursor: default;
+    color: var(--color-text);
+  }
+  .quiz__reponse[aria-disabled='true']:hover,
+  .quiz__reponse:disabled:hover {
+    background: var(--color-bg-card);
+    border-color: var(--color-border-strong);
+  }
+  .quiz__reponse:disabled {
+    border-color: var(--color-border);
+  }
+  /* Bonne réponse : contour vert + coche. Réponse fausse choisie : contour en tirets + croix.
+     Le sens ne repose jamais sur la couleur seule. */
+  .quiz__reponse--juste,
+  .quiz__reponse--juste:hover,
+  .quiz__reponse--juste[aria-disabled='true']:hover {
+    border-color: var(--color-success);
+    background: var(--color-bg);
+  }
+  .quiz__reponse--fausse,
+  .quiz__reponse--fausse:hover,
+  .quiz__reponse--fausse[aria-disabled='true']:hover {
+    border-style: dashed;
+    border-color: var(--color-text);
+    background: var(--color-bg);
+  }
+  .quiz__marque {
+    display: inline-flex;
+    flex: none;
+  }
+  .quiz__reponse--juste .quiz__marque {
+    color: var(--color-success);
+  }
+  .quiz__reponse--fausse .quiz__marque {
+    color: var(--color-text);
+  }
+
+  /* Retour après la réponse */
+  .quiz__annonce {
+    margin-top: var(--space-5);
+  }
+  .quiz__retour {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+  }
+  .quiz__verdict {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-snug);
+  }
+  .quiz__verdict-icone {
+    display: inline-flex;
+  }
+  .quiz__verdict-icone--ok {
+    color: var(--color-success);
+  }
+  .quiz__verdict-icone--ko {
+    color: var(--color-text);
+  }
+  .quiz__explication {
+    margin-top: var(--space-2);
+  }
+  .quiz__actions {
+    display: grid;
+    margin-top: var(--space-5);
+    /* Quand le script fait défiler jusqu'ici, le bouton WhatsApp flottant ne recouvre pas « Question suivante » */
+    scroll-margin-bottom: calc(var(--whatsapp-size) + var(--space-5));
+  }
+
+  /* Résultat */
+  .quiz__resultat {
+    display: grid;
+    gap: var(--space-4);
+    text-align: center;
+    justify-items: center;
+  }
+  .quiz__titre-resultat {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .quiz__score-libelle {
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-semibold);
+  }
+  .quiz__score {
+    font-size: var(--text-4xl);
+    font-variant-numeric: lining-nums;
+  }
+  .quiz__message {
+    max-width: var(--measure);
+    font-size: var(--text-lg);
+  }
+  .quiz__resultat-actions {
+    display: grid;
+    gap: var(--space-3);
+    width: 100%;
+    max-width: 24rem;
+    margin-top: var(--space-3);
+  }
+
+  @media (min-width: 768px) {
+    .quiz {
+      padding: var(--space-6);
+    }
+    .quiz__actions {
+      justify-items: start;
+    }
+  }
+</style>
+
+<script>
+  import { lienPartageWhatsapp } from '../config/liens';
+  import { EVENEMENT_SUIVI, type DetailSuivi, type NiveauTest } from '../config/suivi';
+
+  interface Question {
+    question: string;
+    answers: string[];
+    correct: number; // index AVANT mélange
+    explanation: string;
+  }
+  interface Donnees {
+    total: number;
+    questions: Question[];
+    textes: {
+      question: string;
+      progression: string;
+      suivante: string;
+      resultat: string;
+      correct: string;
+      incorrect: string;
+      bonneReponseMarque: string;
+      votreReponseIncorrecte: string;
+      explication: string;
+      score: string;
+      niveaux: Record<NiveauTest, string>;
+    };
+    modelePartage: string;
+    urlTest: string;
+  }
+
+  const racine = document.querySelector<HTMLElement>('[data-quiz]');
+  if (racine) demarrerQuiz(racine);
+
+  function demarrerQuiz(racine: HTMLElement) {
+    const donnees: Donnees = JSON.parse(racine.querySelector('[data-quiz-donnees]')!.textContent ?? '{}');
+    const { questions, textes: tx, total } = donnees;
+    const el = <T extends HTMLElement = HTMLElement>(sel: string) => racine.querySelector<T>(sel)!;
+
+    const vueQuestion = el('[data-quiz-vue-question]');
+    const vueResultat = el('[data-quiz-vue-resultat]');
+    const progression = el('[data-quiz-progression]');
+    const barre = el('[data-quiz-barre]');
+    const titre = el('[data-quiz-titre]');
+    const zoneReponses = el('[data-quiz-reponses]');
+    const boiteRetour = el('[data-quiz-retour-boite]');
+    const iconeOk = el('[data-quiz-icone-ok]');
+    const iconeKo = el('[data-quiz-icone-ko]');
+    const verdict = el('[data-quiz-verdict]');
+    const explication = el('[data-quiz-explication]');
+    const zoneActions = el('[data-quiz-actions]');
+    const boutonSuivant = el('[data-quiz-suivant]');
+    const titreResultat = el('[data-quiz-titre-resultat]');
+    const scoreAffiche = el('[data-quiz-score]');
+    const message = el('[data-quiz-message]');
+    const partage = el<HTMLAnchorElement>('[data-quiz-partage]');
+    const modeleCoche = el<HTMLTemplateElement>('[data-quiz-icone-coche]');
+    const modeleCroix = el<HTMLTemplateElement>('[data-quiz-icone-croix]');
+
+    // Bouton WhatsApp flottant : message « après résultat » quand le résultat s'affiche
+    const flottant = document.querySelector<HTMLAnchorElement>('[data-whatsapp-flottant]');
+    const hrefInitialFlottant = flottant?.getAttribute('href') ?? '';
+    const hrefApresResultat = flottant?.dataset.urlApresResultat;
+
+    const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let index = 0;
+    let score = 0;
+    let repondu = false;
+    let demarre = false;
+
+    const emettre = (detail: DetailSuivi) => document.dispatchEvent(new CustomEvent(EVENEMENT_SUIVI, { detail }));
+    const remplir = (modele: string, valeurs: Record<string, string | number>) =>
+      modele.replace(/\{(\w+)\}/g, (_, nom: string) => String(valeurs[nom] ?? ''));
+
+    // Fisher-Yates : un mélange non biaisé. On mélange les INDEX d'origine pour garder `correct`.
+    function melanger(n: number): number[] {
+      const ordre = Array.from({ length: n }, (_, i) => i);
+      for (let i = n - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ordre[i], ordre[j]] = [ordre[j], ordre[i]];
+      }
+      return ordre;
+    }
+
+    /**
+     * Donne le focus SANS défilement natif, puis fait défiler toujours de la même façon : le haut de `haut`
+     * (ligne « Question n/8 » ou carte du résultat) arrive juste sous l'en-tête fixe (scroll-padding-top de html).
+     * Pas de défilement si tout le bloc (de `haut` à `bas`) est déjà visible.
+     */
+    function amener(cible: HTMLElement, haut: HTMLElement, bas: HTMLElement) {
+      cible.focus({ preventScroll: true });
+      const limite = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const dejaVisible = haut.getBoundingClientRect().top >= limite - 1 && bas.getBoundingClientRect().bottom <= window.innerHeight;
+      if (dejaVisible) return;
+      haut.scrollIntoView({ block: 'start', behavior: comportement() });
+    }
+    // 'instant' si mouvement réduit : 'auto' hériterait du scroll-behavior: smooth de html
+    const comportement = () => ((mouvementReduit.matches ? 'instant' : 'smooth') as ScrollBehavior);
+
+    function afficherQuestion(focus: boolean) {
+      const q = questions[index];
+      repondu = false;
+      const numero = index + 1;
+      progression.textContent = `${tx.question} ${remplir(tx.progression, { n: numero, total })}`;
+      barre.style.width = `${(numero / total) * 100}%`;
+      titre.textContent = q.question;
+
+      zoneReponses.replaceChildren();
+      // Réponses mélangées à chaque question, à chaque partie
+      for (const indexOrigine of melanger(q.answers.length)) {
+        const bouton = document.createElement('button');
+        bouton.type = 'button';
+        bouton.className = 'quiz__reponse';
+        bouton.dataset.origine = String(indexOrigine);
+        const texte = document.createElement('span');
+        texte.textContent = q.answers[indexOrigine];
+        const marque = document.createElement('span');
+        marque.className = 'quiz__marque';
+        bouton.append(texte, marque);
+        zoneReponses.append(bouton);
+      }
+
+      boiteRetour.hidden = true;
+      zoneActions.hidden = true;
+      boutonSuivant.textContent = index === total - 1 ? tx.resultat : tx.suivante;
+
+      if (focus) amener(titre, progression, zoneReponses);
+    }
+
+    function marquer(bouton: HTMLElement, modele: HTMLTemplateElement, classe: string, texteSr: string) {
+      bouton.classList.add(classe);
+      const marque = bouton.querySelector<HTMLElement>('.quiz__marque')!;
+      marque.append(modele.content.cloneNode(true));
+      const sr = document.createElement('span');
+      sr.className = 'sr-only';
+      sr.textContent = ` (${texteSr})`;
+      bouton.firstElementChild!.append(sr);
+    }
+
+    function repondre(bouton: HTMLElement) {
+      if (repondu) return; // la réponse n'est plus modifiable après le clic
+      repondu = true;
+      const q = questions[index];
+      const choix = Number(bouton.dataset.origine);
+      const juste = choix === q.correct;
+      if (juste) score += 1;
+
+      if (!demarre) {
+        demarre = true;
+        emettre({ nom: 'test_demarre', parametres: {} });
+      }
+
+      // Le bouton cliqué reste focalisable (aria-disabled) pour ne pas perdre le focus clavier ;
+      // les autres sont désactivés.
+      for (const b of zoneReponses.querySelectorAll<HTMLButtonElement>('.quiz__reponse')) {
+        const origine = Number(b.dataset.origine);
+        if (b === bouton) b.setAttribute('aria-disabled', 'true');
+        else b.disabled = true;
+        if (origine === q.correct) marquer(b, modeleCoche, 'quiz__reponse--juste', tx.bonneReponseMarque);
+        else if (b === bouton) marquer(b, modeleCroix, 'quiz__reponse--fausse', tx.votreReponseIncorrecte);
+      }
+
+      iconeOk.hidden = !juste;
+      iconeKo.hidden = juste;
+      verdict.textContent = juste ? tx.correct : tx.incorrect;
+      explication.textContent = q.explanation;
+      boiteRetour.hidden = false;
+      zoneActions.hidden = false;
+      // Sur petit écran, le retour et le bouton « suivant » peuvent être sous la ligne de flottaison
+      zoneActions.scrollIntoView({ block: 'nearest', behavior: comportement() });
+    }
+
+    function afficherResultat() {
+      const niveau: NiveauTest = score <= 3 ? 'debutant' : score <= 6 ? 'intermediaire' : 'avance';
+      scoreAffiche.textContent = `${score}/${total}`;
+      message.textContent = tx.niveaux[niveau];
+      barre.style.width = '100%';
+
+      const url = lienPartageWhatsapp(donnees.modelePartage, { score: String(score), url: donnees.urlTest });
+      partage.setAttribute('href', url);
+      partage.dataset.score = String(score);
+
+      vueQuestion.hidden = true;
+      vueResultat.hidden = false;
+      if (flottant && hrefApresResultat) flottant.setAttribute('href', hrefApresResultat);
+      amener(titreResultat, racine, racine);
+
+      emettre({ nom: 'test_termine', parametres: { score, niveau } });
+    }
+
+    zoneReponses.addEventListener('click', (e) => {
+      const bouton = (e.target as HTMLElement).closest<HTMLElement>('.quiz__reponse');
+      if (bouton && !(bouton as HTMLButtonElement).disabled) repondre(bouton);
+    });
+
+    boutonSuivant.addEventListener('click', () => {
+      if (index < total - 1) {
+        index += 1;
+        afficherQuestion(true);
+      } else {
+        afficherResultat();
+      }
+    });
+
+    el('[data-quiz-recommencer]').addEventListener('click', () => {
+      index = 0;
+      score = 0;
+      demarre = false;
+      vueResultat.hidden = true;
+      vueQuestion.hidden = false;
+      if (flottant) flottant.setAttribute('href', hrefInitialFlottant);
+      afficherQuestion(true);
+    });
+
+    afficherQuestion(false);
+    racine.hidden = false;
+  }
+</script>

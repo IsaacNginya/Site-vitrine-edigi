@@ -5,13 +5,15 @@
 //   secondaire-sombre  : contour doré, sur fond sombre
 //   lien               : lien texte avec flèche
 //   lien-simple        : lien texte sans flèche (.text-link de la bannière)
+// Sans `href`, le composant produit un vrai <button type="button"> (action sur la page, ex. « Recommencer »).
 // Le suivi se branche par attributs data-* (voir src/config/suivi.ts), sans script ici.
 import Icone, { type NomIcone } from './Icone.astro';
 import { textes, type Langue } from '../i18n';
 import { attributsExterne, attributsSuivi, type Emplacement, type Suivi } from '../config/suivi';
 
 interface Props {
-  href: string;
+  /** Absent : le composant devient un <button type="button">. */
+  href?: string;
   variante?: 'principal' | 'secondaire' | 'secondaire-sombre' | 'lien' | 'lien-simple';
   /** Quitte le site. Par défaut : vrai si l'adresse commence par http. */
   externe?: boolean;
@@ -25,12 +27,14 @@ interface Props {
   bloc?: boolean;
   langue?: Langue;
   class?: string;
+  /** Attributs HTML supplémentaires (ex. data-quiz-suivant). */
+  attrs?: Record<string, string>;
 }
 
 const {
   href,
   variante = 'secondaire',
-  externe = /^https?:/.test(href),
+  externe = href !== undefined && /^https?:/.test(href),
   suivi,
   emplacement = 'section',
   icone,
@@ -38,6 +42,7 @@ const {
   bloc = false,
   langue = 'fr',
   class: classe,
+  attrs = {},
 } = Astro.props;
 
 const t = textes(langue);
@@ -50,14 +55,21 @@ const classes = estLien
     : ['bouton', `bouton--${variante}`, petit && 'bouton--petit', bloc && 'bouton--bloc', classe];
 ---
 
+{href !== undefined ? (
 <a
   href={href}
   class:list={classes}
   {...attributsExterne(externe)}
   {...attributsSuivi(suivi, emplacement)}
+  {...attrs}
 >
   {icone && !estLien && !estLienSimple && <Icone nom={icone} />}<slot />{externe && <span class="sr-only"> {t.accessibilite.nouvelOnglet}</span>}{estLien && <Icone nom="fleche" />}
 </a>
+) : (
+<button type="button" class:list={classes} {...attributsSuivi(suivi, emplacement)} {...attrs}>
+  {icone && <Icone nom={icone} />}<slot />
+</button>
+)}
 
 <style>
   .bouton {

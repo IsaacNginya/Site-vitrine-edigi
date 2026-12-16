@@ -1,0 +1,75 @@
+---
+// Page du test gratuit (V10). PAS DE MAQUETTE : composée avec les composants de V08 et le style de
+// l'accueil (bannière nuit, carte blanche sur fond crème). Isaac valide le rendu.
+// Titre et méta-description simples : V26 les affinera.
+import Base from '../../layouts/Base.astro';
+import Quiz from '../../components/Quiz.astro';
+import { textesQuiz } from '../../i18n/quiz';
+
+const langue = 'fr';
+const q = textesQuiz(langue);
+---
+
+<Base titre={q.ajouts.titrePage} description={q.ajouts.description} typePage="test" langue={langue}>
+  <section class="bandeau sombre">
+    <div class="conteneur">
+      <p class="etiquette">{q.ajouts.etiquette}</p>
+      <h1>{q.title}</h1>
+    </div>
+  </section>
+
+  <section class="zone">
+    <div class="conteneur zone__contenu">
+      <Quiz langue={langue} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Bannière de l'accueil, en plus basse : la première question doit rester visible sur mobile */
+  .bandeau {
+    padding-block: var(--space-5) var(--space-6);
+    background:
+      radial-gradient(circle at 85% 15%, var(--color-blue), transparent 55%),
+      var(--color-bg-dark);
+  }
+  .bandeau h1 {
+    font-size: var(--text-3xl);
+    color: var(--color-text-on-dark);
+    max-width: 20ch;
+  }
+  .etiquette {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+    color: var(--color-accent-on-dark);
+    font-weight: var(--font-weight-semibold);
+  }
+  .etiquette::before {
+    content: '';
+    flex: none;
+    width: 2rem;
+    height: 2px;
+    background: var(--color-gold);
+  }
+
+  /* Hauteur minimale : évite que le pied de page saute quand le script affiche le quiz */
+  .zone {
+    padding-block: var(--space-5) var(--space-7);
+    background: var(--color-bg-alt);
+    min-height: 32rem;
+  }
+  .zone__contenu {
+    max-width: calc(46rem + 2 * var(--gutter));
+  }
+
+  @media (min-width: 768px) {
+    .bandeau {
+      padding-block: var(--space-6) var(--space-7);
+    }
+    .zone {
+      padding-block: var(--space-7) var(--space-8);
+    }
+  }
+</style>

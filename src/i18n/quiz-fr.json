@@ -1,0 +1,118 @@
+{
+  "_source": "Textes repris mot pour mot de docs/source-plateforme/quiz.json (clé fr), Isaac, 15/12/2026. La clé \"ajouts\" regroupe les seuls textes ajoutés par l'intégration : ils n'existent pas dans quiz.json, contenu-marketing peut les relire. V14 : créer quiz-en.json de même structure à partir de la clé en.",
+  "title": "Testez votre niveau en marketing digital",
+  "question": "Question",
+  "next": "Question suivante",
+  "results": "Voir mon résultat",
+  "start": "Commencer la formation",
+  "restart": "Recommencer",
+  "correct": "Bonne réponse !",
+  "incorrect": "Pas tout à fait.",
+  "explanation": "Explication",
+  "score": "Votre score",
+  "beginner": "Vous débutez : c'est le moment idéal pour commencer !",
+  "intermediate": "De bonnes bases : passez au niveau supérieur.",
+  "advanced": "Bravo, vous êtes prêt pour nos formations avancées !",
+  "share": "Partager mon score sur WhatsApp",
+  "shareMessage": "J'ai eu {score}/8 au test de marketing digital d'E-digi Learning 🎯 Fais mieux que moi 👉 {url}",
+  "questions": [
+    {
+      "q": "Le marketing digital, c'est…",
+      "answers": [
+        "Uniquement la publicité sur Facebook",
+        "Promouvoir une marque ou un produit grâce aux canaux numériques",
+        "Créer un site web",
+        "Envoyer des SMS"
+      ],
+      "correct": 1,
+      "explanation": "Le marketing digital regroupe tous les canaux numériques : réseaux sociaux, moteurs de recherche, e-mail, site web, etc."
+    },
+    {
+      "q": "Le marketing entrant (inbound) consiste à…",
+      "answers": [
+        "Appeler des prospects au hasard",
+        "Attirer les clients avec du contenu utile",
+        "Acheter des fichiers de contacts",
+        "Distribuer des flyers"
+      ],
+      "correct": 1,
+      "explanation": "L'inbound attire les clients vers vous grâce à du contenu qui répond à leurs besoins, au lieu d'aller les interrompre."
+    },
+    {
+      "q": "Que signifie SEA ?",
+      "answers": [
+        "Le référencement naturel",
+        "La publicité payante sur les moteurs de recherche",
+        "La gestion des réseaux sociaux",
+        "Le marketing par e-mail"
+      ],
+      "correct": 1,
+      "explanation": "SEA = Search Engine Advertising, par exemple les annonces Google Ads. Le référencement naturel, c'est le SEO."
+    },
+    {
+      "q": "Le SMO sert à…",
+      "answers": [
+        "Optimiser son site pour Google",
+        "Optimiser sa présence et sa visibilité sur les réseaux sociaux",
+        "Envoyer des newsletters",
+        "Gérer sa comptabilité"
+      ],
+      "correct": 1,
+      "explanation": "SMO = Social Media Optimization : soigner ses profils et ses publications pour gagner en visibilité sur les réseaux sociaux."
+    },
+    {
+      "q": "Le marketing de contenu repose surtout sur…",
+      "answers": [
+        "Des promotions permanentes",
+        "Des contenus utiles qui apportent de la valeur",
+        "Des publicités agressives",
+        "Le bouche-à-oreille uniquement"
+      ],
+      "correct": 1,
+      "explanation": "Articles, vidéos, guides, posts éducatifs : on apporte de la valeur pour gagner la confiance du public."
+    },
+    {
+      "q": "Pourquoi avoir une stratégie de marketing digital ?",
+      "answers": [
+        "Pour publier plus souvent",
+        "Pour fixer des objectifs, viser la bonne cible et mesurer les résultats",
+        "Parce que c'est à la mode",
+        "Ce n'est pas nécessaire"
+      ],
+      "correct": 1,
+      "explanation": "Sans stratégie, on publie au hasard. Avec une stratégie, chaque action sert un objectif mesurable."
+    },
+    {
+      "q": "Quel outil sert à analyser le trafic d'un site web ?",
+      "answers": [
+        "Google Analytics",
+        "Canva",
+        "WhatsApp",
+        "CapCut"
+      ],
+      "correct": 0,
+      "explanation": "Google Analytics montre combien de visiteurs viennent sur votre site, d'où ils viennent et ce qu'ils y font."
+    },
+    {
+      "q": "Quel outil permet de programmer des publications sur Facebook et Instagram ?",
+      "answers": [
+        "Google Docs",
+        "Meta Business Suite",
+        "Excel",
+        "Zoom"
+      ],
+      "correct": 1,
+      "explanation": "Meta Business Suite permet de planifier et de suivre vos publications Facebook et Instagram depuis un seul endroit."
+    }
+  ],
+  "ajouts": {
+    "titrePage": "Test gratuit de marketing digital | E-digi Learning",
+    "description": "Répondez à 8 questions gratuites pour tester votre niveau en marketing digital. Chaque réponse est expliquée, puis vous découvrez votre score.",
+    "etiquette": "Test gratuit",
+    "progression": "{n}/{total}",
+    "bonneReponseMarque": "Bonne réponse",
+    "votreReponseIncorrecte": "Votre réponse, incorrecte",
+    "sansJavascript": "Le test a besoin de JavaScript, qui semble désactivé sur votre appareil. Activez-le, ou écrivez-nous sur WhatsApp : nous vous aiderons à choisir une formation.",
+    "sansJavascriptBouton": "Écrire sur WhatsApp"
+  }
+}

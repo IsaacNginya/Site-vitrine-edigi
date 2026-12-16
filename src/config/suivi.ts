@@ -73,3 +73,44 @@ export function attributsSuivi(suivi: Suivi | undefined, emplacement: Emplacemen
 export function attributsExterne(externe: boolean): Record<string, string> {
   return externe ? { target: '_blank', rel: 'noopener' } : {};
 }
+
+// ---------------------------------------------------------------------------------------------
+// ÉVÉNEMENTS ÉMIS PAR LE QUIZ (V10) : contrat pour l'agent backend (V11)
+//
+// Le quiz n'envoie rien à GA4 ni à Meta. Il émet un seul CustomEvent, `edigi:suivi`, sur `document`
+// (il remonte depuis le quiz ; on peut aussi écouter sur `document`, pas besoin d'écouter plus bas).
+//
+//   document.addEventListener('edigi:suivi', (e) => {
+//     const { nom, parametres } = e.detail; // nom = nom d'événement du plan de suivi
+//   });
+//
+// Quand le quiz est affiché, `e.detail` vaut :
+//   test_demarre : { nom: 'test_demarre', parametres: {} }
+//        émis une fois par partie, à la 1re réponse donnée.
+//   test_termine : { nom: 'test_termine', parametres: { score: 0..8, niveau: 'debutant' | 'intermediaire' | 'avance' } }
+//        émis une fois par partie, au moment où le résultat s'affiche.
+//
+// Règles :
+// - « Recommencer » ouvre une nouvelle partie : test_demarre puis test_termine peuvent être émis à nouveau.
+// - Jamais le contenu des réponses ni des questions dans l'événement (plan de suivi, règle 5).
+// - Les paramètres communs (langue, type_page, emplacement) ne sont pas dans `detail` : à lire sur
+//   <body data-langue data-type-page> ; emplacement = 'quiz'.
+// - L'écouteur doit être posé au chargement de la page, AVANT tout consentement : le quiz n'attend
+//   personne. C'est à l'écouteur de n'envoyer à GA4 / Meta qu'après consentement.
+// - Aucune donnée n'est mise en file d'attente par le quiz : un événement émis sans écouteur est perdu.
+//
+// Boutons du résultat (attributs data-*, lus comme ceux des autres boutons) :
+// - « Commencer la formation » : data-track="clic_inscription" data-destination="fiche_plateforme"
+//   data-formation-slug="intro-marketing-digital" data-emplacement="quiz".
+// - « Partager mon score sur WhatsApp » : data-track="clic_partage_test" data-emplacement="quiz"
+//   et data-score="0..8" (renseigné à l'affichage du résultat).
+// ---------------------------------------------------------------------------------------------
+
+/** Nom du CustomEvent émis sur `document`. */
+export const EVENEMENT_SUIVI = 'edigi:suivi';
+
+export type NiveauTest = 'debutant' | 'intermediaire' | 'avance';
+
+export type DetailSuivi =
+  | { nom: 'test_demarre'; parametres: Record<string, never> }
+  | { nom: 'test_termine'; parametres: { score: number; niveau: NiveauTest } };
