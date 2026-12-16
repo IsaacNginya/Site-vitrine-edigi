@@ -1,6 +1,6 @@
 # Arborescence du site vitrine E-digi Learning
 
-Tâche V03 · rédigé le 15/12/2026 · Statut : à valider par Marc, puis par Isaac.
+Tâche V03 · rédigé le 15/12/2026 · Statut : corrections faites (16/12/2026), à valider par Marc, puis par Isaac.
 Public de ce document : agent design (V06), frontend, backend, Isaac.
 
 **Légende**
@@ -22,7 +22,7 @@ Public de ce document : agent design (V06), frontend, backend, Isaac.
 | Test gratuit | `/fr/test-gratuit` | `/en/free-test` | Quiz de 8 questions, niveau | Débutants, publicités | test marketing digital gratuit / free digital marketing quiz | tester son niveau marketing digital / test your digital marketing level | « Voir mon résultat », puis « Commencer la formation » → fiche PLAT `intro-marketing-digital` |
 | Accompagnement personnalisé | `/fr/accompagnement` | `/en/personalized-support` | Parcours en 7 phases | Entrepreneurs, entreprises | accompagnement marketing digital personnalisé / personalized digital marketing support | audit digital, stratégie digitale / digital audit, digital strategy | « Parler à un conseiller » → WhatsApp |
 | À propos | `/fr/a-propos` | `/en/about` | Fondateur, mission, preuves | Tous | école digitale en ligne Cameroun / online digital school Cameroon | Isaac Nginya Njoh, certifié D-CLIC / founder certified D-CLIC | « Faire le test gratuit » → `/fr/test-gratuit` |
-| Tarifs | `/fr/tarifs` | `/en/pricing` | Prix, paiement, ce qui est inclus | Tous | prix formation marketing digital Cameroun / digital marketing course price Cameroon | formation paiement MTN MoMo Orange Money / course pay MTN MoMo Orange Money | « S'inscrire » → catalogue PLAT `/courses` (HYP) |
+| Tarifs | `/fr/tarifs` | `/en/pricing` | Prix, paiement, ce qui est inclus | Tous | prix formation marketing digital Cameroun / digital marketing course price Cameroon | formation paiement MTN MoMo Orange Money / course pay MTN MoMo Orange Money | « S'inscrire » → catalogue PLAT `/courses` |
 | Blog / Ressources | `/fr/blog` | `/en/blog` | Attirer par le référencement | Tous | blog marketing digital Afrique / digital marketing blog Africa | conseils community manager, réseaux sociaux / social media tips | « Faire le test gratuit » → `/fr/test-gratuit` |
 | Article de blog (gabarit) | `/fr/blog/<slug-article>` | `/en/blog/<slug-article>` | Un article = un sujet | Selon article | Un mot-clé par article, fixé en V27 | Fixés en V27 | « Faire le test gratuit » → `/fr/test-gratuit` |
 | Contact | `/fr/contact` | `/en/contact` | Formulaire + WhatsApp | Tous, entreprises | contacter E-digi Learning / contact E-digi Learning | formation marketing digital entreprise / digital marketing training for companies | « Envoyer le message » (formulaire). Secondaire : WhatsApp |
@@ -32,7 +32,7 @@ Formulaire de contact : nom, téléphone/WhatsApp, e-mail, formation qui intére
 ### 1.2 Fiches formations (une ligne par formation publiée)
 
 Slugs identiques à la plateforme dans les deux langues. Dossier : `formations` en FR, `courses` en EN (HYP : à confirmer par backend en V14).
-CTA principal de chaque fiche : **« S'inscrire »** → fiche PLAT de la même formation (HYP : à confirmer par Isaac). Secondaire : « Poser une question sur WhatsApp ».
+CTA principal de chaque fiche : **« S'inscrire »** → fiche PLAT de la même formation (décision d'Isaac, 15/12/2026). Deux boutons secondaires : « Faire le test gratuit » → `/fr/test-gratuit` (EN : `/en/free-test`), suivi par `clic_test` (`emplacement = fiche`), et « Poser une question sur WhatsApp ». « S'inscrire » reste le seul bouton principal.
 
 | Formation | URL FR | URL EN | Mot-clé principal FR / EN | Mots-clés secondaires FR / EN | Destination « S'inscrire » |
 |---|---|---|---|---|---|
@@ -52,7 +52,7 @@ CTA principal de chaque fiche : **« S'inscrire »** → fiche PLAT de la même 
 | CGV | `/fr/cgv` | `/en/terms` | CGV E-digi Learning / E-digi Learning terms of sale | idem |
 | 404 personnalisée | `/404` (fichier unique, texte FR et EN) | idem | aucun (page `noindex`) | « Retour à l'accueil » → `/fr/` ou `/en/` selon la langue ; secondaire : test gratuit |
 
-Les pages légales sont indexables mais n'ont pas d'objectif de référencement. Textes en V25, « À faire valider par un juriste ».
+Les pages légales sont indexables mais n'ont pas d'objectif de référencement. Textes en V25 (confidentialité FR : V25a), « À faire valider par un juriste ».
 
 ### 1.4 Contrôles de cohérence
 - 8 pages du cahier des charges : Accueil, Formations, Fiche (4 lignes), Accompagnement, À propos, Tarifs, Blog, Contact. Plus 3 pages légales, la 404 et le test gratuit. Aucune oubliée.
@@ -96,13 +96,13 @@ Source = `docs/source-plateforme/textes-plateforme.md` (« textes ») ou `quiz.j
 | # | Section | But | Source du texte | CTA de la section |
 |---|---|---|---|---|
 | 1 | En-tête fixe | Naviguer, se connecter | Section 2 de ce document | Secondaire : S'inscrire (catalogue PLAT en V0, `/fr/formations` en V1) |
-| 2 | Bannière | Dire en une phrase ce qu'on apprend et pousser au test | Textes, « Bannière » : titre, sous-titre, texte animé. Boutons : « Faites le test gratuit » (existe), « S'inscrire maintenant » (existe), « Voir les formations » (nouveau) | **Principal : Faire le test gratuit** → `/fr/test-gratuit`. Secondaires : Voir les formations → `/fr/formations` ; S'inscrire → `PLAT/courses` (HYP), en lien texte |
+| 2 | Bannière | Dire en une phrase ce qu'on apprend et pousser au test | Textes, « Bannière » : titre, sous-titre, texte animé. Boutons : « Faites le test gratuit » (existe), « S'inscrire maintenant » (existe), « Voir les formations » (nouveau) | **Principal : Faire le test gratuit** → `/fr/test-gratuit`. Secondaires : Voir les formations → `/fr/formations` ; S'inscrire → `PLAT/courses`, en lien texte |
 | 3 | Bandeau de confiance | Rassurer en 4 preuves | Textes, « Bandeau de confiance » (D-CLIC OIF, Prix du Génie Digital 2025, 3 sessions en direct, MTN MoMo et Orange Money) | Aucun |
 | 4 | Pourquoi nous choisir | 4 à 6 atouts | Textes, « Pourquoi choisir » : 4 atouts détaillés. Option : 2 atouts courts (Accessible partout, Formation pratique). | Deux liens texte secondaires (V1 seulement, voir section 3 bis) : « Voir les tarifs » → `/fr/tarifs` ; « Découvrir l'accompagnement personnalisé » → `/fr/accompagnement`. Aucun bouton. |
 | 5 | Formations phares | Montrer les 4 formations | Titres, niveaux, durées, prix : `CLAUDE.md`. Accroche : seule IA Mastery en a une. 3 accroches `[À FOURNIR PAR ISAAC ou à proposer pour validation]` | Carte → fiche vitrine (secondaire) |
-| 6 | Comment ça marche | Lever le doute sur la démarche | Textes : Inscription, Paiement, Formation, Certificat (+ « Ce que comprend chaque module ») | Lien texte : « S'inscrire » → `PLAT/courses` (HYP) |
+| 6 | Comment ça marche | Lever le doute sur la démarche | Textes : Inscription, Paiement, Formation, Certificat (+ « Ce que comprend chaque module ») | Lien texte : « S'inscrire » → `PLAT/courses` |
 | 7 | Témoignages réels | Preuve sociale | **Aucun témoignage utilisable** (un seul avis anonyme). `[À FOURNIR PAR ISAAC : témoignages réels avec nom, formation suivie, accord écrit]`. **Section masquée tant qu'il n'y en a pas.** | Aucun |
-| 8 | Chiffres clés | Résumer l'offre | Seulement des faits vérifiés : 4 formations, 25 000 FCFA par module, 3 sessions en direct par semaine, 2 h par séance. Aucun nombre d'apprenants tant qu'Isaac ne le fournit pas : `[À FOURNIR PAR ISAAC : nombre d'apprenants, s'il veut l'afficher]` | Aucun |
+| 8 | Chiffres clés | Résumer l'offre | Seulement des faits vérifiés : 4 formations, dont 1 gratuite, 25 000 FCFA par module payant, 3 sessions en direct par semaine, 2 h par séance. Aucun nombre d'apprenants tant qu'Isaac ne le fournit pas : `[À FOURNIR PAR ISAAC : nombre d'apprenants, s'il veut l'afficher]` | Aucun |
 | 9 | Test gratuit et FAQ courte | Dernier appel à l'action | Titre : `quiz.json` (« Testez votre niveau en marketing digital »). FAQ : 3 à 5 questions des textes (payer, code d'accès, cours en direct, téléphone, durée d'accès) | **Principal : Faire le test gratuit** (même action que la bannière). Secondaire : WhatsApp |
 | 10 | Pied de page | Navigation, légal, contact | Section 2 | WhatsApp |
 
@@ -124,7 +124,7 @@ En V0, seules trois pages existent : `/fr/`, `/fr/test-gratuit` et `/fr/politiqu
 | Sélecteur FR/EN | Masqué (pas de pages EN) | Visible, même page dans l'autre langue |
 | Se connecter | `PLAT/auth` | `PLAT/auth` |
 | S'inscrire (en-tête, confirmé par Isaac) | `PLAT/courses` | `/fr/formations` (EN : `/en/courses`), lien interne |
-| S'inscrire (bannière, « Comment ça marche ») | `PLAT/courses` (HYP) | `PLAT/courses` (HYP) |
+| S'inscrire (bannière, « Comment ça marche », Tarifs) | `PLAT/courses` | `PLAT/courses` |
 | Bannière : Faire le test gratuit | `/fr/test-gratuit` | `/fr/test-gratuit` |
 | Bannière : Voir les formations | Ancre `/fr/#formations` | `/fr/formations` |
 | Cartes formations (section 5) | Fiche PLAT `PLAT/courses/<slug>` | Fiche vitrine `/fr/formations/<slug>` |
@@ -141,10 +141,11 @@ En V0, seules trois pages existent : `/fr/`, `/fr/test-gratuit` et `/fr/politiqu
 | Bannière cookies : « En savoir plus » | `/fr/politique-confidentialite` | idem |
 | Pied de page : Gérer les cookies | Rouvre la bannière | idem |
 | Bouton WhatsApp flottant | WhatsApp | WhatsApp |
+| Fiche formation : « Faire le test gratuit » (secondaire) | Sans objet (fiches vitrine absentes) | `/fr/test-gratuit` |
 | Test gratuit : « Commencer la formation » | `PLAT/courses/intro-marketing-digital` | idem |
 | Test gratuit : partage du score | WhatsApp (message `quiz.json`) | idem |
 
-**Politique de confidentialité et V0** : décision d'Isaac, la version FR (`/fr/politique-confidentialite`) est en ligne dès la V0. Lien dans le pied de page et dans la bannière cookies. La rédaction (V25) est donc à avancer pour la confidentialité FR. La version EN suit en V1.
+**Politique de confidentialité et V0** : décision d'Isaac, la version FR (`/fr/politique-confidentialite`) est en ligne dès la V0. Lien dans le pied de page et dans la bannière cookies. La rédaction relève de V25a (confidentialité FR seule). La version EN suit en V1.
 
 ---
 
@@ -175,13 +176,13 @@ Le partage du score depuis le quiz utilise le message de `quiz.json` (`shareMess
 1. « S'inscrire » de l'en-tête : catalogue de la plateforme en V0, puis catalogue de la vitrine en V1 (`/fr/formations`, EN `/en/courses`). En V1 ce clic est interne : il ne compte plus comme conversion (événement `clic_catalogue`, voir `docs/plan-suivi.md`).
 2. Menu : les six entrées du cahier des charges (Accueil, Formations, À propos, Tarifs, Blog, Contact), sans Test gratuit ni Accompagnement.
 3. Politique de confidentialité FR en ligne dès la V0, avec un lien dans le pied de page et dans la bannière cookies. Elle n'est pas masquée en V0.
+4. « S'inscrire » sur une fiche formation mène à la fiche PLAT de la formation (Isaac, 15/12/2026).
+5. « S'inscrire » de la bannière, de Tarifs et de « Comment ça marche » mène au catalogue PLAT `/courses` (Isaac, 15/12/2026).
+6. « Passer le test » = test terminé (`test_termine`) ; taux lu à partir de 100 sessions publicitaires (Isaac, 15/12/2026).
 
 **Hypothèses non confirmées**
-1. « S'inscrire » sur une fiche mène à la fiche PLAT de la formation.
-2. Les autres « S'inscrire » généraux (bannière, Tarifs, Comment ça marche) mènent au **catalogue PLAT** `/courses`. Alternative : `/fr/formations` sur la vitrine (un pas de plus, mais le visiteur reste sur le site et le suivi est plus complet).
-3. « Passer le test » = test terminé (`test_termine`).
-4. Dossier EN `/en/courses/...` et pages EN traduites (`/en/pricing`, `/en/about`...). Backend peut ajuster en V14, avec des redirections si besoin.
-5. Mots-clés choisis sans mesure de volume.
+1. Dossier EN `/en/courses/...` et pages EN traduites (`/en/pricing`, `/en/about`...). Backend peut ajuster en V14, avec des redirections si besoin.
+2. Mots-clés choisis sans mesure de volume.
 
 **À fournir par Isaac**
 - Les 7 phases de l'accompagnement : `[À FOURNIR PAR ISAAC : nom et contenu des 7 phases, public visé, tarif ou « sur devis »]`.
@@ -189,4 +190,4 @@ Le partage du score depuis le quiz utilise le message de `quiz.json` (`shareMess
 - Témoignages réels, avec accord écrit.
 - E-mail de contact, URL des réseaux sociaux.
 - Faut-il une page dédiée aux entreprises ? Pour l'instant : un lien WhatsApp et le formulaire.
-- Politique de confidentialité en V0 : `[À FOURNIR PAR ISAAC : nom légal de l'éditeur, adresse, e-mail de contact]` pour la rédiger. Le texte reste « À faire valider par un juriste ». Marc doit avancer V25 (confidentialité FR seule) avant la V0 dans `docs/plan-projet.md`.
+- Politique de confidentialité en V0 : `[À FOURNIR PAR ISAAC : nom légal de l'éditeur, adresse, e-mail de contact]` pour la rédiger (V25a). Le texte reste « À faire valider par un juriste ».

@@ -8,7 +8,7 @@ Outils gratuits : GA4 et Meta Pixel. `PLAT` = `https://edigi-learning.lovable.ap
 ## 1. Événements
 
 **Convention** : minuscules, snake_case, en français, sans accent. `clic_<cible>` pour un clic ; `<objet>_<état>` pour un résultat (`test_termine`, `formulaire_envoye`). Même nom dans GA4 et dans le code (`data-track="<nom>"`).
-**Paramètres communs à tous les événements** : `langue` (fr/en), `type_page` (accueil, catalogue, fiche, test, accompagnement, tarifs, a_propos, blog, article, contact, legal), `emplacement` (entete, banniere, section, carte, fiche, flottant, pied, quiz).
+**Paramètres communs à tous les événements** : `langue` (fr/en), `type_page` (accueil, catalogue, fiche, test, accompagnement, tarifs, a_propos, blog, article, contact, legal, erreur_404), `emplacement` (entete, banniere, section, carte, fiche, flottant, pied, quiz).
 
 | Événement | Déclencheur | Pages | Paramètres en plus | Équivalent Meta Pixel | Conversion |
 |---|---|---|---|---|---|
@@ -57,9 +57,9 @@ Notes pour backend :
 4. Dans l'exploration : glisser les 2 segments dans « Segments comparés », ajouter la métrique **Sessions**, choisir la période.
 5. Lire le nombre de sessions de chaque segment. Taux = sessions du 2e segment ÷ sessions du 1er. Noter les deux nombres et le taux chaque mois.
 
-**Règle pratique pour décider** (proposition, à confirmer par Isaac) : ne pas conclure avant **100 sessions** dans le premier segment sur la période. À 100 sessions, un taux de 30 % mesuré peut en réalité se situer entre environ 21 % et 39 % (calcul statistique simple, ± 9 points). À 300 sessions, la marge tombe à environ ± 5 points. Lire le taux par mois, pas par semaine.
+**Règle pratique pour décider** (décidé par Isaac, 15/12/2026) : ne pas conclure avant **100 sessions** dans le premier segment sur la période. À 100 sessions, un taux de 30 % mesuré peut en réalité se situer entre environ 21 % et 39 % (calcul statistique simple, ± 9 points). À 300 sessions, la marge tombe à environ ± 5 points. Lire le taux par mois, pas par semaine.
 
-**Hypothèse de lecture** : « passent le test » = test terminé, pas seulement commencé. À confirmer par Isaac.
+**Définition retenue** : « passent le test » = test terminé, pas seulement commencé (décidé par Isaac, 15/12/2026).
 
 **Limite due aux cookies refusés**
 - Un visiteur qui refuse n'est compté ni au numérateur ni au dénominateur : GA4 ne le voit pas.
@@ -80,14 +80,14 @@ Notes pour backend :
 5. **Aucune donnée personnelle dans les événements** : ni nom, ni téléphone, ni e-mail, ni texte du message ou réponse du quiz. `formation_slug`, `score`, `niveau` sont autorisés.
 6. Le formulaire envoie ses données à Web3Forms uniquement ; l'événement `formulaire_envoye` ne contient aucun champ du formulaire.
 7. GA4 : désactiver les signaux Google et la personnalisation publicitaire, conservation des données au minimum proposé. À régler par Isaac avec le guide de backend.
-8. La politique de confidentialité (V25) liste GA4, Meta Pixel, Web3Forms et Cloudflare. Décision d'Isaac : la version FR est en ligne dès la V0, avec un lien dans le pied de page et dans la bannière cookies (voir `docs/arborescence.md`, section 3 bis).
+8. La politique de confidentialité (V25a pour la version FR, V25 pour la version EN) liste GA4, Meta Pixel, Web3Forms et Cloudflare. Décision d'Isaac : la version FR est en ligne dès la V0, avec un lien dans le pied de page et dans la bannière cookies (voir `docs/arborescence.md`, section 3 bis).
 9. **Conserver l'origine de la visite sans suivre avant accord.**
    - *Problème* : un visiteur arrive sur l'accueil avec des UTM, ne répond pas à la bannière, change de page, puis accepte. GA4 démarre alors sur la page suivante : les UTM et la page d'entrée sont perdus.
    - *Solution proposée* : sur la première page, un petit script du site (sans GA4, sans Pixel, sans envoi vers l'extérieur) garde **en mémoire temporaire de l'onglet** (`sessionStorage`, effacé à la fermeture de l'onglet) seulement : l'adresse d'entrée (chemin + paramètres `utm_*`), et le site d'origine (referrer). Rien n'est stocké durablement. Aucun identifiant n'est créé.
    - *Si le visiteur accepte* : GA4 démarre, envoie d'abord un `page_view` avec l'adresse d'entrée et le referrer d'origine (`page_location`, `page_referrer`), puis le `page_view` de la page courante. La mémoire temporaire est ensuite effacée.
    - *Si le visiteur refuse* : la mémoire temporaire est effacée aussitôt, rien n'est envoyé.
    - *Bannière* : visible dès la première page, sans bloquer la lecture, pour que la plupart des choix se fassent sur la page d'entrée.
-   - *À faire valider* : le stockage temporaire sans accord est la partie sensible. Cette solution suit la consigne de Marc (aucun envoi ni stockage persistant à des fins de suivi avant accord), mais sa conformité n'est pas garantie : à faire valider par un juriste avec les pages légales (V25).
+   - *À faire valider* : le stockage temporaire sans accord est la partie sensible. Cette solution suit la consigne de Marc (aucun envoi ni stockage persistant à des fins de suivi avant accord), mais sa conformité n'est pas garantie : à faire valider par un juriste avec les pages légales (V25a pour la confidentialité FR, V25 pour le reste).
    - *Limites restantes* : le visiteur qui ferme l'onglet avant de répondre est perdu ; un visiteur qui rouvre le site dans un nouvel onglet perd l'origine ; l'heure de la session est celle de l'acceptation, pas de l'arrivée ; Meta peut perdre l'identifiant de clic `fbclid` (le Pixel s'en sert pour rattacher la visite à la publicité) : à tester, ne pas l'ajouter à la mémoire temporaire sans décision de Marc.
    - *À vérifier par backend en V11* : (a) avant tout accord, aucune requête vers Google ou Meta et aucun cookie (outils du navigateur, onglet Réseau) ; (b) la mémoire temporaire ne contient que le chemin, les `utm_*` et le referrer ; (c) elle est effacée après le choix, accepté ou refusé ; (d) lien de pub avec UTM, puis accueil, page suivante, acceptation : dans DebugView, source/medium = facebook / paid_social et page d'entrée = accueil ; (e) avec un refus, aucun événement n'apparaît.
 
@@ -139,8 +139,6 @@ Pour une nouvelle pub, changer `utm_content` (`visuel-2`, `video-1`...).
 | Identifiant de mesure GA4 (format `G-XXXXXXXXXX`) | Créer une propriété GA4 gratuite, flux web, URL `https://edigilearning.pages.dev` | Avant V11 |
 | Identifiant du Pixel Meta (suite de chiffres) | Créer le Pixel dans le gestionnaire d'événements Meta Business | Avant V11 |
 | Captures d'écran de **DebugView** (GA4) et de l'outil **de test des événements** (Meta) pendant les essais | Isaac partage des captures. Aucun mot de passe, aucun accès au compte : les agents sont des IA sans compte | V11, V12 |
-| Confirmation de « passer le test » = test terminé | Réponse écrite | Avant V11 |
-| Confirmation des « S'inscrire » encore en hypothèse : fiche formation vers la fiche de la plateforme ; bannière, Tarifs et Comment ça marche vers le catalogue de la plateforme | Réponse écrite | Avant V06 |
 | Nom légal de l'éditeur, adresse, e-mail de contact, pour rédiger la politique de confidentialité FR (en ligne dès la V0) | Message à Marc | Avant la V0 |
 | Liens de ses profils Facebook, Instagram, TikTok | Pour y coller les liens UTM | V33 |
 
