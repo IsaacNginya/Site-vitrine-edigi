@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maquette V06 : page d'accueil (planche de validation)</title>
+
+<!-- Polices : Google Fonts dans la maquette seulement (le site final les hébergera, V08) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="../src/styles/tokens.css">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; font-family: var(--font-body); font-size: var(--text-base); line-height: var(--leading-body);
+  color: var(--color-text); background: var(--color-bg-alt); overflow-wrap: break-word;
+}
+h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--font-weight-semibold); line-height: var(--leading-heading); margin: 0; }
+h1 { font-size: var(--text-3xl); }
+h2 { font-size: var(--text-3xl); margin-bottom: var(--space-4); }
+h3 { font-size: var(--text-2xl); margin: var(--space-6) 0 var(--space-3); }
+p { margin: 0 0 var(--space-3); }
+ul, ol { margin: 0 0 var(--space-4); padding-left: var(--space-5); }
+li { margin-bottom: var(--space-2); }
+a { color: var(--color-link); text-underline-offset: 0.2em; }
+a:hover { color: var(--color-link-hover); }
+:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
+.dark :focus-visible { outline-color: var(--color-focus-on-dark); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.icon { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.page { max-width: 90rem; margin: 0 auto; padding: var(--space-6) var(--gutter) var(--space-8); }
+.top { background: var(--color-bg-dark); color: var(--color-text-on-dark); padding: var(--space-6) var(--gutter); }
+.top-in { max-width: 90rem; margin: 0 auto; }
+.top h1 { color: var(--color-text-on-dark); }
+.top p { color: var(--color-text-on-dark-muted); max-width: var(--measure); margin-top: var(--space-3); }
+.top a { color: var(--color-link-on-dark); }
+.top a:hover { color: var(--color-link-on-dark-hover); }
+.toc { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; padding: 0; margin: var(--space-4) 0 0; }
+.toc a { display: inline-flex; align-items: center; min-height: var(--tap-min); }
+section.block { margin-top: var(--space-8); }
+.lead { max-width: var(--measure); font-size: var(--text-lg); }
+
+/* Vues : défilement horizontal, jamais de réduction */
+.views { display: flex; gap: var(--space-6); overflow-x: auto; align-items: flex-start; padding: var(--space-2) var(--space-2) var(--space-5); }
+.view { flex: none; margin: 0; }
+.view figcaption { margin-bottom: var(--space-3); font-weight: var(--font-weight-semibold); }
+.view iframe { box-sizing: content-box; display: block; border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-white); box-shadow: var(--shadow-lg); }
+
+/* États : maquettes statiques (sans JavaScript) construites avec les mêmes variables */
+.states { display: grid; gap: var(--space-7); }
+.frame { box-sizing: content-box; --gutter: 1.25rem; --header-height: 4rem; width: 360px; max-width: none; border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); overflow: hidden; background: var(--color-bg); box-shadow: var(--shadow-md); }
+.frame-wide { width: 1280px; --gutter: 2.5rem; --header-height: 4.5rem; }
+.scroll-x { overflow-x: auto; padding: var(--space-2) var(--space-2) var(--space-4); }
+.m-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--button-min-height); padding: var(--button-pad-y) var(--button-pad-x); border: var(--button-border-width) solid transparent; border-radius: var(--button-radius); font: var(--font-weight-semibold) var(--button-font-size)/var(--leading-snug) var(--font-body); text-decoration: none; }
+.m-btn-dark { color: var(--button-secondary-on-dark-text); border-color: var(--button-secondary-on-dark-border); background: transparent; }
+.m-btn-sm { min-height: var(--tap-min); padding: var(--space-2) var(--space-4); }
+
+.m-header { background: var(--color-bg-dark); box-shadow: var(--shadow-header); }
+.m-bar { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-height); padding-inline: var(--gutter); }
+.m-brand { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-heading); font-weight: var(--font-weight-semibold); font-size: var(--text-xl); color: var(--color-text-on-dark); line-height: 1; white-space: nowrap; }
+.m-mark { display: inline-flex; flex: none; width: 2.5rem; height: 2.5rem; padding: 2px; border-radius: var(--radius-pill); background: var(--color-white); overflow: hidden; }
+.m-mark img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: var(--radius-pill); }
+.m-toggle { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); padding: 0 var(--space-3); border: var(--button-border-width) solid var(--color-gold); border-radius: var(--radius-md); background: var(--color-gold); color: var(--color-night); font-weight: var(--font-weight-semibold); }
+.m-panel { padding: var(--space-3) var(--gutter) var(--space-5); background: var(--color-bg-dark); border-top: 1px solid var(--color-blue); color: var(--color-text-on-dark); }
+.m-panel ul { list-style: none; padding: 0; margin: 0; }
+.m-panel li { margin: 0; border-bottom: 1px solid var(--color-blue); }
+.m-panel li a { display: flex; align-items: center; min-height: var(--tap-min); color: var(--color-text-on-dark); text-decoration: none; }
+.m-panel li a.cur { color: var(--color-gold); font-weight: var(--font-weight-semibold); }
+.m-actions { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+.m-actions .m-btn { width: 100%; }
+.m-lang { display: flex; gap: var(--space-2); }
+.m-lang span { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap-min); min-height: var(--tap-min); }
+.m-lang .on { color: var(--color-gold); font-weight: var(--font-weight-semibold); }
+.m-login { text-align: center; text-decoration: underline; color: var(--color-text-on-dark-muted); min-height: var(--tap-min); display: flex; align-items: center; justify-content: center; }
+.m-peek { padding: var(--space-5) var(--gutter); background: var(--color-bg-dark); color: var(--color-text-on-dark-muted); }
+.m-peek strong { display: block; font-family: var(--font-heading); font-size: var(--text-3xl); color: var(--color-text-on-dark); line-height: var(--leading-heading); }
+
+.m-page { padding: var(--space-5) var(--gutter); min-height: 11rem; color: var(--color-text); }
+.m-page strong { font-family: var(--font-heading); font-size: var(--text-2xl); }
+.m-cookies { background: var(--color-bg-dark); color: var(--color-text-on-dark); padding: var(--space-5) var(--gutter); box-shadow: var(--shadow-lg); display: grid; gap: var(--space-4); }
+.m-cookies p { margin: 0; }
+.m-cookies a { color: var(--color-link-on-dark); }
+.m-cookies .btns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.frame-wide .m-cookies { grid-template-columns: 1fr auto; align-items: center; column-gap: var(--space-7); padding-inline: var(--space-8); }
+.frame-wide .m-cookies .btns { grid-template-columns: auto auto; }
+
+.m-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-5); }
+.m-quote { margin: 0; padding: var(--space-5); background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.m-quote blockquote { margin: 0 0 var(--space-4); }
+.m-quote figcaption { display: grid; gap: var(--space-2); }
+.missing { display: inline-block; padding: var(--space-2) var(--space-3); border: 2px dashed var(--color-steel); border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-text); }
+
+/* Notes */
+.table-wrap { overflow-x: auto; margin-bottom: var(--space-5); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-bg-card); }
+table { border-collapse: collapse; width: 100%; min-width: 44rem; }
+caption { text-align: left; padding: var(--space-3) var(--space-4); font-weight: var(--font-weight-semibold); }
+th, td { text-align: left; vertical-align: top; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--color-border); }
+th { background: var(--color-bg-alt); }
+.note { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); margin-bottom: var(--space-5); }
+.swatches { display: inline-block; padding: 0 var(--space-2); border-radius: var(--radius-sm); font-weight: var(--font-weight-semibold); }
+.cols { display: grid; gap: var(--space-5); }
+@media (min-width: 768px) { .cols { grid-template-columns: 1fr 1fr; } .page { padding-inline: var(--gutter); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<header class="top dark">
+  <div class="top-in">
+    <h1>Maquette V06 : page d'accueil</h1>
+    <p>Planche de validation pour Isaac. Vous voyez la même page deux fois : en version téléphone (360 px de large) et en version ordinateur (1280 px de large). Faites défiler la page <em>à l'intérieur</em> de chaque cadre. Sur un écran étroit, faites aussi glisser cette planche vers la droite pour voir la version ordinateur en entier.</p>
+    <p>Pour valider : répondez par écrit aux questions de la section « Notes », en indiquant « validé » ou ce qu'il faut changer.</p>
+    <ul class="toc">
+      <li><a href="#vues">1. Les deux vues</a></li>
+      <li><a href="#etats">2. Les états</a></li>
+      <li><a href="#notes">3. Les notes et questions</a></li>
+      <li><a href="accueil-page.html" target="_blank" rel="noopener">Ouvrir la page seule<span class="sr-only"> (nouvel onglet)</span></a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="page">
+
+<!-- ================= 1. VUES ================= -->
+<section class="block" id="vues" aria-labelledby="t-vues" style="margin-top:0">
+  <h2 id="t-vues">1. Les deux vues</h2>
+  <p class="lead">Les liens des pages pas encore créées ne mènent nulle part pour l'instant (c'est normal). Les liens vers la plateforme et WhatsApp s'ouvrent pour de vrai.</p>
+  <div class="views" tabindex="0" role="group" aria-label="Les deux vues de la page d'accueil, à faire défiler horizontalement">
+    <figure class="view">
+      <figcaption>Téléphone : 360 px de large</figcaption>
+      <iframe src="accueil-page.html" title="Page d'accueil, version téléphone 360 px" width="360" height="760"></iframe>
+    </figure>
+    <figure class="view">
+      <figcaption>Ordinateur : 1280 px de large</figcaption>
+      <iframe src="accueil-page.html" title="Page d'accueil, version ordinateur 1280 px" width="1280" height="800"></iframe>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 2. ÉTATS ================= -->
+<section class="block" id="etats" aria-labelledby="t-etats">
+  <h2 id="t-etats">2. Les états</h2>
+  <p class="lead">Ce sont des moments de la page qu'on ne voit pas au premier coup d'œil. Ils sont dessinés ici avec les mêmes couleurs et les mêmes polices.</p>
+
+  <div class="states">
+
+    <div>
+      <h3>Menu mobile ouvert</h3>
+      <p>Touche « Menu » : la liste s'affiche sous l'en-tête. « S'inscrire » est tout en bas (contour doré, jamais le bouton principal). Dans la page réelle, ce menu s'ouvre et se ferme sans JavaScript.</p>
+      <div class="scroll-x">
+        <div class="frame dark">
+          <div class="m-header">
+            <div class="m-bar">
+              <span class="m-brand"><span class="m-mark"><img src="../public/images/logo-embleme.webp" alt="" width="40" height="40"></span>E-digi Learning</span>
+              <span class="m-toggle"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>Menu</span>
+            </div>
+            <div class="m-panel">
+              <ul>
+                <li><a href="#etats" class="cur">Accueil</a></li>
+                <li><a href="#etats">Formations</a></li>
+                <li><a href="#etats">À propos</a></li>
+                <li><a href="#etats">Tarifs</a></li>
+                <li><a href="#etats">Blog</a></li>
+                <li><a href="#etats">Contact</a></li>
+              </ul>
+              <div class="m-actions">
+                <div class="m-lang" role="group" aria-label="Langue"><span class="on">FR</span><span>EN</span></div>
+                <a class="m-login" href="#etats">Se connecter</a>
+                <a class="m-btn m-btn-dark" href="#etats">S'inscrire</a>
+              </div>
+            </div>
+          </div>
+          <div class="m-peek">
+            <strong>Apprenez le marketing digital depuis…</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>Bannière cookies</h3>
+      <p>« Accepter » et « Refuser » ont exactement la même taille, la même couleur et la même place : refuser est aussi simple qu'accepter. Le lien « En savoir plus » mène à la politique de confidentialité. La bannière reste au-dessus du bouton WhatsApp et ne bloque pas la lecture de la page.</p>
+      <div class="scroll-x">
+        <div style="display:flex;gap:var(--space-6);align-items:flex-end;">
+          <div class="frame">
+            <div class="m-page"><strong>Apprenez le marketing digital…</strong><p>(page en arrière-plan)</p></div>
+            <div class="m-cookies" role="region" aria-label="Cookies">
+              <p>Nous utilisons des cookies pour mesurer l'audience du site (Google Analytics) et la performance de nos publicités (Meta Pixel). Ils ne sont activés que si vous acceptez. <a href="#etats">En savoir plus</a></p>
+              <div class="btns">
+                <button type="button" class="m-btn m-btn-dark">Accepter</button>
+                <button type="button" class="m-btn m-btn-dark">Refuser</button>
+              </div>
+            </div>
+          </div>
+          <div class="frame frame-wide">
+            <div class="m-page"><strong>Apprenez le marketing digital depuis votre téléphone ou ordinateur</strong><p>(page en arrière-plan)</p></div>
+            <div class="m-cookies" role="region" aria-label="Cookies">
+              <p>Nous utilisons des cookies pour mesurer l'audience du site (Google Analytics) et la performance de nos publicités (Meta Pixel). Ils ne sont activés que si vous acceptez. <a href="#etats">En savoir plus</a></p>
+              <div class="btns">
+                <button type="button" class="m-btn m-btn-dark">Accepter</button>
+                <button type="button" class="m-btn m-btn-dark">Refuser</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>Section témoignages (masquée pour l'instant)</h3>
+      <p>Dans la page réelle, cette section existe mais elle est cachée tant qu'aucun vrai témoignage n'est fourni. Voici sa structure, remplie uniquement de repères. Un témoignage n'apparaîtra qu'avec un nom, la formation suivie et l'accord écrit de la personne.</p>
+      <div class="m-quotes">
+        <figure class="m-quote"><blockquote><p><span class="missing">[À FOURNIR : témoignage réel]</span></p></blockquote><figcaption><span class="missing">[À FOURNIR : prénom et nom]</span><span class="missing">[À FOURNIR : formation suivie]</span><span class="missing">[À FOURNIR : accord écrit]</span></figcaption></figure>
+        <figure class="m-quote"><blockquote><p><span class="missing">[À FOURNIR : témoignage réel]</span></p></blockquote><figcaption><span class="missing">[À FOURNIR : prénom et nom]</span><span class="missing">[À FOURNIR : formation suivie]</span><span class="missing">[À FOURNIR : accord écrit]</span></figcaption></figure>
+        <figure class="m-quote"><blockquote><p><span class="missing">[À FOURNIR : témoignage réel]</span></p></blockquote><figcaption><span class="missing">[À FOURNIR : prénom et nom]</span><span class="missing">[À FOURNIR : formation suivie]</span><span class="missing">[À FOURNIR : accord écrit]</span></figcaption></figure>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= 3. NOTES ================= -->
+<section class="block" id="notes" aria-labelledby="t-notes">
+  <h2 id="t-notes">3. Les notes</h2>
+
+  <h3>3.1 Les 10 sections, dans l'ordre</h3>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tableau des sections">
+    <table>
+      <thead><tr><th scope="col">#</th><th scope="col">Section</th><th scope="col">Ce que montre la maquette</th><th scope="col">Boutons et liens</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>En-tête fixe</td><td>Emblème d'E-digi Learning dans un rond blanc, suivi du nom en Cormorant. Menu de 6 entrées, FR/EN, « Se connecter ». Sur téléphone : bouton « Menu ».</td><td>« S'inscrire » : contour doré (secondaire).</td></tr>
+        <tr><td>2</td><td>Bannière</td><td>Titre et sous-titre d'Isaac. Texte animé remplacé par 4 pastilles fixes (pas d'animation). Illustration d'un téléphone avec la plateforme (dessinée en HTML/CSS, d'après la capture d'Isaac).</td><td><strong>Principal doré : Faire le test gratuit.</strong> Secondaire : Voir les formations. Lien texte : S'inscrire maintenant.</td></tr>
+        <tr><td>3</td><td>Bandeau de confiance</td><td>4 preuves en texte, avec icône ; MTN MoMo et Orange Money en pastilles de couleur, sans logo.</td><td>Aucun.</td></tr>
+        <tr><td>4</td><td>Pourquoi nous choisir</td><td>Les 4 atouts d'Isaac, numérotés. Titre et liens à gauche, liste à droite sur ordinateur.</td><td>Deux liens texte : Voir les tarifs ; Découvrir l'accompagnement personnalisé.</td></tr>
+        <tr><td>5</td><td>Formations</td><td>3 cartes + 1 grande carte pour IA Mastery Program (accroches reprises de la plateforme). Niveau, durée, prix.</td><td>Chaque carte entière est cliquable (« Voir la formation »).</td></tr>
+        <tr><td>6</td><td>Comment ça marche</td><td>4 étapes (Inscription, Paiement, Formation, Certificat) avec les phrases d'Isaac, puis « Ce que comprend chaque module ».</td><td>Lien texte : S'inscrire (catalogue de la plateforme).</td></tr>
+        <tr><td>7</td><td>Témoignages</td><td>Section masquée (voir plus haut).</td><td>Aucun.</td></tr>
+        <tr><td>8</td><td>Chiffres clés</td><td>4 faits vérifiés : 4 formations dont 1 gratuite ; 25 000 FCFA par module payant ; 3 sessions en direct par semaine ; 2 h par séance. Aucun nombre d'apprenants (case prévue, masquée).</td><td>Aucun.</td></tr>
+        <tr><td>9</td><td>Test gratuit et FAQ</td><td>Bloc bleu « Testez votre niveau en marketing digital » + 5 questions d'Isaac qui se déplient.</td><td><strong>Principal doré : Faire le test gratuit.</strong> Secondaire : Écrire sur WhatsApp.</td></tr>
+        <tr><td>10</td><td>Pied de page</td><td>4 colonnes (Formations, E-digi Learning, Informations, Nous joindre), Douala, e-mail et lien Facebook. Emblème à côté du nom. Espace réservé en bas pour le bouton WhatsApp flottant.</td><td>Secondaire : Écrire sur WhatsApp. Bouton rond WhatsApp en vert de la charte.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Un seul bouton doré par écran : en haut de page (bannière) et en bas (section 9). Les deux ne sont jamais visibles ensemble.</p>
+
+  <h3>3.2 Ce qui change entre la version 0 (30/12) et la version 1</h3>
+  <p>La maquette montre la <strong>version 1 complète</strong>. En version 0, seules 3 pages existent (accueil, test gratuit, confidentialité) : aucun lien ne doit mener à une page absente.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Différences entre version 0 et version 1">
+    <table>
+      <thead><tr><th scope="col">Élément de l'accueil</th><th scope="col">Version 0</th><th scope="col">Version 1 (montrée)</th></tr></thead>
+      <tbody>
+        <tr><td>Menu : Formations</td><td>Descend à la section Formations de l'accueil</td><td>Page Formations</td></tr>
+        <tr><td>Menu : À propos, Tarifs, Blog</td><td>Masqués</td><td>Pages vitrine</td></tr>
+        <tr><td>Menu : Contact</td><td>Ouvre WhatsApp</td><td>Page Contact</td></tr>
+        <tr><td>FR / EN</td><td>Masqué (pas de pages anglaises)</td><td>Visible</td></tr>
+        <tr><td>« S'inscrire » de l'en-tête</td><td>Catalogue de la plateforme</td><td>Page Formations du site</td></tr>
+        <tr><td>Bannière : Voir les formations</td><td>Descend à la section Formations</td><td>Page Formations</td></tr>
+        <tr><td>Cartes des formations</td><td>Fiche de la formation sur la plateforme</td><td>Fiche du site</td></tr>
+        <tr><td>Section 4 : deux liens (tarifs, accompagnement)</td><td>Masqués</td><td>Affichés</td></tr>
+        <tr><td>Pied de page : À propos, Accompagnement, Tarifs, Blog, Mentions légales, CGV</td><td>Masqués</td><td>Affichés</td></tr>
+        <tr><td>Pied de page : Contact et les 4 formations</td><td>WhatsApp ; fiches de la plateforme</td><td>Page Contact ; fiches du site</td></tr>
+        <tr><td>Témoignages ; nombre d'apprenants</td><td>Masqués</td><td>Masqués tant que rien n'est fourni</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3.3 Contrastes des couleurs (norme AA)</h3>
+  <p>Les ratios viennent de l'en-tête de <code>tokens.css</code> ; aucun n'a été inventé. Seuil : 4,5 pour le texte courant, 3 pour le grand texte (24 px et plus), les icônes et les contours.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tableau des contrastes">
+    <table>
+      <thead><tr><th scope="col">Texte ou élément</th><th scope="col">Sur fond</th><th scope="col">Ratio</th><th scope="col">Seuil</th><th scope="col">Où</th></tr></thead>
+      <tbody>
+        <tr><td>Bleu nuit</td><td>blanc / surface / crème</td><td>16,87 / 15,63 / 14,80</td><td>4,5</td><td>Texte courant, titres, cartes</td></tr>
+        <tr><td>Bleu (liens)</td><td>blanc / surface / crème</td><td>11,50 / 10,65 / 10,09</td><td>4,5</td><td>Liens soulignés sur fond clair</td></tr>
+        <tr><td>Bleu acier</td><td>blanc</td><td>5,29</td><td>4,5</td><td>Niveau et durée sur les cartes blanches</td></tr>
+        <tr><td>Doré foncé</td><td>blanc</td><td>5,01</td><td>4,5</td><td>Prix sur les cartes blanches</td></tr>
+        <tr><td>Doré foncé (grand texte 44 px)</td><td>crème</td><td>4,40</td><td>3</td><td>Numéros 01 à 04 (grand texte seulement)</td></tr>
+        <tr><td>Blanc</td><td>nuit / bleu</td><td>16,87 / 11,50</td><td>4,5</td><td>Titres et textes sur fond sombre</td></tr>
+        <tr><td>Crème</td><td>nuit / bleu</td><td>14,80 / 10,09</td><td>4,5</td><td>Sous-titre, pastilles, pied de page</td></tr>
+        <tr><td>Doré</td><td>nuit / bleu</td><td>10,61 / 7,23</td><td>4,5</td><td>Liens, chiffres clés, contour des boutons, focus</td></tr>
+        <tr><td>Bleu nuit</td><td>doré</td><td>10,61</td><td>4,5</td><td>Bouton principal, lien d'évitement</td></tr>
+        <tr><td>Bleu nuit</td><td>MTN MoMo / Orange Money</td><td>11,16 / 6,41</td><td>4,5</td><td>Pastilles de paiement</td></tr>
+        <tr><td>Succès (icône coche)</td><td>blanc</td><td>4,27</td><td>3 (icône)</td><td>Liste « Ce que comprend chaque module »</td></tr>
+        <tr><td>Blanc (icône)</td><td>succès</td><td>4,27</td><td>3 (icône)</td><td>Bouton WhatsApp flottant</td></tr>
+        <tr><td>Bouton WhatsApp (succès)</td><td>surface / crème / nuit</td><td>3,96 / 3,75 / 3,94</td><td>3 (forme)</td><td>Le rond reste visible sur tous les fonds</td></tr>
+        <tr><td>Contour bleu acier (cadres « À fournir »)</td><td>blanc / crème / nuit</td><td>5,29 / 4,64 / 3,18</td><td>3 (contour)</td><td>Marqueurs « À fournir »</td></tr>
+        <tr><td>Textes de l'illustration du téléphone : bleu acier, bleu nuit, blanc</td><td>surface ; crème ; nuit</td><td>4,90 ; 14,80 ; 16,87</td><td>4,5 (illustration : 11 px)</td><td>Petits textes du téléphone de la bannière</td></tr>
+        <tr><td>Focus : bleu nuit / doré</td><td>fond clair / fond sombre</td><td>14,80 à 16,87 / 10,61 et 7,23</td><td>3</td><td>Tous les éléments cliquables</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Couple absent de la liste de tokens.css :</strong> aucun couple de texte. Seule la bordure décorative de la pastille de thème (bleu acier sur nuit, 3,18) sert d'ornement, sans information.</p>
+
+  <h3>3.4 Vérifications faites par calcul (écran de 360 px, contenu de 320 px)</h3>
+  <ul>
+    <li>En-tête : emblème 40 px + espace 8 px + nom (22 px) ≈ 150 px + bouton « Menu » ≈ 90 px = ≈ 290 px, soit environ 30 px d'espace net sous 320 px.</li>
+    <li>Bannière : titre de 38,8 px, plus long mot « téléphone » ≈ 160 px ; boutons pleine largeur (320 px). Titre et bouton doré visibles dans les 640 px de hauteur (≈ 500 px estimés).</li>
+    <li>Cartes : largeur utile 270 px ; plus long mot du titre « Introduction » ≈ 150 px. Chiffres clés : 2 colonnes de 152 px, « 25 000 » ≈ 120 px.</li>
+    <li>Pied de page : l'e-mail « isaacnginya08@gmail.com » ≈ 200 px, sous 320 px (et il peut passer à la ligne si besoin). Les tableaux de cette planche défilent dans leur cadre.</li>
+    <li>Texte de 16 px minimum partout ; zones cliquables de 44 px minimum (menu, liens, résumés de la FAQ, boutons de 48 px) ; lien « Aller au contenu » ; titres h1 → h2 → h3 ; animations coupées si l'appareil demande moins de mouvement.</li>
+  </ul>
+
+  <h3>3.5 Contenus manquants (lancement sans eux, décision du 16/12)</h3>
+  <ul>
+    <li>Témoignages réels (nom, formation, accord écrit) : section masquée.</li>
+    <li>Nombre d'apprenants (si Isaac veut l'afficher) : case masquée.</li>
+    <li>Instagram et TikTok : l'école n'en a pas, rien n'est affiché.</li>
+    <li>Logos D-CLIC / OIF et Prix du Génie Digital : versions texte (droits non confirmés). Les pastilles MTN MoMo et Orange Money sont de simples étiquettes de couleur, sans logo officiel.</li>
+  </ul>
+
+  <h3>3.6 Textes d'interface ajoutés (à valider)</h3>
+  <p>Tous les autres textes viennent d'Isaac, tels quels (seule la première lettre de certaines phrases passe en majuscule).</p>
+  <ul>
+    <li>« Aller au contenu » (lien d'évitement) · « Menu » · « Nos preuves de confiance » (titre invisible) · « (s'ouvre dans un nouvel onglet) » (lu par les lecteurs d'écran)</li>
+    <li>« Nos formations » · « Voir la formation » · « Gratuit » · « Témoignages d'apprenants » · « L'essentiel en un coup d'œil »</li>
+    <li>« 8 questions pour connaître votre niveau et savoir par où commencer. » · « Questions fréquentes » · « Écrire sur WhatsApp »</li>
+    <li>« Une question ? Écrivez-nous. » · « © 2026 E-digi Learning. Tous droits réservés. »</li>
+    <li>Pied de page : « IA Mastery Program » (titre court) · « Voir toutes les formations »</li>
+    <li>Bannière cookies : « Nous utilisons des cookies pour mesurer l'audience du site (Google Analytics) et la performance de nos publicités (Meta Pixel). Ils ne sont activés que si vous acceptez. » · « En savoir plus » · « Accepter » · « Refuser » (le texte doit être validé par le juriste)</li>
+  </ul>
+
+  <h3>3.7 Questions pour Isaac</h3>
+  <ol>
+    <li><strong>Bouton WhatsApp flottant :</strong> vert de la charte (#2f8a5b) avec une icône blanche, ou vert officiel de WhatsApp ? La plateforme utilise le vert officiel de WhatsApp ; la maquette utilise le vert de la charte.</li>
+    <li>Les accroches de Social Media Management et de Community Management Pro sont des versions raccourcies de celles de la plateforme (Introduction au Marketing Digital et IA Mastery Program sont reprises telles quelles). Validez-vous ces raccourcis ?</li>
+    <li>Quelle est l'adresse définitive de votre page Facebook ? Le lien actuel est un lien de partage.</li>
+    <li>Pouvez-vous fournir le logo d'origine en SVG, ou en PNG à fond transparent ? Les fichiers actuels ont un fond blanc.</li>
+    <li>Voulez-vous afficher un nombre d'apprenants ? Si oui, lequel (il doit être exact) ?</li>
+    <li>Avez-vous des témoignages réels avec l'accord écrit des personnes ?</li>
+    <li>Avez-vous le droit d'afficher les logos D-CLIC / OIF et du Prix du Génie Digital ? Sinon, le texte seul reste.</li>
+    <li>Les textes d'interface de la section 3.6 vous conviennent-ils ?</li>
+    <li>Le lien de la bannière s'appelle « S'inscrire maintenant » (votre libellé) ; l'en-tête et la section 6 disent « S'inscrire ». D'accord ?</li>
+    <li>Dans le pied de page, le titre de la 4e formation est raccourci en « IA Mastery Program ». D'accord ?</li>
+    <li>Les 2 atouts courts (Accessible partout, Formation pratique) ne sont pas affichés pour garder de l'air. À ajouter ?</li>
+  </ol>
+
+  <h3>3.8 Notes techniques</h3>
+  <ul>
+    <li>Aucun JavaScript : menu et FAQ utilisent l'élément HTML « details ». Aucun JavaScript non plus dans cette planche.</li>
+    <li>Polices Cormorant Garamond 600 et Inter 400 / 600 chargées depuis Google Fonts dans la maquette seulement ; le site final les hébergera lui-même (V08). Sans connexion internet, des polices de remplacement s'affichent.</li>
+    <li>Les couleurs et tailles viennent toutes de <code>src/styles/tokens.css</code>, y compris dans cette planche.</li>
+    <li>Le bouton WhatsApp flottant peut cacher le bord droit d'un bouton pendant le défilement ; en bas de page, un espace lui est réservé. La bannière cookies le recouvre tant qu'elle est ouverte.</li>
+    <li>Variables absentes de tokens.css : une taille d'icône (1,5 rem écrit en dur) ; des tailles de texte de 11 à 14 px, propres à l'illustration du téléphone (écrites en dur) ; une largeur de contenu pour l'en-tête (la même que le contenu).</li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>

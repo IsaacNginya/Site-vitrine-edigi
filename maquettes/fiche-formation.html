@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maquette V07 : fiche formation (planche de validation)</title>
+
+<!-- Polices : Google Fonts dans la maquette seulement (le site final les hébergera, V08) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="../src/styles/tokens.css">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; font-family: var(--font-body); font-size: var(--text-base); line-height: var(--leading-body);
+  color: var(--color-text); background: var(--color-bg-alt); overflow-wrap: break-word;
+}
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-weight-semibold); line-height: var(--leading-heading); margin: 0; }
+h1 { font-size: var(--text-3xl); }
+h2 { font-size: var(--text-3xl); margin-bottom: var(--space-4); }
+h3 { font-size: var(--text-2xl); margin: var(--space-6) 0 var(--space-3); }
+p { margin: 0 0 var(--space-3); }
+ul, ol { margin: 0 0 var(--space-4); padding-left: var(--space-5); }
+li { margin-bottom: var(--space-2); }
+a { color: var(--color-link); text-underline-offset: 0.2em; }
+a:hover { color: var(--color-link-hover); }
+:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
+.dark :focus-visible { outline-color: var(--color-focus-on-dark); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.icon { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.page { max-width: 90rem; margin: 0 auto; padding: var(--space-6) var(--gutter) var(--space-8); }
+.top { background: var(--color-bg-dark); color: var(--color-text-on-dark); padding: var(--space-6) var(--gutter); }
+.top-in { max-width: 90rem; margin: 0 auto; }
+.top h1 { color: var(--color-text-on-dark); }
+.top p { color: var(--color-text-on-dark-muted); max-width: var(--measure); margin-top: var(--space-3); }
+.top a { color: var(--color-link-on-dark); }
+.top a:hover { color: var(--color-link-on-dark-hover); }
+.toc { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; padding: 0; margin: var(--space-4) 0 0; }
+.toc li { margin: 0; }
+.toc a { display: inline-flex; align-items: center; min-height: var(--tap-min); }
+section.block { margin-top: var(--space-8); }
+.lead { max-width: var(--measure); font-size: var(--text-lg); }
+
+/* Vues : défilement horizontal, jamais de réduction */
+.views { display: flex; gap: var(--space-6); overflow-x: auto; align-items: flex-start; padding: var(--space-2) var(--space-2) var(--space-5); }
+.view { flex: none; margin: 0; }
+.view figcaption { margin-bottom: var(--space-3); font-weight: var(--font-weight-semibold); }
+.view iframe { box-sizing: content-box; display: block; border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-white); box-shadow: var(--shadow-lg); }
+
+/* États : maquettes statiques (sans JavaScript), mêmes variables et mêmes classes que la page */
+.states { display: grid; gap: var(--space-7); }
+.scroll-x { overflow-x: auto; padding: var(--space-2) var(--space-2) var(--space-4); }
+.row { display: flex; gap: var(--space-6); align-items: flex-start; }
+.frame { box-sizing: content-box; --gutter: 1.25rem; flex: none; width: 360px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); overflow: hidden; background: var(--color-bg); box-shadow: var(--shadow-md); color: var(--color-text); }
+.frame ul, .frame ol { margin: 0; padding: 0; list-style: none; }
+.frame li { margin: 0; min-width: 0; }
+.frame p { margin: 0; }
+.frame h4 { margin: 0; }
+.frame-pad { padding: var(--space-5) var(--gutter); }
+.frame-pad > h4 { font-size: var(--text-3xl); }
+.example-tag { display: inline-block; margin-bottom: var(--space-3); padding: var(--space-1) var(--space-3); border: 2px dashed var(--color-steel); border-radius: var(--radius-sm); background: var(--color-bg); }
+.frame .dark { color: var(--color-text-on-dark); }
+
+.frame .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--button-min-height); padding: var(--button-pad-y) var(--button-pad-x); border: var(--button-border-width) solid transparent; border-radius: var(--button-radius); font: var(--font-weight-semibold) var(--button-font-size)/var(--leading-snug) var(--font-body); text-align: center; text-decoration: none; }
+.frame .btn-primary { background: var(--button-primary-bg); color: var(--button-primary-text); border-color: var(--button-primary-border); }
+.frame .btn-secondary-dark { background: transparent; color: var(--button-secondary-on-dark-text); border-color: var(--button-secondary-on-dark-border); }
+
+.frame .sec-intro { margin-top: var(--space-3); }
+.frame .chapters { counter-reset: lesson; display: grid; gap: var(--space-3); margin-top: var(--space-5); }
+.frame .chap { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.frame .chap > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--tap-min); padding: var(--space-4); cursor: pointer; }
+.frame .chap > summary::-webkit-details-marker { display: none; }
+.frame .chap-title { font-family: var(--font-heading); font-weight: var(--font-weight-semibold); font-size: var(--text-xl); line-height: var(--leading-heading); }
+.frame .chap-count { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-text-muted); white-space: nowrap; }
+.frame .chap[open] .chap-count .icon { transform: rotate(180deg); }
+.frame .lessons { padding: 0 var(--space-4) var(--space-3); border-top: 1px solid var(--color-border); }
+.frame .lessons li { counter-increment: lesson; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-3); border-top: 1px solid var(--color-border); }
+.frame .lessons li:first-child { border-top: 0; }
+.frame .lessons li::before { content: counter(lesson); font-family: var(--font-heading); font-weight: var(--font-weight-semibold); font-size: var(--text-2xl); line-height: 1.1; font-variant-numeric: lining-nums; color: var(--color-text-accent); }
+.frame .l-title { font-weight: var(--font-weight-semibold); }
+.frame .l-ex { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-1); color: var(--color-text-muted); }
+.frame .l-ex .icon { width: 1rem; height: 1rem; }
+
+.frame .buy { margin: var(--space-4) var(--gutter); padding: var(--space-6) var(--space-5); background: var(--color-bg-dark-alt); border: 1px solid var(--color-steel); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+.frame .buy h4 { font-size: var(--text-3xl); color: var(--color-text-on-dark); }
+.frame .buy-price { margin-top: var(--space-4); font-family: var(--font-heading); font-weight: var(--font-weight-semibold); font-size: var(--text-3xl); line-height: 1; font-variant-numeric: lining-nums; color: var(--color-accent-on-dark); white-space: nowrap; }
+.frame .buy-note { margin-top: var(--space-2); color: var(--color-text-on-dark-muted); }
+.frame .pay-label { margin-top: var(--space-5); color: var(--color-text-on-dark-muted); }
+.frame .pay-list { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.frame .pill-momo, .frame .pill-om { display: inline-block; padding: var(--space-1) var(--space-3); border-radius: var(--radius-sm); font-weight: var(--font-weight-semibold); white-space: nowrap; }
+.frame .pill-momo { background: var(--color-momo); color: var(--color-on-momo); }
+.frame .pill-om { background: var(--color-orange-money); color: var(--color-on-orange-money); }
+.frame .buy-wa { display: flex; align-items: flex-start; gap: var(--space-2); margin-top: var(--space-3); color: var(--color-text-on-dark-muted); }
+.frame .buy-wa .icon { color: var(--color-accent-on-dark); margin-top: 0.125rem; }
+.frame .buy-actions { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
+.frame .badge-free { display: inline-block; padding: var(--space-1) var(--space-4); border: 1px solid var(--color-gold); border-radius: var(--radius-pill); background: var(--color-bg-dark); color: var(--color-accent-on-dark); font-weight: var(--font-weight-semibold); }
+
+/* Notes */
+.table-wrap { overflow-x: auto; margin-bottom: var(--space-5); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-bg-card); }
+table { border-collapse: collapse; width: 100%; min-width: 44rem; }
+th, td { text-align: left; vertical-align: top; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--color-border); }
+th { background: var(--color-bg-alt); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3z"/><path d="M9 8.500c0 3.600 2.900 6.500 6.500 6.500l.9-1.800-1.900-1-.9.800a4.200 4.200 0 0 1-2-2l.8-.9-1-1.900z"/></symbol>
+</svg>
+
+<header class="top dark">
+  <div class="top-in">
+    <h1>Maquette V07 : fiche formation</h1>
+    <p>Planche de validation pour Isaac. La fiche est un modèle unique, réutilisé pour les 4 formations ; elle est montrée ici avec « Social Media Management ». Vous voyez la même page deux fois : en version téléphone (360 px de large) et en version ordinateur (1280 px de large). Faites défiler la page <em>à l'intérieur</em> de chaque cadre. Sur un écran étroit, faites aussi glisser cette planche vers la droite pour voir la version ordinateur en entier.</p>
+    <p>Pour valider : répondez par écrit aux questions de la section « Notes », en indiquant « validé » ou ce qu'il faut changer.</p>
+    <ul class="toc">
+      <li><a href="#vues">1. Les deux vues</a></li>
+      <li><a href="#etats">2. Les états</a></li>
+      <li><a href="#notes">3. Les notes et questions</a></li>
+      <li><a href="fiche-formation-page.html" target="_blank" rel="noopener">Ouvrir la page seule<span class="sr-only"> (nouvel onglet)</span></a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="page">
+
+<!-- ================= 1. VUES ================= -->
+<section class="block" id="vues" aria-labelledby="t-vues" style="margin-top:0">
+  <h2 id="t-vues">1. Les deux vues</h2>
+  <p class="lead">Les liens des pages pas encore créées ne mènent nulle part pour l'instant (c'est normal). Les liens vers la plateforme et WhatsApp s'ouvrent pour de vrai. Sur ordinateur, le bloc « Prix et paiement » reste visible à droite quand vous faites défiler.</p>
+  <div class="views" tabindex="0" role="group" aria-label="Les deux vues de la fiche formation, à faire défiler horizontalement">
+    <figure class="view">
+      <figcaption>Téléphone : 360 px de large</figcaption>
+      <iframe src="fiche-formation-page.html" title="Fiche formation, version téléphone 360 px" width="360" height="760"></iframe>
+    </figure>
+    <figure class="view">
+      <figcaption>Ordinateur : 1280 px de large</figcaption>
+      <iframe src="fiche-formation-page.html" title="Fiche formation, version ordinateur 1280 px" width="1280" height="800"></iframe>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 2. ÉTATS ================= -->
+<section class="block" id="etats" aria-labelledby="t-etats">
+  <h2 id="t-etats">2. Les états</h2>
+  <p class="lead">Des moments de la page qu'on ne voit pas au premier coup d'œil, dessinés avec les mêmes couleurs, polices et composants.</p>
+
+  <div class="states">
+
+    <div>
+      <h3>Premier écran sur téléphone (360 × 640 px)</h3>
+      <p>Ce que voit le visiteur avant de faire défiler : le titre et le bouton doré « S'inscrire à cette formation ». La description complète est placée juste après les boutons. Le rond WhatsApp en bas à droite ne recouvre pas le bouton.</p>
+      <div class="views" tabindex="0" role="group" aria-label="Premier écran sur téléphone">
+        <figure class="view">
+          <iframe src="fiche-formation-page.html" title="Fiche formation, premier écran 360 par 640 px" width="360" height="640"></iframe>
+        </figure>
+      </div>
+    </div>
+
+    <div>
+      <h3>Programme long : 16 chapitres et 20 leçons (cas d'IA Mastery Program)</h3>
+      <p><span class="example-tag">Exemple : intitulés neutres, ce ne sont pas les vrais titres</span></p>
+      <p>Le chapitre ouvert montre ses leçons ; les autres se déplient d'un toucher. Les numéros de leçon se suivent d'un chapitre à l'autre (1 à 20). Ici : 4 chapitres de 2 leçons, puis 12 chapitres d'une leçon, soit 20 leçons (répartition choisie pour l'exemple).</p>
+      <div class="scroll-x">
+        <div class="frame">
+          <div class="frame-pad">
+            <h4>Programme</h4>
+            <p class="sec-intro">Un exercice après chaque leçon (50&nbsp;% pour avancer).</p>
+            <div class="chapters">
+              <details class="chap" open><summary><span class="chap-title">Chapitre 1</span><span class="chap-count">2 leçons<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><ol class="lessons"><li><div><p class="l-title">Leçon 1</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li><li><div><p class="l-title">Leçon 2</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li></ol></details>
+              <details class="chap"><summary><span class="chap-title">Chapitre 2</span><span class="chap-count">2 leçons<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><ol class="lessons"><li><div><p class="l-title">Leçon 3</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li><li><div><p class="l-title">Leçon 4</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li></ol></details>
+              <details class="chap"><summary><span class="chap-title">Chapitre 3</span><span class="chap-count">2 leçons<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><ol class="lessons"><li><div><p class="l-title">Leçon 5</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li><li><div><p class="l-title">Leçon 6</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li></ol></details>
+              <details class="chap"><summary><span class="chap-title">Chapitre 4</span><span class="chap-count">2 leçons<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><ol class="lessons"><li><div><p class="l-title">Leçon 7</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li><li><div><p class="l-title">Leçon 8</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li></ol></details>
+              <details class="chap"><summary><span class="chap-title">Chapitre 5</span><span class="chap-count">1 leçon<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><ol class="lessons"><li><div><p class="l-title">Leçon 9</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li></ol></details>
+              <details class="chap"><summary><span class="chap-title">Chapitre 6</span><span class="chap-count">1 leçon<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><ol class="lessons"><li><div><p class="l-title">Leçon 10</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li></ol></details>
+              <details class="chap"><summary><span class="chap-title">Chapitre 7</span><span class="chap-count">1 leçon<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><ol class="lessons"><li><div><p class="l-title">Leçon 11</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li></ol></details>
+              <details class="chap"><summary><span class="chap-title">Chapitre 8</span><span class="chap-count">1 leçon<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><ol class="lessons"><li><div><p class="l-title">Leçon 12</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li></ol></details>
+              <details class="chap"><summary><span class="chap-title">Chapitre 9</span><span class="chap-count">1 leçon<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><ol class="lessons"><li><div><p class="l-title">Leçon 13</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li></ol></details>
+              <details class="chap"><summary><span class="chap-title">Chapitre 10</span><span class="chap-count">1 leçon<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><ol class="lessons"><li><div><p class="l-title">Leçon 14</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li></ol></details>
+              <details class="chap"><summary><span class="chap-title">Chapitre 11</span><span class="chap-count">1 leçon<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><ol class="lessons"><li><div><p class="l-title">Leçon 15</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li></ol></details>
+              <details class="chap"><summary><span class="chap-title">Chapitre 12</span><span class="chap-count">1 leçon<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><ol class="lessons"><li><div><p class="l-title">Leçon 16</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li></ol></details>
+              <details class="chap"><summary><span class="chap-title">Chapitre 13</span><span class="chap-count">1 leçon<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><ol class="lessons"><li><div><p class="l-title">Leçon 17</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li></ol></details>
+              <details class="chap"><summary><span class="chap-title">Chapitre 14</span><span class="chap-count">1 leçon<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><ol class="lessons"><li><div><p class="l-title">Leçon 18</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li></ol></details>
+              <details class="chap"><summary><span class="chap-title">Chapitre 15</span><span class="chap-count">1 leçon<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><ol class="lessons"><li><div><p class="l-title">Leçon 19</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li></ol></details>
+              <details class="chap"><summary><span class="chap-title">Chapitre 16</span><span class="chap-count">1 leçon<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary><ol class="lessons"><li><div><p class="l-title">Leçon 20</p><p class="l-ex"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Exercice après la leçon</p></div></li></ol></details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>Bloc « Prix et paiement » : formation payante et formation gratuite</h3>
+      <p>À gauche, la formation payante (la page montrée). À droite, la variante gratuite (Introduction au Marketing Digital) : le mot « Gratuit » remplace le prix, et les pastilles de paiement, « Paiement unique » et « Paiement finalisé sur WhatsApp » disparaissent. Le bouton doré mène alors à la fiche de la formation gratuite sur la plateforme.</p>
+      <div class="scroll-x">
+        <div class="row">
+          <div class="frame">
+            <section class="buy dark" aria-label="Prix et paiement, formation payante">
+              <h4>Prix et paiement</h4>
+              <p class="buy-price">25&#8239;000&nbsp;FCFA</p>
+              <p class="buy-note">Paiement unique pour ce module</p>
+              <p class="pay-label">Paiement par</p>
+              <ul class="pay-list"><li class="pill-momo">MTN MoMo</li><li class="pill-om">Orange Money</li></ul>
+              <p class="buy-wa"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Paiement finalisé sur WhatsApp</span></p>
+              <div class="buy-actions">
+                <a class="btn btn-primary" href="#etats">S'inscrire à cette formation</a>
+                <a class="btn btn-secondary-dark" href="#etats"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Poser une question sur WhatsApp</a>
+              </div>
+            </section>
+          </div>
+          <div class="frame">
+            <section class="buy dark" aria-label="Prix, formation gratuite">
+              <h4>Prix</h4>
+              <p class="buy-price"><span class="badge-free">Gratuit</span></p>
+              <div class="buy-actions">
+                <a class="btn btn-primary" href="#etats">S'inscrire à cette formation</a>
+                <a class="btn btn-secondary-dark" href="#etats"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Poser une question sur WhatsApp</a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= 3. NOTES ================= -->
+<section class="block" id="notes" aria-labelledby="t-notes">
+  <h2 id="t-notes">3. Les notes</h2>
+
+  <h3>3.1 Les 11 sections, dans l'ordre</h3>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tableau des sections">
+    <table>
+      <thead><tr><th scope="col">#</th><th scope="col">Section</th><th scope="col">Ce que montre la maquette</th><th scope="col">Boutons et liens</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>En-tête</td><td>Identique à l'accueil ; « Formations » est le menu actif.</td><td>« S'inscrire » : contour doré (secondaire).</td></tr>
+        <tr><td>2</td><td>Bannière</td><td>Fil d'Ariane « Formations &gt; Social Media Management », étiquette « Module de formation », titre, niveau, 20 h, 1 chapitre · 10 leçons, 3 sessions en direct par semaine, prix, description complète d'Isaac (placée après les boutons sur téléphone).</td><td><strong>Principal doré : S'inscrire à cette formation</strong> (fiche de la plateforme). Secondaires : Faire le test gratuit ; Poser une question sur WhatsApp.</td></tr>
+        <tr><td>3</td><td>Objectifs</td><td>« À la fin du module, vous saurez : » et les 6 capacités d'Isaac, mises au vouvoiement, sans rien ajouter.</td><td>Aucun.</td></tr>
+        <tr><td>4</td><td>Public visé et prérequis</td><td>Deux colonnes de listes, textes proposés par Marc (à valider par Isaac). Le lien « Introduction au Marketing Digital » mène à la fiche gratuite du site.</td><td>Lien texte vers la formation gratuite.</td></tr>
+        <tr><td>5</td><td>Programme</td><td>« Chapitre 1 : Social Media Management » déplié, avec les 10 leçons d'Isaac et la mention « Exercice après la leçon ». Fonctionne aussi avec 16 chapitres et 20 leçons (voir les états).</td><td>Chaque chapitre se plie et se déplie.</td></tr>
+        <tr><td>6</td><td>Format et contenu du module</td><td>Bandeau bleu : 100 % en ligne, 3 sessions par semaine, 2 h par séance ; puis « Ce que comprend le module » (les 6 lignes d'Isaac).</td><td>Aucun.</td></tr>
+        <tr><td>7</td><td>Certificat</td><td>Texte d'Isaac et un certificat d'exemple dessiné (« [Votre nom] » : c'est le texte de la plateforme, pas un manque).</td><td>Aucun.</td></tr>
+        <tr><td>8</td><td>Formateur</td><td>Portrait fourni par Isaac, nom, fonction, biographie d'Isaac, 2 distinctions en texte (sans logo).</td><td>Lien texte : Voir son parcours complet (page À propos).</td></tr>
+        <tr><td>9</td><td>Prix et paiement</td><td>25 000 FCFA, « Paiement unique pour ce module », pastilles MTN MoMo et Orange Money (texte, sans logo), « Paiement finalisé sur WhatsApp ». Sur ordinateur : bloc à droite, qui reste visible au défilement.</td><td><strong>Principal doré : S'inscrire à cette formation.</strong> Secondaires : Faire le test gratuit (ordinateur seulement, puisque la bannière n'a plus ses boutons) ; WhatsApp.</td></tr>
+        <tr><td>10</td><td>Questions fréquentes</td><td>Les 5 questions d'Isaac, qui se déplient.</td><td>Aucun.</td></tr>
+        <tr><td>11</td><td>Appel final</td><td>Bloc bleu nuit « Prêt à commencer ? ».</td><td>Téléphone : doré + 2 secondaires. Tablette et ordinateur : les 2 secondaires seulement (voir ci-dessous).</td></tr>
+        <tr><td>–</td><td>Pied de page et WhatsApp flottant</td><td>Identiques à l'accueil (e-mail, Facebook). Le message WhatsApp est celui des fiches : « Bonjour, je suis intéressé(e) par la formation « Social Media Management ». Pouvez-vous m'aider pour l'inscription ? »</td><td>WhatsApp (secondaire et bouton rond vert de la charte).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Un seul bouton doré à la fois.</strong> Téléphone : doré en haut (bannière), dans le bloc prix et dans l'appel final, séparés par de longues sections. Tablette : doré en haut et dans le bloc prix ; l'appel final n'a pas de doré (il serait visible en même temps que celui du bloc prix). Ordinateur : un seul doré, celui du bloc prix collant à droite ; la bannière et l'appel final n'ont pas de doré.</p>
+
+  <h3>3.2 Variantes montrées</h3>
+  <ul>
+    <li><strong>Formation gratuite</strong> : bloc prix « Gratuit », sans pastilles de paiement (voir les états). Dans la bannière, « Gratuit » remplace le prix.</li>
+    <li><strong>Programme long</strong> : 16 chapitres, 20 leçons (voir les états).</li>
+    <li><strong>Tablette (768 px)</strong> : une colonne ; boutons en ligne ; objectifs et prérequis sur deux colonnes ; photo du formateur à gauche du texte.</li>
+    <li><strong>Ordinateur (1280 px)</strong> : deux colonnes ; le bloc prix chevauche la bannière et suit la lecture jusqu'à la fin.</li>
+  </ul>
+
+  <h3>3.3 Ce qui change entre la version 0 (30/12) et la version 1</h3>
+  <p>En version 0, <strong>cette page n'existe pas</strong> : les cartes de l'accueil mènent à la fiche de la formation sur la plateforme. La fiche du site arrive en version 1, avec « Formations » dans le menu, les liens « Voir son parcours complet » (page À propos) et « Faire le test gratuit » (qui existe dès la V0). « S'inscrire à cette formation » mène toujours à la plateforme.</p>
+
+  <h3>3.4 Contrastes des couleurs (norme AA)</h3>
+  <p>Les ratios viennent de l'en-tête de <code>tokens.css</code> ; aucun n'a été inventé. Seuil : 4,5 pour le texte courant, 3 pour le grand texte (24 px et plus), les icônes et les contours.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tableau des contrastes">
+    <table>
+      <thead><tr><th scope="col">Texte ou élément</th><th scope="col">Sur fond</th><th scope="col">Ratio</th><th scope="col">Seuil</th><th scope="col">Où</th></tr></thead>
+      <tbody>
+        <tr><td>Bleu nuit</td><td>blanc / surface / crème</td><td>16,87 / 15,63 / 14,80</td><td>4,5</td><td>Texte courant, titres, questions, programme</td></tr>
+        <tr><td>Bleu (liens)</td><td>blanc / surface</td><td>11,50 / 10,65</td><td>4,5</td><td>Liens soulignés (prérequis, parcours)</td></tr>
+        <tr><td>Bleu acier</td><td>blanc</td><td>5,29</td><td>4,5</td><td>Nombre de leçons, « Exercice après la leçon », fonction du formateur, légende du certificat, textes du certificat</td></tr>
+        <tr><td>Doré foncé (28 px)</td><td>blanc</td><td>5,01</td><td>3 (grand texte)</td><td>Numéros des leçons, filet et cadre du certificat</td></tr>
+        <tr><td>Blanc</td><td>nuit / bleu</td><td>16,87 / 11,50</td><td>4,5</td><td>Titres et textes sur fond sombre</td></tr>
+        <tr><td>Crème</td><td>nuit / bleu</td><td>14,80 / 10,09</td><td>4,5</td><td>Description, caractéristiques, fil d'Ariane, notes du bloc prix</td></tr>
+        <tr><td>Doré</td><td>nuit / bleu</td><td>10,61 / 7,23</td><td>4,5</td><td>Prix, chiffres du format, étiquette, liens, contour des boutons, focus</td></tr>
+        <tr><td>Bleu nuit</td><td>doré</td><td>10,61</td><td>4,5</td><td>Bouton principal, lien d'évitement</td></tr>
+        <tr><td>Bleu nuit</td><td>MTN MoMo / Orange Money</td><td>11,16 / 6,41</td><td>4,5</td><td>Pastilles de paiement</td></tr>
+        <tr><td>Succès (icône coche)</td><td>blanc</td><td>4,27</td><td>3 (icône)</td><td>« Ce que comprend le module »</td></tr>
+        <tr><td>Blanc (icône)</td><td>succès</td><td>4,27</td><td>3 (icône)</td><td>Bouton WhatsApp flottant</td></tr>
+        <tr><td>Contour bleu acier (bloc prix, filets du bandeau de format)</td><td>nuit</td><td>3,18</td><td>3 (contour)</td><td>Décor seulement, sans information</td></tr>
+        <tr><td>Focus : bleu nuit / doré</td><td>fond clair / fond sombre</td><td>14,80 à 16,87 / 10,61 et 7,23</td><td>3</td><td>Tous les éléments cliquables</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Couple absent de la liste de tokens.css :</strong> aucun couple de texte. Le cadre de la bannière n'a plus le halo de l'accueil (bleu nuit uni).</p>
+
+  <h3>3.5 Vérifications par calcul (non faites dans un navigateur)</h3>
+  <ul>
+    <li><strong>360 × 640 px</strong> : en-tête 64 px, fil d'Ariane 44 px, titre sur 2 lignes (≈ 90 px), caractéristiques (≈ 90 px), prix (≈ 30 px) : le bouton doré se situe autour de 430 à 480 px de haut, bien au-dessus du rond WhatsApp (568 à 624 px). Estimation, à contrôler dans Chrome.</li>
+    <li>Plus long mot du titre : « Management » (≈ 175 px, pour 320 px disponibles). Intitulé de leçon le plus long, sur 3 lignes dans 236 px. Libellé « Poser une question sur WhatsApp » : passe sur 2 lignes dans un bouton de 320 px (normal).</li>
+    <li>Distance entre le doré du bloc prix et celui de l'appel final sur téléphone : ≈ 800 px (FAQ repliée), donc jamais ensemble sur un écran de 640 px ; sur un téléphone très haut, à contrôler.</li>
+    <li>Texte de 16 px minimum (illustration du certificat : 11 px) ; zones cliquables de 44 px minimum ; lien « Aller au contenu » ; titres h1, h2, h3 sans saut ; focus visible ; animations coupées si l'appareil demande moins de mouvement ; aucun JavaScript.</li>
+  </ul>
+
+  <h3>3.6 Contenus manquants</h3>
+  <ul>
+    <li>Aucun contenu bloquant. Le public visé et les prérequis sont des textes proposés (voir les questions).</li>
+    <li>Logos D-CLIC / OIF et Prix du Génie Digital : versions texte (droits non confirmés). Pastilles MTN MoMo et Orange Money : étiquettes de couleur, sans logo officiel.</li>
+  </ul>
+
+  <h3>3.7 Textes d'interface ajoutés (à valider)</h3>
+  <p>Tous les autres textes viennent d'Isaac (ou, pour le public visé et les prérequis, de la proposition de Marc).</p>
+  <ul>
+    <li>Titres de sections : « Objectifs de la formation » · « Public visé et prérequis » (« Public visé » et « Prérequis ») · « Programme » · « Format et contenu du module » · « Ce que comprend le module » · « Certificat » · « Votre formateur » · « Prix et paiement » · « Questions fréquentes »</li>
+    <li>« Fil d'Ariane » (lu par les lecteurs d'écran) · « 10 leçons » · « Exercice après la leçon » · « Exemple de certificat »</li>
+    <li>« 100 % en ligne, sur téléphone ou ordinateur » (repris de « école 100 % en ligne » et de la FAQ) · « Paiement par » · « Voir son parcours complet »</li>
+    <li>Appel final : « Prêt à commencer ? » · « Une question avant de vous inscrire ? Écrivez-nous sur WhatsApp, ou faites le test gratuit pour connaître votre niveau. »</li>
+    <li>Boutons : « S'inscrire à cette formation » · « Poser une question sur WhatsApp » · « Faire le test gratuit »</li>
+    <li>Variante gratuite : titre « Prix », mot « Gratuit »</li>
+  </ul>
+
+  <h3>3.8 Questions pour Isaac</h3>
+  <ol>
+    <li><strong>Public visé et prérequis</strong> : textes proposés par Marc, à valider. Le dernier prérequis reprend votre précision (téléphone, connexion, ordinateur recommandé).</li>
+    <li><strong>Durée</strong> : la plateforme affiche « 0 h » sur la fiche de Social Media Management, alors que son catalogue indique 20 h. Le site affiche 20 h. Pouvez-vous corriger la plateforme (nous n'y touchons pas) ?</li>
+    <li>IA Mastery Program : confirmez-vous 16 chapitres et 20 leçons, et pouvez-vous fournir leurs titres ? (Sa fiche indique 25 h, le catalogue 64 h.)</li>
+    <li>Formation gratuite : l'inscription passe-t-elle aussi par WhatsApp et un code d'accès ? Sinon, la ligne « Paiement finalisé sur WhatsApp » de « Ce que comprend le module » doit être retirée sur sa fiche.</li>
+    <li>Le portrait vous convient-il à cet endroit (format 4:5, sans retouche) ?</li>
+    <li>Les textes d'interface de la section 3.7 vous conviennent-ils ?</li>
+    <li>Le lien « Voir son parcours complet » mène à la page À propos (version 1) : d'accord ?</li>
+  </ol>
+
+  <h3>3.9 Notes techniques</h3>
+  <ul>
+    <li>Aucun JavaScript : le menu, le programme et la FAQ utilisent l'élément HTML « details ».</li>
+    <li>Polices chargées depuis Google Fonts dans la maquette seulement (V08 les hébergera). Les couleurs et tailles viennent toutes de <code>src/styles/tokens.css</code>.</li>
+    <li>Sur ordinateur, le bloc prix est placé après le formateur dans le code (ordre de lecture du téléphone) mais s'affiche à droite : pour le clavier, il se trouve donc après la colonne de gauche. Les boutons de la bannière sont masqués sur ordinateur (ils sont dans le bloc prix).</li>
+    <li>Le fond de la bannière est prolongé jusqu'aux bords par un procédé CSS (sans 100vw, donc sans barre de défilement horizontale).</li>
+    <li>Variables absentes de tokens.css : tailles de l'illustration du certificat (11 px, 20 px, 24 px écrits en dur), largeur de la photo (15 rem), largeur du bloc prix (24 rem), rapport du certificat (1,414).</li>
+    <li>Le rond WhatsApp flottant peut cacher le bord droit d'un bouton en cours de défilement ; en bas de page, un espace lui est réservé.</li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "edigi-vitrine",
+  "private": true,
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}
