@@ -17,7 +17,7 @@ Mise à jour par Marc (chef de projet) après chaque `/revue-livrable`.
 |---|---|---|---|---|---|---|---|
 | **Phase 0 : Cadrage (16→22/12)** ||||||||
 | V01 | Créer le projet Astro (squelette, structure de dossiers, `tokens.css` vide) | frontend | P1 | — | 0,5 j | `npm run build` OK | Validé |
-| V02 | Guide pour créer les comptes GitHub et Cloudflare, `.gitignore`, `_headers` ; relier le dépôt à Cloudflare Pages | devops | P1 | V01 | 0,5 j | `docs/guides/publication.md`, squelette en ligne | À faire |
+| V02 | Guide pour créer les comptes GitHub et Cloudflare, `.gitignore`, `_headers` ; relier le dépôt à Cloudflare Pages | devops | P1 | V01 | 0,5 j | `docs/guides/publication.md`, squelette en ligne | En cours |
 | V03 | Arborescence, mots-clés FR/EN, plan de suivi, liens UTM | contenu-marketing | P1 | — | 1 j | `docs/arborescence.md`, `docs/plan-suivi.md` | Validé |
 | V04 | Inventaire des contenus : ce qui existe (`docs/source-plateforme/`) et ce qu'Isaac doit fournir | contenu-marketing | P1 | — | 0,5 j | `docs/contenus-a-fournir.md` | À faire |
 | V05 | Design system repris de la plateforme | design-uiux | P1 | V01 | 0,5 j | `src/styles/tokens.css` | Validé |
@@ -27,9 +27,9 @@ Mise à jour par Marc (chef de projet) après chaque `/revue-livrable`.
 | — | **Validation écrite des maquettes par Isaac** | Isaac | — | V06, V07 | — | Message « maquettes validées » | Validé |
 | **Phase 2 : V0 (→30/12)** ||||||||
 | V08 | Layout, en-tête, menu mobile, pied de page, bouton WhatsApp flottant, boutons d'action | frontend | P1 | validation | 1,5 j | Composants | Validé |
-| V25a | Politique de confidentialité FR (modèle, à faire valider par un juriste), sortie de V25 | contenu-marketing | P1 | V03 | 0,5 j | Texte FR dans `src/content/` | À faire |
+| V25a | Politique de confidentialité FR (modèle, à faire valider par un juriste), sortie de V25 | contenu-marketing | P1 | V03 | 0,5 j | Texte FR dans `src/content/` | Validé |
 | V09 | Page d'accueil FR et page politique de confidentialité FR | frontend | P1 | V08, V25a | 1,5 j | `/fr/`, `/fr/politique-confidentialite` | À faire |
-| V10 | Page `/fr/test-gratuit` : quiz repris de la plateforme | frontend | P1 | V08 | 1 j | Quiz fonctionnel | À faire |
+| V10 | Page `/fr/test-gratuit` : quiz repris de la plateforme | frontend | P1 | V08 | 1 j | Quiz fonctionnel | À valider |
 | V11 | Bannière cookies, GA4 et Meta Pixel après consentement, événements | backend | P1 | V03, V08 | 1 j | Événements visibles en mode débogage | À faire |
 | V12 | Recette de la V0 et mesure PageSpeed | qa-tests | P1 | V09–V11 | 0,5 j | `docs/qa/rapport-v0.md` | À faire |
 | V13 | Publication de la V0 | devops | P1 | V12 | 0,5 j | **V0 en ligne** | À faire |
