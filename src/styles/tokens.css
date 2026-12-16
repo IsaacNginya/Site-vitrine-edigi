@@ -1,1 +1,242 @@
-/* Variables de la charte graphique : ce fichier sera rempli par la tâche V05. */
+/* ==========================================================================
+   E-digi Learning : variables de la charte graphique (tâche V05)
+   Uniquement des variables sous :root. Aucune classe, aucun @font-face
+   (les polices sont téléchargées et déclarées en V08).
+
+   POINTS DE RUPTURE (les variables CSS ne marchent pas dans @media) :
+     360 px  : référence mobile (mobile d'abord, aucune requête)
+     768 px  : @media (min-width: 768px)   tablette
+     1280 px : @media (min-width: 1280px)  ordinateur
+
+   RATIOS DE CONTRASTE (formule WCAG)
+   Seuils AA : 4,5 pour le texte courant ; 3 pour le grand texte
+   (24 px et plus, ou 18,66 px gras) et les éléments d'interface
+   (bordure de champ, focus, icône).
+
+   Couples CONSEILLÉS (texte sur fond)
+     nuit sur blanc 16,87 · sur surface 15,63 · sur crème 14,80
+     bleu sur blanc 11,50 · sur surface 10,65 · sur crème 10,09
+     bleu acier sur blanc 5,29 · sur surface 4,90 · sur crème 4,64
+     doré foncé sur blanc 5,01 · sur surface 4,65  (PAS sur crème en petit : 4,40)
+     blanc sur nuit 16,87 · surface sur nuit 15,63 · crème sur nuit 14,80
+     bordure sur nuit 12,71 · doré sur nuit 10,61
+     blanc sur bleu 11,50 · crème sur bleu 10,09 · doré sur bleu 7,23
+     blanc sur bleu acier 5,29
+     nuit sur doré 10,61 · bleu sur doré 7,23
+     nuit sur MoMo 11,16 · nuit sur orange 6,41
+
+   Couples INTERDITS en texte courant (ne pas utiliser)
+     doré sur blanc 1,58 · sur surface 1,47 · sur crème 1,39
+     orange sur blanc 2,62 · MoMo sur blanc 1,51
+     bordure #e6dfcf sur blanc 1,32 (décor seulement, jamais texte ni bordure de champ)
+     bleu acier sur nuit 3,18 · doré foncé sur nuit 3,36
+     doré foncé sur doré 3,15 · doré foncé sur crème en petit texte 4,40
+     succès sur blanc 4,27 / surface 3,96 / crème 3,75 (icônes et grand texte seulement)
+     blanc sur succès 4,27 (icône ou grand texte seulement) · nuit sur succès 3,94
+     blanc sur orange 2,62
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------
+     1. COULEURS DE LA CHARTE (valeurs identiques à CLAUDE.md)
+     ------------------------------------------------------------------ */
+  --color-night: #0f1b3d;       /* bleu nuit : bannière, en-tête, pied de page */
+  --color-blue: #1e3a5f;        /* bleu */
+  --color-steel: #3b6fa0;       /* bleu acier */
+  --color-gold: #e9c98f;        /* doré : bouton principal, accents */
+  --color-gold-dark: #8a6a2f;   /* doré foncé */
+  --color-cream: #f5f0e0;       /* crème : fonds de section */
+  --color-surface: #faf6ec;     /* surface */
+  --color-border-base: #e6dfcf; /* bordure */
+  --color-white: #ffffff;
+  --color-success-base: #2f8a5b; /* succès */
+  --color-momo-base: #ffcc00;    /* MTN MoMo */
+  --color-orange-base: #ff7900;  /* Orange Money */
+
+  /* ------------------------------------------------------------------
+     2. COULEURS D'USAGE (renvoient à la charte)
+     ------------------------------------------------------------------ */
+  /* Fonds */
+  --color-bg: var(--color-surface);        /* fond de page */
+  --color-bg-alt: var(--color-cream);      /* sections en alternance */
+  --color-bg-card: var(--color-white);     /* cartes, champs */
+  --color-bg-dark: var(--color-night);     /* bannière, en-tête, pied de page */
+  --color-bg-dark-alt: var(--color-blue);  /* bloc sombre secondaire */
+
+  /* Texte sur fond clair (blanc, surface, crème) */
+  --color-text: var(--color-night);        /* 16,87 / 15,63 / 14,80 */
+  --color-text-muted: var(--color-steel);  /* 5,29 / 4,90 / 4,64 : texte secondaire, jamais sur fond sombre */
+  --color-text-accent: var(--color-gold-dark); /* 5,01 blanc / 4,65 surface ; sur crème : grand texte seulement */
+
+  /* Texte sur fond sombre (nuit ou bleu) */
+  --color-text-on-dark: var(--color-white);    /* 16,87 nuit / 11,50 bleu */
+  --color-text-on-dark-muted: var(--color-cream); /* 14,80 nuit / 10,09 bleu */
+  --color-accent-on-dark: var(--color-gold);   /* 10,61 nuit / 7,23 bleu : titres, chiffres, liens */
+
+  /* Liens (toujours soulignés : la couleur ne suffit pas à les repérer) */
+  --color-link: var(--color-blue);         /* 11,50 blanc / 10,65 surface / 10,09 crème */
+  --color-link-hover: var(--color-night);
+  --color-link-on-dark: var(--color-gold); /* 10,61 sur nuit */
+  --color-link-on-dark-hover: var(--color-white);
+
+  /* Bordures */
+  --color-border: var(--color-border-base);  /* décor seulement (1,32 sur blanc) : cartes, séparateurs */
+  --color-border-strong: var(--color-steel); /* champs de formulaire : 5,29 blanc / 4,64 crème (>= 3) */
+
+  /* Bouton principal : fond doré, texte bleu nuit (10,61) */
+  --button-primary-bg: var(--color-gold);
+  --button-primary-text: var(--color-night);
+  --button-primary-border: var(--color-gold);
+
+  /* Bouton secondaire sur fond clair : contour bleu, texte bleu (>= 10,09) ;
+     survol : fond bleu, texte blanc (11,50) */
+  --button-secondary-border: var(--color-blue);
+  --button-secondary-text: var(--color-blue);
+  --button-secondary-bg-hover: var(--color-blue);
+  --button-secondary-text-hover: var(--color-white);
+
+  /* Bouton secondaire sur fond sombre : contour doré, texte doré (10,61 sur nuit) ;
+     survol : fond doré, texte nuit (10,61) */
+  --button-secondary-on-dark-border: var(--color-gold);
+  --button-secondary-on-dark-text: var(--color-gold);
+  --button-secondary-on-dark-bg-hover: var(--color-gold);
+  --button-secondary-on-dark-text-hover: var(--color-night);
+
+  /* Focus visible (>= 3:1 contre le fond voisin) */
+  --color-focus: var(--color-night);        /* fond clair : 14,80 à 16,87 */
+  --color-focus-on-dark: var(--color-gold); /* fond sombre : 10,61 sur nuit, 7,23 sur bleu */
+
+  /* Succès : icônes et grand texte seulement (4,27 sur blanc) */
+  --color-success: var(--color-success-base);
+  --color-on-success: var(--color-white);   /* 4,27 : icône ou grand texte seulement */
+
+  /* Moyens de paiement : pastilles. Texte nuit obligatoire sur ces fonds */
+  --color-momo: var(--color-momo-base);
+  --color-on-momo: var(--color-night);      /* 11,16 */
+  --color-orange-money: var(--color-orange-base);
+  --color-on-orange-money: var(--color-night); /* 6,41 (le blanc fait 2,62 : interdit) */
+
+  /* Bouton WhatsApp flottant : fond succès, icône blanche (4,27 >= 3 pour une icône) */
+  --whatsapp-bg: var(--color-success-base);
+  --whatsapp-icon: var(--color-white);
+
+  /* ------------------------------------------------------------------
+     3. POLICES (hébergées sur le site, sous-ensemble latin, en V08)
+     À fournir en V08, pour limiter le poids (connexion lente) :
+       Cormorant Garamond : 600 normal (titres)
+       Inter              : 400 normal (texte) et 600 normal (boutons, gras)
+     Pas d'italique, pas de 500 ni de 700. Format woff2.
+     Le sous-ensemble latin doit couvrir é è ê à ç œ « » ’ et l'espace
+     fine insécable (U+202F) utilisée dans « 25 000 FCFA ».
+     ------------------------------------------------------------------ */
+  --font-heading: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-weight-regular: 400;   /* Inter, texte courant */
+  --font-weight-semibold: 600;  /* Inter (boutons, libellés) et Cormorant (titres) */
+
+  /* ------------------------------------------------------------------
+     4. TAILLES DE TEXTE ET INTERLIGNES
+     Texte courant : 1rem (16 px) minimum. Aucune taille inférieure.
+     Titres en Cormorant, toujours >= 1,375rem (la police est fine).
+     Les titres fluides tiennent à 360 px (texte de 320 px de large) ;
+     prévoir overflow-wrap: break-word sur les titres.
+     ------------------------------------------------------------------ */
+  --text-base: 1rem;      /* 16 px : texte courant, boutons, champs */
+  --text-lg: 1.125rem;    /* 18 px : texte d'introduction */
+  --text-xl: 1.375rem;    /* 22 px : petits titres de carte */
+  --text-2xl: 1.75rem;    /* 28 px : titres h3 */
+  --text-3xl: clamp(2rem, 1.5rem + 2vw, 2.75rem);    /* 32 à 44 px : titres h2 */
+  --text-4xl: clamp(2.25rem, 1.75rem + 3vw, 4rem);   /* 36 à 64 px : titre h1 (38,8 px à 360 px) */
+
+  --leading-heading: 1.15; /* titres */
+  --leading-snug: 1.35;    /* petits titres, boutons, listes serrées */
+  --leading-body: 1.6;     /* texte courant */
+
+  /* ------------------------------------------------------------------
+     5. ESPACEMENTS (base 4 px, beaucoup d'air)
+     ------------------------------------------------------------------ */
+  --space-1: 0.25rem;  /* 4 px */
+  --space-2: 0.5rem;   /* 8 px */
+  --space-3: 0.75rem;  /* 12 px */
+  --space-4: 1rem;     /* 16 px */
+  --space-5: 1.5rem;   /* 24 px */
+  --space-6: 2rem;     /* 32 px */
+  --space-7: 3rem;     /* 48 px */
+  --space-8: 4rem;     /* 64 px */
+  --space-9: 6rem;     /* 96 px */
+
+  --space-section: var(--space-7);  /* marge haut et bas d'une section (mobile) */
+  --gutter: 1.25rem;                /* gouttière mobile : 20 px de chaque côté (contenu de 320 px à 360 px) */
+  --container-max: 72rem;           /* largeur maximale du contenu : 1152 px */
+  --measure: 65ch;                  /* largeur maximale d'un paragraphe */
+
+  /* ------------------------------------------------------------------
+     6. RAYONS ET OMBRES (ombres teintées bleu nuit, douces)
+     ------------------------------------------------------------------ */
+  --radius-sm: 0.375rem;  /* 6 px : champs, pastilles */
+  --radius-md: 0.75rem;   /* 12 px : boutons */
+  --radius-lg: 1.25rem;   /* 20 px : cartes */
+  --radius-pill: 999px;   /* étiquettes, bouton WhatsApp rond */
+
+  --shadow-sm: 0 1px 2px rgba(15, 27, 61, 0.08);
+  --shadow-md: 0 4px 12px rgba(15, 27, 61, 0.10);
+  --shadow-lg: 0 12px 32px rgba(15, 27, 61, 0.14);
+  --shadow-header: 0 2px 8px rgba(15, 27, 61, 0.18);
+
+  /* ------------------------------------------------------------------
+     7. BOUTONS ET ZONES CLIQUABLES
+     ------------------------------------------------------------------ */
+  --tap-min: 2.75rem;            /* 44 px : taille minimale de toute zone cliquable (liens de menu, burger, FAQ) */
+  --button-min-height: 3rem;     /* 48 px */
+  --button-pad-y: 0.75rem;
+  --button-pad-x: 1.5rem;
+  --button-radius: var(--radius-md);
+  --button-border-width: 2px;
+  --button-font-size: var(--text-base);
+  --button-font-weight: var(--font-weight-semibold);
+  --whatsapp-size: 3.5rem;       /* 56 px : bouton WhatsApp flottant */
+
+  /* ------------------------------------------------------------------
+     8. FOCUS
+     Utiliser --color-focus sur fond clair, --color-focus-on-dark sur fond sombre.
+     ------------------------------------------------------------------ */
+  --focus-width: 3px;
+  --focus-offset: 2px;
+
+  /* ------------------------------------------------------------------
+     9. MOUVEMENT, EN-TÊTE, SUPERPOSITIONS
+     ------------------------------------------------------------------ */
+  --transition-duration: 150ms;
+  --transition-ease: ease-out;
+
+  --header-height: 4rem;  /* 64 px (mobile) */
+
+  --z-whatsapp: 50;   /* bouton WhatsApp flottant */
+  --z-header: 100;    /* en-tête fixe et menu mobile */
+  --z-cookies: 200;   /* bannière cookies : au-dessus de tout, sauf lien d'évitement */
+  --z-skip-link: 300; /* lien « Aller au contenu » */
+}
+
+/* Tablette (768 px et plus) */
+@media (min-width: 768px) {
+  :root {
+    --gutter: 2rem;
+    --space-section: var(--space-8);
+    --header-height: 4.5rem;
+  }
+}
+
+/* Ordinateur (1280 px et plus) */
+@media (min-width: 1280px) {
+  :root {
+    --gutter: 2.5rem;
+    --space-section: var(--space-9);
+  }
+}
+
+/* Mouvement réduit : plus de transition */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-duration: 0s;
+  }
+}

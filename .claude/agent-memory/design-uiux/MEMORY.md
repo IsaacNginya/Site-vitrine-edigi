@@ -1,0 +1,1 @@
+- [Design system V05](design_system.md) — noms de variables, polices, couples de contraste autorisés/interdits

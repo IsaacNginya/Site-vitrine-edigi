@@ -20,7 +20,7 @@ Mise à jour par Marc (chef de projet) après chaque `/revue-livrable`.
 | V02 | Guide pour créer les comptes GitHub et Cloudflare, `.gitignore`, `_headers` ; relier le dépôt à Cloudflare Pages | devops | P1 | V01 | 0,5 j | `docs/guides/publication.md`, squelette en ligne | À faire |
 | V03 | Arborescence, mots-clés FR/EN, plan de suivi, liens UTM | contenu-marketing | P1 | — | 1 j | `docs/arborescence.md`, `docs/plan-suivi.md` | Validé |
 | V04 | Inventaire des contenus : ce qui existe (`docs/source-plateforme/`) et ce qu'Isaac doit fournir | contenu-marketing | P1 | — | 0,5 j | `docs/contenus-a-fournir.md` | À faire |
-| V05 | Design system repris de la plateforme | design-uiux | P1 | V01 | 0,5 j | `src/styles/tokens.css` | À faire |
+| V05 | Design system repris de la plateforme | design-uiux | P1 | V01 | 0,5 j | `src/styles/tokens.css` | Validé |
 | **Phase 1 : Maquettes (→23/12)** ||||||||
 | V06 | Maquette de l'accueil, mobile 360 px et ordinateur | design-uiux | P1 | V03, V05 | 1,5 j | `maquettes/accueil.html` | À faire |
 | V07 | Maquette de la fiche formation, mobile et ordinateur | design-uiux | P1 | V06 | 1 j | `maquettes/fiche-formation.html` | À faire |
