@@ -1,0 +1,35 @@
+# En-têtes HTTP Cloudflare Pages (s'appliquent aux fichiers statiques du site)
+
+# Sécurité et confidentialité : toutes les pages
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+
+# Fichiers générés par Astro (nom = empreinte du contenu, il change si le contenu change) :
+# cache d'un an, sans revérification.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Polices : le nom ne change pas si le fichier change, mais on n'y touche presque jamais.
+# 30 jours : bon équilibre entre économie de données mobiles et mise à jour possible.
+/fonts/*
+  Cache-Control: public, max-age=2592000
+
+# Images : le nom ne change pas si Isaac remplace une image (logo, photo).
+# 1 jour : une image remplacée apparaît en 24 h au plus ; stale-while-revalidate
+# affiche l'ancienne version tout de suite et la met à jour en arrière-plan (7 jours).
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Aperçus Cloudflare (branches et déploiements, adresses du type xxx.edigilearning.pages.dev) :
+# ne pas les laisser entrer dans Google. N'affecte pas edigilearning.pages.dev lui-même.
+# Si le nom du projet Cloudflare n'est pas "edigilearning", adapter l'adresse.
+https://:version.edigilearning.pages.dev/*
+  X-Robots-Tag: noindex
+
+# Amélioration future (V16 et après) : ajouter une Content-Security-Policy.
+# Volontairement absente pour l'instant : le CSS et des scripts sont intégrés aux pages,
+# et GA4, Meta Pixel (V11) et Web3Forms (V16) n'existent pas encore. Une règle posée trop tôt
+# casserait le site ; il faudra la rédiger en mode "report-only" d'abord, une fois ces outils en place.

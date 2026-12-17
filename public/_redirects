@@ -1,0 +1,5 @@
+# Redirections Cloudflare Pages (une règle par ligne : source, destination, code)
+# Racine du site vers l'accueil français.
+# Code 302 (temporaire) : l'anglais arrive en V1, la destination changera peut-être.
+# Les paramètres de l'adresse (?utm_source=...) sont conservés par Cloudflare : à tester en V12.
+/  /fr/  302
