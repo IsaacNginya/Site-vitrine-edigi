@@ -1,0 +1,30 @@
+{
+  "intro-marketing-digital": {
+    "titre": "Introduction au Marketing Digital",
+    "niveau": "debutant",
+    "dureeHeures": 12,
+    "prixFcfa": 0,
+    "accroche": "Découvrez les fondamentaux du marketing digital : SEO, social media, content marketing et plus."
+  },
+  "social-media-management": {
+    "titre": "Social Media Management",
+    "niveau": "intermediaire",
+    "dureeHeures": 20,
+    "prixFcfa": 25000,
+    "accroche": "Formation complète pour apprendre à gérer professionnellement les réseaux sociaux, construire une stratégie digitale et créer du contenu performant."
+  },
+  "community-management-pro": {
+    "titre": "Community Management Pro",
+    "niveau": "intermediaire",
+    "dureeHeures": 40,
+    "prixFcfa": 25000,
+    "accroche": "Formation professionnelle complète en Community Management, avec scripts vidéo."
+  },
+  "ia-mastery-program": {
+    "titre": "IA Mastery Program : Content, Automation and Agency",
+    "niveau": "debutant",
+    "dureeHeures": 64,
+    "prixFcfa": 25000,
+    "accroche": "Maîtrisez Claude, l'automatisation et les agents IA pour créer du contenu, automatiser une entreprise et lancer votre propre agence IA."
+  }
+}

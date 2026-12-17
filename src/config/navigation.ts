@@ -216,6 +216,73 @@ export function colonnesPied(langue: Langue): ColonnePied[] {
   ];
 }
 
+// ---------------------------------------------------------------- Accueil (docs/arborescence.md, section 3 bis)
+/** Carte d'une formation : V0 = fiche de la plateforme ; V1 = fiche de la vitrine (clic_formation dans les deux cas). */
+export function lienCarteFormation(slug: string, libelle: string, langue: Langue): LienResolu {
+  const lien = resoudre(
+    slug,
+    libelle,
+    choisir(
+      etat(plateforme(ficheFormation(slug)), {
+        evenement: 'clic_formation',
+        destination: 'fiche_plateforme',
+        formationSlug: slug,
+      }),
+      etat(fiche(slug), { evenement: 'clic_formation', formationSlug: slug }),
+    ),
+    langue,
+  );
+  return lien as LienResolu;
+}
+
+export interface LiensAccueil {
+  banniereTest: LienResolu;
+  banniereFormations: LienResolu;
+  banniereInscrire: LienResolu;
+  /** Section « Pourquoi nous choisir » : absents du HTML en V0 (pages inexistantes). */
+  pourquoiTarifs: LienResolu | null;
+  pourquoiAccompagnement: LienResolu | null;
+  etapesInscrire: LienResolu;
+  testTest: LienResolu;
+  testWhatsapp: LienResolu;
+}
+
+/** Tous les liens de l'accueil, avec leur état en V0 et en V1. Un lien `null` n'est pas rendu. */
+export function liensAccueil(langue: Langue): LiensAccueil {
+  const a = textes(langue).accueil;
+  const test = etat(interne('testGratuit'), { evenement: 'clic_test' });
+  const inscrire = etat(plateforme(liens.catalogue), {
+    evenement: 'clic_inscription',
+    destination: 'catalogue_plateforme',
+  });
+  const wa = etat(whatsapp('defaut'), { evenement: 'clic_whatsapp' });
+  return {
+    banniereTest: resoudre('banniereTest', a.banniere.testGratuit, test, langue) as LienResolu,
+    banniereFormations: resoudre(
+      'banniereFormations',
+      a.banniere.voirLesFormations,
+      choisir(etat(interne('accueil', 'formations')), etat(interne('formations'))),
+      langue,
+    ) as LienResolu,
+    banniereInscrire: resoudre('banniereInscrire', a.banniere.sInscrireMaintenant, inscrire, langue) as LienResolu,
+    pourquoiTarifs: resoudre(
+      'pourquoiTarifs',
+      a.pourquoi.voirLesTarifs,
+      choisir(null, etat(interne('tarifs'))),
+      langue,
+    ),
+    pourquoiAccompagnement: resoudre(
+      'pourquoiAccompagnement',
+      a.pourquoi.accompagnement,
+      choisir(null, etat(interne('accompagnement'))),
+      langue,
+    ),
+    etapesInscrire: resoudre('etapesInscrire', a.etapes.sInscrire, inscrire, langue) as LienResolu,
+    testTest: resoudre('testTest', a.test.bouton, test, langue) as LienResolu,
+    testWhatsapp: resoudre('testWhatsapp', a.test.whatsapp, wa, langue) as LienResolu,
+  };
+}
+
 /** Adresse d'une page vitrine (pour les pages et composants qui ont besoin d'un lien interne simple). */
 export function adresse(langue: Langue, route: Route, ancre?: string): string {
   const base = routes[langue][route];

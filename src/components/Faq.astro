@@ -1,0 +1,62 @@
+---
+// Questions fréquentes en <details> natif : s'ouvre et se ferme sans JavaScript, au clavier (Entrée ou Espace).
+import Icone from './Icone.astro';
+
+interface Props {
+  titre: string;
+  questions: { question: string; reponse: string }[];
+}
+
+const { titre, questions } = Astro.props;
+---
+
+<div class="faq">
+  <h3>{titre}</h3>
+  {
+    questions.map(({ question, reponse }) => (
+      <details>
+        <summary>
+          {question}
+          <Icone nom="chevron" />
+        </summary>
+        <p>{reponse}</p>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  h3 {
+    margin-bottom: var(--space-3);
+  }
+  details {
+    border-bottom: 1px solid var(--color-border-strong);
+  }
+  details:first-of-type {
+    border-top: 1px solid var(--color-border-strong);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--tap-min);
+    padding-block: var(--space-3);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary :global(.icone) {
+    transition: transform var(--transition-duration) var(--transition-ease);
+  }
+  details[open] summary :global(.icone) {
+    transform: rotate(180deg);
+  }
+  p {
+    max-width: var(--measure);
+    padding-bottom: var(--space-4);
+  }
+</style>

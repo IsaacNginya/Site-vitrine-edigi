@@ -1,103 +1,607 @@
 ---
-// PAGE PROVISOIRE (V08) : recette visuelle des composants. Toujours noindex. V09 la remplace par l'accueil.
+// Accueil FR (V09). Maquette validée : maquettes/accueil-page.html (sections 2 à 6, 8 et 9).
+// La section 7 (témoignages) n'est PAS produite : aucun témoignage réel n'existe. Le nombre d'apprenants non plus.
+// Textes : src/i18n/fr.json (clé « accueil »). Formations : src/content/formations.json. Liens : src/config/navigation.ts.
+// Titre et méta-description simples : V26 les affinera.
 import Base from '../../layouts/Base.astro';
 import Bouton from '../../components/Bouton.astro';
+import CarteFormation from '../../components/CarteFormation.astro';
+import Faq from '../../components/Faq.astro';
+import Icone, { type NomIcone } from '../../components/Icone.astro';
+import IllustrationTelephone from '../../components/IllustrationTelephone.astro';
+import { formations } from '../../config/formations';
+import { liens } from '../../config/liens';
+import { lienCarteFormation, liensAccueil } from '../../config/navigation';
 import { textes } from '../../i18n';
-import { adresse } from '../../config/navigation';
-import { liens, lienWhatsapp } from '../../config/liens';
 
-const t = textes('fr');
-const test = adresse('fr', 'testGratuit');
-const whatsapp = lienWhatsapp(t.whatsapp.messages.defaut);
+const langue = 'fr';
+const t = textes(langue);
+const a = t.accueil;
+const l = liensAccueil(langue);
+
+// Le numéro s'écrit à un seul endroit (src/config/liens.ts), avec ses espaces insécables.
+const avecTelephone = (texte: string) => texte.replaceAll('{telephone}', liens.telephoneAffiche);
+const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelephone(q.reponse) }));
 ---
 
-<Base titre={t.provisoire.titrePage} description={t.provisoire.description} typePage="accueil" pageActive="accueil" noindex>
-  <section class="bloc conteneur">
-    <h1>{t.provisoire.titre}</h1>
-    <p class="intro">{t.provisoire.intro}</p>
-
-    <h2>{t.provisoire.titreClair}</h2>
-    <div class="rangee">
-      <Bouton href={test} variante="principal" suivi={{ evenement: 'clic_test' }} emplacement="section">
-        {t.provisoire.principal}
-      </Bouton>
-      <Bouton href={adresse('fr', 'accueil', 'formations')} variante="secondaire">{t.provisoire.secondaire}</Bouton>
-      <Bouton href={whatsapp} variante="secondaire" icone="chat" suivi={{ evenement: 'clic_whatsapp' }} emplacement="section">
-        {t.provisoire.secondaireWhatsApp}
-      </Bouton>
-      <Bouton
-        href={liens.catalogue}
-        variante="lien"
-        suivi={{ evenement: 'clic_inscription', destination: 'catalogue_plateforme' }}
-        emplacement="section"
-      >
-        {t.provisoire.lien}
-      </Bouton>
-      <Bouton href={liens.catalogue} variante="lien-simple" externe>{t.provisoire.lienSimple}</Bouton>
-    </div>
-  </section>
-
-  <section class="bloc sombre fond-sombre">
-    <div class="conteneur">
-      <h2>{t.provisoire.titreSombre}</h2>
-      <div class="rangee">
-        <Bouton href={test} variante="principal" suivi={{ evenement: 'clic_test' }} emplacement="banniere">
-          {t.provisoire.principal}
-        </Bouton>
-        <Bouton href={adresse('fr', 'accueil', 'formations')} variante="secondaire-sombre">{t.provisoire.secondaire}</Bouton>
-        <Bouton href={whatsapp} variante="secondaire-sombre" icone="chat" suivi={{ evenement: 'clic_whatsapp' }} emplacement="banniere">
-          {t.provisoire.secondaireWhatsApp}
-        </Bouton>
-        <Bouton
-          href={liens.catalogue}
-          variante="lien"
-          suivi={{ evenement: 'clic_inscription', destination: 'catalogue_plateforme' }}
-          emplacement="banniere"
-        >
-          {t.provisoire.lien}
-        </Bouton>
-        <Bouton href={liens.catalogue} variante="lien-simple" externe>{t.provisoire.lienSimple}</Bouton>
+<Base titre={a.titrePage} description={a.description} typePage="accueil" pageActive="accueil" langue={langue}>
+  <!-- 2. Bannière -->
+  <section class="banniere sombre" aria-labelledby="titre-banniere">
+    <div class="conteneur banniere__grille">
+      <div>
+        <p class="etiquette">{t.site.accroche}</p>
+        <h1 id="titre-banniere">{a.banniere.titre}</h1>
+        <p class="intro">{a.banniere.intro}</p>
+        <div class="banniere__actions">
+          <Bouton href={l.banniereTest.href} variante="principal" suivi={l.banniereTest.suivi} emplacement="banniere" langue={langue}>
+            {l.banniereTest.libelle}
+          </Bouton>
+          <Bouton href={l.banniereFormations.href} variante="secondaire-sombre" suivi={l.banniereFormations.suivi} emplacement="banniere" langue={langue}>
+            {l.banniereFormations.libelle}
+          </Bouton>
+          <Bouton
+            href={l.banniereInscrire.href}
+            variante="lien-simple"
+            externe={l.banniereInscrire.externe}
+            suivi={l.banniereInscrire.suivi}
+            emplacement="banniere"
+            langue={langue}
+          >
+            {l.banniereInscrire.libelle}
+          </Bouton>
+        </div>
+        <p class="themes-titre" id="themes-titre">{a.banniere.themesTitre}</p>
+        <ul class="themes" aria-labelledby="themes-titre">
+          {a.banniere.themes.map((theme) => <li>{theme}</li>)}
+        </ul>
       </div>
+      <IllustrationTelephone langue={langue} />
     </div>
   </section>
 
-  <section id="formations" class="bloc conteneur ancre">
-    <h2>{t.provisoire.titreAncre}</h2>
-    <p class="intro">{t.provisoire.ancre}</p>
+  <!-- 3. Bandeau de confiance -->
+  <section class="confiance" aria-labelledby="titre-confiance">
+    <h2 id="titre-confiance" class="sr-only">{a.confiance.titre}</h2>
+    <div class="conteneur">
+      <ul class="confiance__liste">
+        <li><span class="rond"><Icone nom="ecusson" /></span><span>{a.confiance.fondateur}</span></li>
+        <li><span class="rond"><Icone nom="trophee" /></span><span>{a.confiance.prix}</span></li>
+        <li><span class="rond"><Icone nom="direct" /></span><span>{a.confiance.sessions}</span></li>
+        <li>
+          <span class="rond"><Icone nom="telephone" /></span>
+          <span>{a.confiance.paiement} <span class="momo">{a.confiance.momo}</span> {a.confiance.et} <span class="om">{a.confiance.orangeMoney}</span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Pourquoi nous choisir -->
+  <section id="pourquoi" class="zone zone--alt" aria-labelledby="titre-pourquoi">
+    <div class="conteneur pourquoi">
+      <div class="pourquoi__intro">
+        <h2 id="titre-pourquoi">{a.pourquoi.titre}</h2>
+        {
+          (l.pourquoiTarifs || l.pourquoiAccompagnement) && (
+            <ul class="pourquoi__liens">
+              {[l.pourquoiTarifs, l.pourquoiAccompagnement].map(
+                (lien) =>
+                  lien && (
+                    <li>
+                      <Bouton href={lien.href} variante="lien" suivi={lien.suivi} emplacement="section" langue={langue}>
+                        {lien.libelle}
+                      </Bouton>
+                    </li>
+                  ),
+              )}
+            </ul>
+          )
+        }
+      </div>
+      <ol class="atouts">
+        {
+          a.pourquoi.atouts.map((atout) => (
+            <li>
+              <div>
+                <h3>{atout.titre}</h3>
+                <p>{avecTelephone(atout.texte)}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Formations phares -->
+  <section id="formations" class="zone" aria-labelledby="titre-formations">
+    <div class="conteneur">
+      <h2 id="titre-formations">{a.formationsSection.titre}</h2>
+      <ul class="cartes">
+        {
+          formations.map((formation, index) => (
+            <CarteFormation
+              formation={formation}
+              lien={lienCarteFormation(formation.slug, t.formations.voirLaFormation, langue)}
+              vedette={index === formations.length - 1}
+              langue={langue}
+            />
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Comment ça marche -->
+  <section id="comment-ca-marche" class="zone zone--alt" aria-labelledby="titre-etapes">
+    <div class="conteneur">
+      <h2 id="titre-etapes">{a.etapes.titre}</h2>
+      <ol class="etapes">
+        {
+          a.etapes.liste.map((etape) => (
+            <li class="etape">
+              <span class="rond"><Icone nom={etape.icone as NomIcone} /></span>
+              <h3>{etape.titre}</h3>
+              <p>{etape.texte}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="module">
+        <h3>{a.etapes.moduleTitre}</h3>
+        <ul class="coches">
+          {
+            a.etapes.module.map((element) => (
+              <li><Icone nom="coche" /><span>{element}</span></li>
+            ))
+          }
+        </ul>
+      </div>
+      <p class="zone__cta">
+        <Bouton
+          href={l.etapesInscrire.href}
+          variante="lien"
+          externe={l.etapesInscrire.externe}
+          suivi={l.etapesInscrire.suivi}
+          emplacement="section"
+          langue={langue}
+        >
+          {l.etapesInscrire.libelle}
+        </Bouton>
+      </p>
+    </div>
+  </section>
+
+  <!-- 7. Témoignages : section absente. Aucun témoignage réel n'existe (docs/arborescence.md, section 3). -->
+
+  <!-- 8. Chiffres clés (faits vérifiés seulement : pas de nombre d'apprenants) -->
+  <section class="zone chiffres sombre" aria-labelledby="titre-chiffres">
+    <div class="conteneur">
+      <h2 id="titre-chiffres">{a.chiffres.titre}</h2>
+      <ul class="chiffres__grille">
+        {
+          a.chiffres.liste.map((chiffre) => (
+            <li>
+              <p class="chiffre">{chiffre.valeur}</p>
+              <p class="chiffre__libelle">{chiffre.libelle}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 9. Test gratuit et FAQ -->
+  <section id="test" class="zone" aria-labelledby="titre-test">
+    <div class="conteneur test">
+      <div class="test__panneau sombre">
+        <h2 id="titre-test">{a.test.titre}</h2>
+        <p>{a.test.texte}</p>
+        <div class="test__actions">
+          <Bouton href={l.testTest.href} variante="principal" suivi={l.testTest.suivi} emplacement="section" langue={langue}>
+            {l.testTest.libelle}
+          </Bouton>
+          <Bouton
+            href={l.testWhatsapp.href}
+            variante="secondaire-sombre"
+            icone="chat"
+            externe={l.testWhatsapp.externe}
+            suivi={l.testWhatsapp.suivi}
+            emplacement="section"
+            langue={langue}
+          >
+            {l.testWhatsapp.libelle}
+          </Bouton>
+        </div>
+      </div>
+      <Faq titre={a.faq.titre} questions={faq} />
+    </div>
   </section>
 </Base>
 
 <style>
-  .bloc {
+  /* ----- Sections ----- */
+  .zone {
     padding-block: var(--space-section);
   }
-  .fond-sombre {
-    background: var(--color-bg-dark);
+  .zone--alt {
+    background: var(--color-bg-alt);
   }
-  .fond-sombre h2 {
+  .zone__cta {
+    margin-top: var(--space-5);
+  }
+  .rond {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--tap-min);
+    height: var(--tap-min);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg-dark);
+    color: var(--color-accent-on-dark);
+  }
+
+  /* ----- 2. Bannière ----- */
+  .banniere {
+    padding-block: var(--space-5) var(--space-7);
+    background:
+      radial-gradient(circle at 85% 15%, var(--color-blue), transparent 55%),
+      var(--color-bg-dark);
+  }
+  .banniere__grille {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .etiquette {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+    color: var(--color-accent-on-dark);
+    font-weight: var(--font-weight-semibold);
+  }
+  .etiquette::before {
+    content: '';
+    flex: none;
+    width: 2rem;
+    height: 2px;
+    background: var(--color-gold);
+  }
+  .banniere h1 {
     color: var(--color-text-on-dark);
   }
   .intro {
-    margin-block: var(--space-4) var(--space-6);
     max-width: var(--measure);
+    margin-top: var(--space-4);
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+    color: var(--color-text-on-dark-muted);
   }
-  h2 {
-    margin-bottom: var(--space-4);
+  .banniere__actions {
+    display: grid;
+    justify-items: stretch;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
   }
-  .rangee {
+  .themes-titre {
+    margin-top: var(--space-6);
+    color: var(--color-text-on-dark-muted);
+  }
+  .themes {
     display: flex;
     flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+  .themes li {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-steel);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-on-dark-muted);
+  }
+
+  /* ----- 3. Bandeau de confiance ----- */
+  .confiance {
+    padding-block: var(--space-5);
+    background: var(--color-bg-card);
+    border-block: 1px solid var(--color-border);
+  }
+  .confiance__liste {
+    display: grid;
+  }
+  .confiance__liste li {
+    display: flex;
     align-items: center;
-    gap: var(--space-3) var(--space-4);
+    gap: var(--space-4);
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--color-border);
   }
-  /* Pour que l'ancre puisse défiler : la page est plus haute que l'écran */
-  .ancre {
-    min-height: 80vh;
+  .confiance__liste li:first-child {
+    border-top: 0;
   }
-  @media (max-width: 767px) {
-    .rangee {
-      flex-direction: column;
-      align-items: stretch;
+  .momo,
+  .om {
+    display: inline-block;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-sm);
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+  }
+  .momo {
+    background: var(--color-momo);
+    color: var(--color-on-momo);
+  }
+  .om {
+    background: var(--color-orange-money);
+    color: var(--color-on-orange-money);
+  }
+
+  /* ----- 4. Pourquoi nous choisir ----- */
+  .pourquoi {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .pourquoi__liens {
+    margin-top: var(--space-4);
+  }
+  .atouts {
+    counter-reset: atout;
+  }
+  .atouts li {
+    counter-increment: atout;
+    display: grid;
+    grid-template-columns: 3.25rem 1fr;
+    gap: var(--space-3);
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--color-border-strong);
+  }
+  .atouts li:last-child {
+    border-bottom: 1px solid var(--color-border-strong);
+  }
+  .atouts li::before {
+    content: counter(atout, decimal-leading-zero);
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-3xl);
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+    color: var(--color-text-accent);
+  }
+  .atouts p {
+    max-width: var(--measure);
+    margin-top: var(--space-2);
+  }
+
+  /* ----- 5. Formations ----- */
+  .cartes {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+  }
+
+  /* ----- 6. Comment ça marche ----- */
+  .etapes {
+    display: grid;
+    margin-top: var(--space-6);
+  }
+  .etape {
+    position: relative;
+    padding: 0 0 var(--space-6) 4rem;
+  }
+  .etape:last-child {
+    padding-bottom: 0;
+  }
+  .etape .rond {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .etape:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 1.25rem;
+    top: 3.25rem;
+    bottom: var(--space-1);
+    width: 2px;
+    background: var(--color-gold-dark);
+  }
+  .etape h3 {
+    padding-top: var(--space-2);
+  }
+  .etape p {
+    max-width: var(--measure);
+    margin-top: var(--space-2);
+  }
+  .module {
+    margin-top: var(--space-7);
+    padding: var(--space-5);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  .coches {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+  .coches li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+  .coches :global(.icone) {
+    margin-top: 0.125rem;
+    color: var(--color-success);
+  }
+
+  /* ----- 8. Chiffres clés ----- */
+  .chiffres {
+    background: var(--color-bg-dark);
+  }
+  .chiffres h2 {
+    color: var(--color-text-on-dark);
+  }
+  .chiffres__grille {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6) var(--space-5);
+    margin-top: var(--space-6);
+  }
+  .chiffre {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-3xl);
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+    color: var(--color-accent-on-dark);
+  }
+  .chiffre__libelle {
+    margin-top: var(--space-2);
+    color: var(--color-text-on-dark-muted);
+  }
+
+  /* ----- 9. Test gratuit et FAQ ----- */
+  .test {
+    display: grid;
+    gap: var(--space-7);
+  }
+  .test__panneau {
+    padding: var(--space-6) var(--space-5);
+    background: var(--color-bg-dark-alt);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+  .test__panneau h2 {
+    color: var(--color-text-on-dark);
+  }
+  .test__panneau p {
+    margin-top: var(--space-4);
+    color: var(--color-text-on-dark-muted);
+  }
+  .test__actions {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+
+  /* ----- Tablette (768 px) ----- */
+  @media (min-width: 768px) {
+    .banniere {
+      padding-block: var(--space-7) var(--space-8);
+    }
+    .intro {
+      font-size: var(--text-lg);
+    }
+    .banniere__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3) var(--space-4);
+    }
+    .confiance__liste {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-6);
+    }
+    .confiance__liste li:nth-child(2) {
+      border-top: 0;
+    }
+    .cartes {
+      grid-template-columns: 1fr 1fr;
+    }
+    .chiffres__grille {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .coches {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-6);
+    }
+    .test__actions {
+      grid-template-columns: auto auto;
+      justify-content: start;
+    }
+  }
+
+  /* ----- Ordinateur (1280 px) ----- */
+  @media (min-width: 1280px) {
+    .banniere {
+      padding-block: var(--space-8) var(--space-9);
+    }
+    .banniere__grille {
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: center;
+      gap: var(--space-8);
+    }
+    .intro {
+      max-width: 34rem;
+    }
+
+    .confiance__liste {
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: 0;
+    }
+    .confiance__liste li {
+      padding-inline: var(--space-5);
+      border-top: 0;
+      border-left: 1px solid var(--color-border);
+    }
+    .confiance__liste li:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .pourquoi {
+      grid-template-columns: 1fr 1.5fr;
+      gap: var(--space-8);
+      align-items: start;
+    }
+    .pourquoi__intro {
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-6));
+    }
+
+    .cartes {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .etapes {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-6);
+    }
+    .etape {
+      padding: 4rem 0 0;
+    }
+    .etape:not(:last-child)::before {
+      left: 3.5rem;
+      right: calc(-1 * var(--space-5));
+      top: 1.25rem;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+    }
+    .etape h3 {
+      padding-top: 0;
+    }
+
+    .chiffres__grille {
+      gap: var(--space-5);
+    }
+    .chiffre {
+      font-size: var(--text-4xl);
+    }
+
+    .test {
+      grid-template-columns: 1fr 1.1fr;
+      gap: var(--space-8);
+      align-items: start;
+    }
+    .test__panneau {
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-6));
+      padding: var(--space-7) var(--space-6);
+    }
+    .test__actions {
+      grid-template-columns: 1fr;
+      justify-content: stretch;
     }
   }
 </style>

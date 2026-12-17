@@ -1,0 +1,124 @@
+---
+// Politique de confidentialité FR (V09). Le texte vient de src/content/legal/politique-confidentialite.fr.md (V25a) : il n'est pas modifié ici.
+// Seuls titre, description, ctaLibelle et ctaDestination du front matter sont lus. `statut` et `notesInternes` ne sont jamais affichés.
+import Base from '../../layouts/Base.astro';
+import Bouton from '../../components/Bouton.astro';
+import { lienWhatsapp } from '../../config/liens';
+import { textes } from '../../i18n';
+import { compiledContent, frontmatter } from '../../content/legal/politique-confidentialite.fr.md';
+
+const langue = 'fr';
+const t = textes(langue);
+const { titre, description, ctaLibelle, ctaDestination } = frontmatter;
+
+// Les liens vers d'autres sites (Cloudflare, Google, Meta) s'ouvrent dans un nouvel onglet, avec la mention pour les lecteurs d'écran.
+const mention = t.accessibilite.nouvelOnglet;
+const corps = (await compiledContent()).replace(
+  /<a href="(https?:\/\/[^"]+)">(.*?)<\/a>/g,
+  (_, href: string, texte: string) =>
+    `<a href="${href}" target="_blank" rel="noopener">${texte}<span class="sr-only"> ${mention}</span></a>`,
+);
+
+// Seule destination prévue : WhatsApp, avec le message par défaut des pages légales.
+const urlWhatsapp = lienWhatsapp(t.whatsapp.messages.defaut);
+---
+
+<Base titre={t.confidentialite.titrePage} description={description} typePage="legal" langue={langue}>
+  <section class="bandeau sombre">
+    <div class="conteneur">
+      <h1>{titre}</h1>
+    </div>
+  </section>
+
+  <section class="zone">
+    <div class="conteneur">
+      <div class="texte" set:html={corps} />
+      {
+        ctaDestination === 'whatsapp' && (
+          <p class="cta">
+            <Bouton
+              href={urlWhatsapp}
+              variante="secondaire"
+              icone="chat"
+              externe
+              suivi={{ evenement: 'clic_whatsapp' }}
+              emplacement="section"
+              langue={langue}
+            >
+              {ctaLibelle}
+            </Bouton>
+          </p>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .bandeau {
+    padding-block: var(--space-5) var(--space-6);
+    background:
+      radial-gradient(circle at 85% 15%, var(--color-blue), transparent 55%),
+      var(--color-bg-dark);
+  }
+  .bandeau h1 {
+    max-width: 20ch;
+    font-size: var(--text-3xl);
+    color: var(--color-text-on-dark);
+  }
+  .zone {
+    padding-block: var(--space-6) var(--space-section);
+  }
+
+  /* Corps du texte : largeur de lecture, titres hiérarchisés, listes à puces visibles, liens soulignés */
+  .texte {
+    max-width: var(--measure);
+  }
+  .texte :global(h2) {
+    margin-top: var(--space-7);
+    margin-bottom: var(--space-3);
+    font-size: var(--text-2xl);
+  }
+  .texte :global(h3) {
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-2);
+    font-size: var(--text-xl);
+  }
+  .texte :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .texte :global(p),
+  .texte :global(ul) {
+    margin-top: var(--space-3);
+  }
+  .texte :global(ul) {
+    padding-left: var(--space-5);
+    list-style: disc;
+  }
+  .texte :global(li) {
+    margin-top: var(--space-2);
+    padding-left: var(--space-1);
+  }
+  .texte :global(li)::marker {
+    color: var(--color-text-accent);
+  }
+  .texte :global(a) {
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+  .texte :global(strong) {
+    font-weight: var(--font-weight-semibold);
+  }
+  .cta {
+    margin-top: var(--space-7);
+  }
+
+  @media (min-width: 768px) {
+    .bandeau {
+      padding-block: var(--space-6) var(--space-7);
+    }
+    .zone {
+      padding-block: var(--space-7) var(--space-section);
+    }
+  }
+</style>

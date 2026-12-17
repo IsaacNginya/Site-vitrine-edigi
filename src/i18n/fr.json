@@ -75,19 +75,154 @@
       "entreprise": "Bonjour, je représente une entreprise et je souhaite une formation pour mon équipe."
     }
   },
-  "provisoire": {
-    "titrePage": "Page provisoire : recette visuelle des composants",
-    "description": "Page de recette de la V08, remplacée par l'accueil en V09.",
-    "titre": "Page provisoire",
-    "intro": "Cette page sert à vérifier l'en-tête, le menu, le pied de page, le bouton WhatsApp et les boutons. Elle est remplacée par l'accueil (V09) et n'est pas indexée. Elle montre deux boutons principaux pour la recette : une vraie page n'en a qu'un par écran.",
-    "titreClair": "Boutons sur fond clair",
-    "titreSombre": "Boutons sur fond sombre",
-    "principal": "Faire le test gratuit",
-    "secondaire": "Voir les formations",
-    "secondaireWhatsApp": "Poser une question sur WhatsApp",
-    "lien": "S'inscrire maintenant",
-    "lienSimple": "Lien texte sans flèche",
-    "titreAncre": "Ancre « formations »",
-    "ancre": "Cette section sert à vérifier que l'ancre #formations s'arrête sous l'en-tête fixe, et que le menu mobile se ferme après un clic sur « Formations »."
+  "formations": {
+    "niveaux": { "debutant": "Débutant", "intermediaire": "Intermédiaire" },
+    "gratuit": "Gratuit",
+    "heure": "h",
+    "devise": "FCFA",
+    "voirLaFormation": "Voir la formation"
+  },
+  "accueil": {
+    "titrePage": "E-digi Learning\u00a0: la meilleure école digitale en ligne",
+    "description": "École 100 % en ligne à Douala\u00a0: formations en marketing digital, community management et intelligence artificielle. Testez gratuitement votre niveau en 8 questions.",
+    "banniere": {
+      "titre": "Apprenez le marketing digital depuis votre téléphone ou ordinateur",
+      "intro": "Une école 100 % en ligne : formations pratiques, sessions en direct et un certificat E-digi Learning à la fin de chaque formation.",
+      "testGratuit": "Faire le test gratuit",
+      "voirLesFormations": "Voir les formations",
+      "sInscrireMaintenant": "S'inscrire maintenant",
+      "themesTitre": "Formations en",
+      "themes": ["marketing digital", "community management", "intelligence artificielle", "social media"]
+    },
+    "telephone": {
+      "alt": "Illustration de la plateforme E-digi Learning sur téléphone : une leçon du programme IA Mastery Program, un certificat obtenu et un paiement par MTN MoMo ou Orange Money",
+      "programme": "IA MASTERY PROGRAM",
+      "chapitre": "Chapitre 1 — Fondations de l'IA & Automatisation",
+      "lecon": "Leçon 2 — Bien prompter avec Claude",
+      "progression": "Progression",
+      "pourcentage": "40 %",
+      "carteTitre": "La formule d'un bon prompt",
+      "carteElements": ["Rôle", "Tâche", "Ton", "Contexte", "Format"],
+      "bouton": "Commencer l'exercice",
+      "leconCourante": "2. Bien prompter avec Claude",
+      "certificatTitre": "Certificat obtenu",
+      "certificatFormation": "Social Media Management",
+      "paiementTitre": "Paiement",
+      "paiementMoyens": "MTN MoMo / Orange Money"
+    },
+    "confiance": {
+      "titre": "Nos preuves de confiance",
+      "fondateur": "Fondateur certifié D-CLIC (OIF)",
+      "prix": "Prix du Génie Digital 2025",
+      "sessions": "3 sessions en direct par semaine",
+      "paiement": "Paiement",
+      "momo": "MTN MoMo",
+      "et": "&",
+      "orangeMoney": "Orange Money"
+    },
+    "pourquoi": {
+      "titre": "Pourquoi choisir E-digi Learning ?",
+      "voirLesTarifs": "Voir les tarifs",
+      "accompagnement": "Découvrir l'accompagnement personnalisé",
+      "atouts": [
+        {
+          "titre": "25 000 FCFA par module",
+          "texte": "Payable par MTN MoMo ou Orange Money. Votre code d'accès est envoyé dès la confirmation du paiement."
+        },
+        {
+          "titre": "3 sessions en direct par semaine",
+          "texte": "2 h par séance, à des jours et heures fixés selon votre disponibilité."
+        },
+        {
+          "titre": "Un exercice après chaque leçon",
+          "texte": "QCM, Vrai/Faux et étude de cas : 50 % pour passer à la leçon suivante, et un certificat PDF à la fin."
+        },
+        {
+          "titre": "Une réponse sur WhatsApp",
+          "texte": "Une question ? Écrivez-nous au {telephone}, ou posez-la sous chaque leçon."
+        }
+      ]
+    },
+    "formationsSection": {
+      "titre": "Nos formations"
+    },
+    "etapes": {
+      "titre": "Comment ça marche ?",
+      "liste": [
+        {
+          "icone": "document",
+          "titre": "Inscription",
+          "texte": "Faites votre demande d'inscription sur la page de la formation : vous serez redirigé vers notre WhatsApp pour finaliser le paiement."
+        },
+        {
+          "icone": "telephone",
+          "titre": "Paiement",
+          "texte": "Par MTN MoMo ou Orange Money. Votre code d'accès est envoyé dès la confirmation du paiement."
+        },
+        {
+          "icone": "direct",
+          "titre": "Formation",
+          "texte": "3 sessions en direct par semaine, 2 h chacune. Un exercice après chaque leçon (50 % pour avancer)."
+        },
+        {
+          "icone": "ecusson",
+          "titre": "Certificat",
+          "texte": "Réussissez l'exercice de chaque leçon puis l'examen final (60 %) : vous recevez votre certificat E-digi Learning en PDF, à télécharger et à partager sur LinkedIn ou WhatsApp."
+        }
+      ],
+      "moduleTitre": "Ce que comprend chaque module",
+      "module": [
+        "Un exercice après chaque leçon (50 % pour avancer)",
+        "3 sessions en direct par semaine, 2 h chacune",
+        "Un examen final sur tout le module",
+        "Un certificat E-digi Learning en PDF",
+        "Accès pendant toute la durée du module",
+        "Paiement finalisé sur WhatsApp"
+      ],
+      "sInscrire": "S'inscrire"
+    },
+    "chiffres": {
+      "titre": "L'essentiel en un coup d'œil",
+      "liste": [
+        { "valeur": "4", "libelle": "formations, dont 1 gratuite" },
+        { "valeur": "25 000", "libelle": "FCFA par module payant" },
+        { "valeur": "3", "libelle": "sessions en direct par semaine" },
+        { "valeur": "2 h", "libelle": "par séance" }
+      ]
+    },
+    "test": {
+      "titre": "Testez votre niveau en marketing digital",
+      "texte": "8 questions pour connaître votre niveau et savoir par où commencer.",
+      "bouton": "Faire le test gratuit",
+      "whatsapp": "Écrire sur WhatsApp"
+    },
+    "faq": {
+      "titre": "Questions fréquentes",
+      "liste": [
+        {
+          "question": "Comment payer ?",
+          "reponse": "Par MTN MoMo ou Orange Money. Faites votre demande d'inscription sur la page de la formation : vous serez redirigé vers notre WhatsApp ({telephone}) pour finaliser le paiement."
+        },
+        {
+          "question": "Quand vais-je recevoir mon code d'accès ?",
+          "reponse": "Dès la confirmation de votre paiement. Vous le saisissez dans « J'ai déjà un code d'accès » pour débloquer le module."
+        },
+        {
+          "question": "Y a-t-il des cours en direct ?",
+          "reponse": "Oui : 3 sessions en direct par semaine, de 2 h chacune. Les jours et heures sont fixés selon votre disponibilité."
+        },
+        {
+          "question": "Puis-je suivre la formation sur mon téléphone ?",
+          "reponse": "Oui, toute la plateforme est pensée pour le téléphone."
+        },
+        {
+          "question": "Combien de temps dure l'accès ?",
+          "reponse": "L'accès est limité à la durée du module : il prend fin quand le module se termine."
+        }
+      ]
+    }
+  },
+  "confidentialite": {
+    "titrePage": "Politique de confidentialité | E-digi Learning"
   }
 }

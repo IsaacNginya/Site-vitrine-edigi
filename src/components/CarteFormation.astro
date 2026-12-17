@@ -1,0 +1,162 @@
+---
+// Carte d'une formation (accueil, puis catalogue en V15). Toute la carte est cliquable par le lien « Voir la formation ».
+// Les données viennent de src/content/formations.json, l'adresse et le suivi de navigation.ts (V0 : plateforme, V1 : vitrine).
+import Bouton from './Bouton.astro';
+import Icone from './Icone.astro';
+import { formaterNombre, type Formation } from '../config/formations';
+import type { LienResolu } from '../config/navigation';
+import { textes, type Langue } from '../i18n';
+
+interface Props {
+  formation: Formation;
+  lien: LienResolu;
+  /** Carte sombre et large (formation mise en avant). */
+  vedette?: boolean;
+  langue?: Langue;
+}
+
+const { formation, lien, vedette = false, langue = 'fr' } = Astro.props;
+const t = textes(langue).formations;
+const nbsp = ' ';
+---
+
+<li class:list={['carte', vedette && 'carte--vedette sombre']}>
+  <div class="corps">
+    <p class="meta-liste">
+      <span class="meta"><Icone nom="niveau" />{t.niveaux[formation.niveau]}</span>
+      <span class="meta"><Icone nom="horloge" />{formation.dureeHeures}{nbsp}{t.heure}</span>
+    </p>
+    <h3>{formation.titre}</h3>
+    <p class="accroche">{formation.accroche}</p>
+  </div>
+  <div class="pied">
+    <p class="prix">
+      {formation.prixFcfa === 0 ? <span class="gratuit">{t.gratuit}</span> : `${formaterNombre(formation.prixFcfa)}${nbsp}${t.devise}`}
+    </p>
+    <Bouton
+      href={lien.href}
+      variante="lien"
+      externe={lien.externe}
+      suivi={lien.suivi}
+      emplacement="carte"
+      class="carte__lien"
+      langue={langue}
+    >
+      {t.voirLaFormation}<span class="sr-only">{nbsp}: {formation.titre}</span>
+    </Bouton>
+  </div>
+</li>
+
+<style>
+  .carte {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--transition-duration) var(--transition-ease);
+  }
+  .carte:hover {
+    box-shadow: var(--shadow-md);
+  }
+  .corps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .meta-liste {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    color: var(--color-text-muted);
+  }
+  .meta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .pied {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-top: auto;
+    padding-top: var(--space-3);
+  }
+  .prix {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-accent);
+    white-space: nowrap;
+  }
+  .gratuit {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg-dark);
+    color: var(--color-accent-on-dark);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* Toute la carte est cliquable : le lien s'étend sur la carte, le focus entoure la carte entière */
+  .carte :global(.carte__lien)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+  .carte :global(.carte__lien):focus-visible {
+    outline: none;
+  }
+  .carte :global(.carte__lien):focus-visible::after {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  /* Carte mise en avant : sombre */
+  .carte--vedette {
+    background: var(--color-bg-dark-alt);
+    border-color: var(--color-bg-dark-alt);
+  }
+  .carte--vedette .meta-liste {
+    color: var(--color-text-on-dark-muted);
+  }
+  .carte--vedette .prix {
+    color: var(--color-accent-on-dark);
+  }
+  .carte--vedette .accroche {
+    max-width: var(--measure);
+    font-size: var(--text-lg);
+    color: var(--color-text-on-dark-muted);
+  }
+  .carte--vedette :global(.carte__lien):focus-visible::after {
+    outline-color: var(--color-focus-on-dark);
+  }
+
+  @media (min-width: 768px) {
+    .carte--vedette {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      align-items: end;
+      column-gap: var(--space-6);
+    }
+    .carte--vedette .pied {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      margin-top: 0;
+    }
+  }
+  @media (min-width: 1280px) {
+    .carte--vedette {
+      grid-template-columns: 1.6fr 1fr;
+      padding: var(--space-6);
+    }
+  }
+</style>
