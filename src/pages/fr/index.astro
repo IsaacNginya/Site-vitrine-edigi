@@ -2,7 +2,6 @@
 // Accueil FR (V09). Maquette validée : maquettes/accueil-page.html (sections 2 à 6, 8 et 9).
 // La section 7 (témoignages) n'est PAS produite : aucun témoignage réel n'existe. Le nombre d'apprenants non plus.
 // Textes : src/i18n/fr.json (clé « accueil »). Formations : src/content/formations.json. Liens : src/config/navigation.ts.
-// Titre et méta-description simples : V26 les affinera.
 import Base from '../../layouts/Base.astro';
 import Bouton from '../../components/Bouton.astro';
 import CarteFormation from '../../components/CarteFormation.astro';
@@ -19,16 +18,23 @@ const t = textes(langue);
 const a = t.accueil;
 const l = liensAccueil(langue);
 
-// Le numéro s'écrit à un seul endroit (src/config/liens.ts), avec ses espaces insécables.
 const avecTelephone = (texte: string) => texte.replaceAll('{telephone}', liens.telephoneAffiche);
 const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelephone(q.reponse) }));
+
+const formationsOptions = formations.map((f) => ({
+  titre: f.titre,
+  slug: f.slug,
+  prix: f.prix,
+  duree: f.duree,
+  href: lienCarteFormation(f.slug, t.formations.voirLaFormation, langue).href,
+}));
 ---
 
 <Base titre={a.titrePage} description={a.description} typePage="accueil" pageActive="accueil" langue={langue}>
   <!-- 2. Bannière -->
   <section class="banniere sombre" aria-labelledby="titre-banniere">
     <div class="conteneur banniere__grille">
-      <div>
+      <div class="anim-apparition">
         <p class="etiquette">{t.site.accroche}</p>
         <h1 id="titre-banniere">{a.banniere.titre}</h1>
         <p class="intro">{a.banniere.intro}</p>
@@ -55,7 +61,9 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
           {a.banniere.themes.map((theme) => <li>{theme}</li>)}
         </ul>
       </div>
-      <IllustrationTelephone langue={langue} />
+      <div class="anim-apparition" style="--delai: 120ms">
+        <IllustrationTelephone langue={langue} />
+      </div>
     </div>
   </section>
 
@@ -63,7 +71,7 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
   <section class="confiance" aria-labelledby="titre-confiance">
     <h2 id="titre-confiance" class="sr-only">{a.confiance.titre}</h2>
     <div class="conteneur">
-      <ul class="confiance__liste">
+      <ul class="confiance__liste anim-apparition">
         <li><span class="rond"><Icone nom="ecusson" /></span><span>{a.confiance.fondateur}</span></li>
         <li><span class="rond"><Icone nom="trophee" /></span><span>{a.confiance.prix}</span></li>
         <li><span class="rond"><Icone nom="direct" /></span><span>{a.confiance.sessions}</span></li>
@@ -75,10 +83,10 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
     </div>
   </section>
 
-  <!-- 4. Pourquoi nous choisir -->
+  <!-- 4. Pourquoi nous choisir (avec carrousel mobile/interactif des atouts) -->
   <section id="pourquoi" class="zone zone--alt" aria-labelledby="titre-pourquoi">
     <div class="conteneur pourquoi">
-      <div class="pourquoi__intro">
+      <div class="pourquoi__intro anim-apparition">
         <h2 id="titre-pourquoi">{a.pourquoi.titre}</h2>
         {
           (l.pourquoiTarifs || l.pourquoiAccompagnement) && (
@@ -96,11 +104,16 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
             </ul>
           )
         }
+        <div class="carrousel-controles" aria-label="Navigation des atouts">
+          <button type="button" class="btn-carrousel" data-carrousel-prev aria-label="Atout précédent">←</button>
+          <span class="carrousel-indicateur" data-carrousel-info>1 / {a.pourquoi.atouts.length}</span>
+          <button type="button" class="btn-carrousel" data-carrousel-next aria-label="Atout suivant">→</button>
+        </div>
       </div>
-      <ol class="atouts">
+      <ol class="atouts anim-apparition" data-carrousel-liste>
         {
           a.pourquoi.atouts.map((atout) => (
-            <li>
+            <li class="atout-carte">
               <div>
                 <h3>{atout.titre}</h3>
                 <p>{avecTelephone(atout.texte)}</p>
@@ -115,8 +128,8 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
   <!-- 5. Formations phares -->
   <section id="formations" class="zone" aria-labelledby="titre-formations">
     <div class="conteneur">
-      <h2 id="titre-formations">{a.formationsSection.titre}</h2>
-      <ul class="cartes">
+      <h2 id="titre-formations" class="anim-apparition">{a.formationsSection.titre}</h2>
+      <ul class="cartes anim-apparition">
         {
           formations.map((formation, index) => (
             <CarteFormation
@@ -131,11 +144,54 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
     </div>
   </section>
 
-  <!-- 6. Comment ça marche -->
-  <section id="comment-ca-marche" class="zone zone--alt" aria-labelledby="titre-etapes">
+  <!-- 5b. Simulateur interactif de parcours -->
+  <section id="simulateur" class="zone zone--alt" aria-labelledby="titre-simulateur">
     <div class="conteneur">
-      <h2 id="titre-etapes">{a.etapes.titre}</h2>
-      <ol class="etapes">
+      <div class="simulateur anim-apparition" data-formations={JSON.stringify(formationsOptions)} data-whatsapp={liens.whatsapp}>
+        <div class="simulateur__entete">
+          <p class="etiquette">Orientation rapide en 2 clics</p>
+          <h2 id="titre-simulateur">Quelle formation vous correspond le mieux ?</h2>
+          <p class="simulateur__desc">Sélectionnez votre objectif et votre équipement pour obtenir une recommandation immédiate.</p>
+        </div>
+
+        <div class="simulateur__etapes">
+          <fieldset class="sim-groupe">
+            <legend>1. Votre objectif principal :</legend>
+            <div class="sim-options">
+              <button type="button" class="sim-btn actif" data-sim-objectif="complet">Maîtriser l'IA de A à Z (parcours complet)</button>
+              <button type="button" class="sim-btn" data-sim-objectif="pratique">Démarrer vite avec un budget accessible</button>
+              <button type="button" class="sim-btn" data-sim-objectif="decouverte">Tester mon niveau gratuitement d'abord</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="sim-groupe">
+            <legend>2. Votre équipement :</legend>
+            <div class="sim-options">
+              <button type="button" class="sim-btn actif" data-sim-appareil="mobile">Téléphone + connexion Internet</button>
+              <button type="button" class="sim-btn" data-sim-appareil="pc">Téléphone + ordinateur</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="simulateur__resultat" aria-live="polite">
+          <div>
+            <span class="sim-badge" data-sim-badge>Parcours recommandé</span>
+            <h3 data-sim-titre>{formationsOptions[formationsOptions.length - 1]?.titre ?? 'IA Mastery Program'}</h3>
+            <p data-sim-texte>Idéal pour acquérir des compétences complètes et pratiques. Suivable sur téléphone, ordinateur recommandé pour les ateliers.</p>
+          </div>
+          <div class="sim-resultat__actions">
+            <a href={l.banniereTest.href} class="sim-cta" data-sim-lien>Découvrir le programme</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Comment ça marche -->
+  <section id="comment-ca-marche" class="zone" aria-labelledby="titre-etapes">
+    <div class="conteneur">
+      <h2 id="titre-etapes" class="anim-apparition">{a.etapes.titre}</h2>
+      <ol class="etapes anim-apparition">
         {
           a.etapes.liste.map((etape) => (
             <li class="etape">
@@ -147,7 +203,7 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
         }
       </ol>
 
-      <div class="module">
+      <div class="module anim-apparition">
         <h3>{a.etapes.moduleTitre}</h3>
         <ul class="coches">
           {
@@ -172,17 +228,15 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
     </div>
   </section>
 
-  <!-- 7. Témoignages : section absente. Aucun témoignage réel n'existe (docs/arborescence.md, section 3). -->
-
-  <!-- 8. Chiffres clés (faits vérifiés seulement : pas de nombre d'apprenants) -->
+  <!-- 8. Chiffres clés (avec compteurs animés au défilement) -->
   <section class="zone chiffres sombre" aria-labelledby="titre-chiffres">
     <div class="conteneur">
-      <h2 id="titre-chiffres">{a.chiffres.titre}</h2>
-      <ul class="chiffres__grille">
-        {
+      <h2 id="titre-chiffres" class="anim-apparition">{a.chiffres.titre}</h2>
+      <ul class="chiffres__grille anim-apparition">
+    {
           a.chiffres.liste.map((chiffre) => (
             <li>
-              <p class="chiffre">{chiffre.valeur}</p>
+              <p class="chiffre" data-compteur={chiffre.valeur}>{chiffre.valeur}</p>
               <p class="chiffre__libelle">{chiffre.libelle}</p>
             </li>
           ))
@@ -194,7 +248,7 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
   <!-- 9. Test gratuit et FAQ -->
   <section id="test" class="zone" aria-labelledby="titre-test">
     <div class="conteneur test">
-      <div class="test__panneau sombre">
+      <div class="test__panneau sombre anim-apparition">
         <h2 id="titre-test">{a.test.titre}</h2>
         <p>{a.test.texte}</p>
         <div class="test__actions">
@@ -214,13 +268,194 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
           </Bouton>
         </div>
       </div>
-      <Faq titre={a.faq.titre} questions={faq} />
+      <div class="anim-apparition" style="--delai: 120ms">
+        <Faq titre={a.faq.titre} questions={faq} />
+      </div>
     </div>
   </section>
 </Base>
 
+<script>
+  // 1. Apparition douce au défilement
+  const reduireMouvement = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const elementsAnimes = document.querySelectorAll('.anim-apparition');
+
+  if (!reduireMouvement && 'IntersectionObserver' in window) {
+    const observateur = new IntersectionObserver(
+      (entrees) => {
+        entrees.forEach((entree) => {
+          if (entree.isIntersecting) {
+            entree.target.classList.add('est-visible');
+            observateur.unobserve(entree.target);
+          }
+        });
+      },
+      { threshold: 0.12 },
+    );
+    elementsAnimes.forEach((el) => observateur.observe(el));
+  } else {
+    elementsAnimes.forEach((el) => el.classList.add('est-visible'));
+  }
+
+  // 2. Compteurs animés pour les chiffres clés
+  const compteurs = document.querySelectorAll<HTMLElement>('[data-compteur]');
+  const animerCompteur = (el: HTMLElement) => {
+    const texteOriginal = el.dataset.compteur ?? el.textContent ?? '';
+    const correspondance = texteOriginal.match(/^([^\d])(\d+)(.)$/);
+    if (!correspondance) return;
+
+    const [, prefixe, nombreStr, suffixe] = correspondance;
+    const cible = parseInt(nombreStr, 10);
+    if (isNaN(cible) || cible <= 1) return;
+
+    const duree = 1100;
+    const debut = performance.now();
+
+    const etape = (maintenant: number) => {
+      const progression = Math.min((maintenant - debut) / duree, 1);
+      const valeurCourante = Math.round(cible * (1 - Math.pow(1 - progression, 3)));
+      el.textContent = ${prefixe}${valeurCourante}${suffixe};
+      if (progression < 1) requestAnimationFrame(etape);
+    };
+    requestAnimationFrame(etape);
+  };
+
+  if (!reduireMouvement && 'IntersectionObserver' in window) {
+    const obsCompteurs = new IntersectionObserver(
+      (entrees) => {
+        entrees.forEach((entree) => {
+          if (entree.isIntersecting) {
+            animerCompteur(entree.target as HTMLElement);
+            obsCompteurs.unobserve(entree.target);
+          }
+        });
+      },
+      { threshold: 0.3 },
+    );
+    compteurs.forEach((c) => obsCompteurs.observe(c));
+  }
+
+  // 3. Carrousel interactif sur les atouts
+  const listeAtouts = document.querySelector('[data-carrousel-liste]');
+  const btnPrev = document.querySelector('[data-carrousel-prev]');
+  const btnNext = document.querySelector('[data-carrousel-next]');
+  const infoCarrousel = document.querySelector('[data-carrousel-info]');
+  const cartesAtouts = listeAtouts ? Array.from(listeAtouts.querySelectorAll('.atout-carte')) : [];
+  let indexAtout = 0;
+
+  const majCarrousel = (nouvelIndex: number) => {
+    if (!cartesAtouts.length) return;
+    indexAtout = (nouvelIndex + cartesAtouts.length) % cartesAtouts.length;
+    cartesAtouts.forEach((carte, idx) => {
+      carte.classList.toggle('est-actif', idx === indexAtout);
+    });
+    if (infoCarrousel) {
+      infoCarrousel.textContent = ${indexAtout + 1} / ${cartesAtouts.length};
+    }
+  };
+
+  if (cartesAtouts.length) {
+    majCarrousel(0);
+    btnPrev?.addEventListener('click', () => majCarrousel(indexAtout - 1));
+    btnNext?.addEventListener('click', () => majCarrousel(indexAtout + 1));
+  }
+
+  // 4. Simulateur interactif de parcours
+  const simBoite = document.querySelector<HTMLElement>('.simulateur');
+  if (simBoite) {
+    const formationsData = JSON.parse(simBoite.dataset.formations || '[]');
+    let objectif = 'complet';
+    let appareil = 'mobile';
+
+    const simTitre = simBoite.querySelector('[data-sim-titre]');
+    const simTexte = simBoite.querySelector('[data-sim-texte]');
+    const simBadge = simBoite.querySelector('[data-sim-badge]');
+    const simLien = simBoite.querySelector<HTMLAnchorElement>('[data-sim-lien]');
+
+    const mettreAJourRecommandation = () => {
+      const conseilAppareil =
+        appareil === 'mobile'
+          ? 'Tout est accessible depuis votre téléphone avec connexion Internet (un ordinateur reste un plus pour les exercices).'
+          : 'Avec un téléphone et un ordinateur, vous profiterez pleinement de tous les ateliers pratiques.';
+
+      if (objectif === 'decouverte') {
+        if (simBadge) simBadge.textContent = 'Étape recommandée • Gratuit';
+        if (simTitre) simTitre.textContent = 'Test d’évaluation gratuit (5 minutes)';
+        if (simTexte) simTexte.textContent = Évaluez votre niveau actuel avant de choisir. ${conseilAppareil};
+        if (simLien) {
+          simLien.href = '/fr/test/';
+          simLien.textContent = 'Faire le test gratuit';
+        }
+        return;
+      }
+
+      const choisie =
+        objectif === 'complet'
+          ? formationsData[formationsData.length - 1] || formationsData[0]
+          : formationsData[0] || formationsData[formationsData.length - 1];
+
+      if (choisie) {
+        if (simBadge) simBadge.textContent = Formation recommandée • ${choisie.prix || ''};
+        if (simTitre) simTitre.textContent = choisie.titre;
+        if (simTexte) simTexte.textContent = ${choisie.duree ? `Durée : ${choisie.duree}. ` : ''}${conseilAppareil};
+        if (simLien) {
+          simLien.href = choisie.href;
+          simLien.textContent = 'Voir cette formation';
+        }
+      }
+    };
+
+    simBoite.querySelectorAll<HTMLButtonElement>('[data-sim-objectif]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        simBoite.querySelectorAll('[data-sim-objectif]').forEach((b) => b.classList.remove('actif'));
+        btn.classList.add('actif');
+        objectif = btn.dataset.simObjectif || 'complet';
+        mettreAJourRecommandation();
+      });
+    });
+
+    simBoite.querySelectorAll<HTMLButtonElement>('[data-sim-appareil]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        simBoite.querySelectorAll('[data-sim-appareil]').forEach((b) => b.classList.remove('actif'));
+        btn.classList.add('actif');
+        appareil = btn.dataset.simAppareil || 'mobile';
+        mettreAJourRecommandation();
+      });
+    });
+
+    mettreAJourRecommandation();
+  }
+</script>
+
 <style>
-  /* ----- Sections ----- */
+  .anim-apparition {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+    transition-delay: var(--delai, 0ms);
+  }
+  .anim-apparition.est-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .anim-apparition {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  .cartes :global(> li),
+  .module,
+  .test__panneau {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .cartes :global(> li:hover) {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
   .zone {
     padding-block: var(--space-section);
   }
@@ -239,9 +474,12 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
     border-radius: var(--radius-pill);
     background: var(--color-bg-dark);
     color: var(--color-accent-on-dark);
+    transition: transform 0.25s ease;
+  }
+  li:hover > .rond {
+    transform: scale(1.07);
   }
 
-  /* ----- 2. Bannière ----- */
   .banniere {
     padding-block: var(--space-5) var(--space-7);
     background:
@@ -298,11 +536,15 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
     border: 1px solid var(--color-steel);
     border-radius: var(--radius-pill);
     color: var(--color-text-on-dark-muted);
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .themes li:hover {
+    border-color: var(--color-gold);
+    color: var(--color-text-on-dark);
   }
 
-  /* ----- 3. Bandeau de confiance ----- */
   .confiance {
-    padding-block: var(--space-5);
+  padding-block: var(--space-5);
     background: var(--color-bg-card);
     border-block: 1px solid var(--color-border);
   }
@@ -336,13 +578,38 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
     color: var(--color-on-orange-money);
   }
 
-  /* ----- 4. Pourquoi nous choisir ----- */
   .pourquoi {
     display: grid;
     gap: var(--space-6);
   }
   .pourquoi__liens {
     margin-top: var(--space-4);
+  }
+  .carrousel-controles {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+  .btn-carrousel {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg-card);
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .btn-carrousel:hover {
+    background: var(--color-bg-dark);
+    color: var(--color-text-on-dark);
+    transform: translateY(-1px);
+  }
+  .carrousel-indicateur {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-accent);
   }
   .atouts {
     counter-reset: atout;
@@ -352,8 +619,14 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
     display: grid;
     grid-template-columns: 3.25rem 1fr;
     gap: var(--space-3);
-    padding-block: var(--space-5);
+    padding: var(--space-5) var(--space-3);
     border-top: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+  .atouts li.est-actif {
+    background: var(--color-bg-card);
+    box-shadow: var(--shadow-sm);
   }
   .atouts li:last-child {
     border-bottom: 1px solid var(--color-border-strong);
@@ -372,14 +645,106 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
     margin-top: var(--space-2);
   }
 
-  /* ----- 5. Formations ----- */
   .cartes {
     display: grid;
     gap: var(--space-5);
     margin-top: var(--space-6);
   }
 
-  /* ----- 6. Comment ça marche ----- */
+  .simulateur {
+    padding: var(--space-6) var(--space-5);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .simulateur .etiquette {
+    color: var(--color-text-accent);
+  }
+  .simulateur__desc {
+    margin-top: var(--space-2);
+    max-width: var(--measure);
+  }
+  .simulateur__etapes {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-5);
+  }
+  .sim-groupe {
+    border: 0;
+    padding: 0;
+  }
+  .sim-groupe legend {
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-3);
+  }
+  .sim-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .sim-btn {
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg-alt);
+    color: var(--color-text);
+    cursor: pointer;
+    font: inherit;
+    transition: all 0.2s ease;
+  }
+  .sim-btn:hover {
+    border-color: var(--color-bg-dark);
+  }
+  .sim-btn.actif {
+    background: var(--color-bg-dark);
+    color: var(--color-text-on-dark);
+    border-color: var(--color-bg-dark);
+  }
+  .simulateur__resultat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-dark);
+    color: var(--color-text-on-dark);
+  }
+  .sim-badge {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-accent-on-dark);
+    margin-bottom: var(--space-1);
+  }
+  .simulateur__resultat h3 {
+    color: var(--color-text-on-dark);
+  }
+  .simulateur__resultat p {
+    margin-top: var(--space-2);
+    color: var(--color-text-on-dark-muted);
+    max-width: 42rem;
+  }
+  .sim-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-pill);
+    background: var(--color-gold);
+    color: var(--color-bg-dark);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .sim-cta:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+  }
+
   .etapes {
     display: grid;
     margin-top: var(--space-6);
@@ -434,7 +799,6 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
     color: var(--color-success);
   }
 
-  /* ----- 8. Chiffres clés ----- */
   .chiffres {
     background: var(--color-bg-dark);
   }
@@ -460,7 +824,6 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
     color: var(--color-text-on-dark-muted);
   }
 
-  /* ----- 9. Test gratuit et FAQ ----- */
   .test {
     display: grid;
     gap: var(--space-7);
@@ -484,7 +847,6 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
     margin-top: var(--space-5);
   }
 
-  /* ----- Tablette (768 px) ----- */
   @media (min-width: 768px) {
     .banniere {
       padding-block: var(--space-7) var(--space-8);
@@ -521,7 +883,6 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
     }
   }
 
-  /* ----- Ordinateur (1280 px) ----- */
   @media (min-width: 1280px) {
     .banniere {
       padding-block: var(--space-8) var(--space-9);
@@ -534,7 +895,6 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
     .intro {
       max-width: 34rem;
     }
-
     .confiance__liste {
       grid-template-columns: repeat(4, 1fr);
       column-gap: 0;
@@ -548,7 +908,6 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
       padding-left: 0;
       border-left: 0;
     }
-
     .pourquoi {
       grid-template-columns: 1fr 1.5fr;
       gap: var(--space-8);
@@ -558,11 +917,9 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
       position: sticky;
       top: calc(var(--header-height) + var(--space-6));
     }
-
     .cartes {
       grid-template-columns: repeat(3, 1fr);
     }
-
     .etapes {
       grid-template-columns: repeat(4, 1fr);
       gap: var(--space-6);
@@ -581,14 +938,12 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
     .etape h3 {
       padding-top: 0;
     }
-
     .chiffres__grille {
       gap: var(--space-5);
     }
     .chiffre {
       font-size: var(--text-4xl);
     }
-
     .test {
       grid-template-columns: 1fr 1.1fr;
       gap: var(--space-8);
@@ -604,4 +959,4 @@ const faq = a.faq.liste.map((q) => ({ question: q.question, reponse: avecTelepho
       justify-content: stretch;
     }
   }
-</style>
+</style>    
