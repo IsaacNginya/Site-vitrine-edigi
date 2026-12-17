@@ -31,7 +31,7 @@ Mise à jour par Marc (chef de projet) après chaque `/revue-livrable`.
 | V09 | Page d'accueil FR et page politique de confidentialité FR | frontend | P1 | V08, V25a | 1,5 j | `/fr/`, `/fr/politique-confidentialite` | Validé |
 | V10 | Page `/fr/test-gratuit` : quiz repris de la plateforme | frontend | P1 | V08 | 1 j | Quiz fonctionnel | Validé |
 | V11 | Bannière cookies, GA4 et Meta Pixel après consentement, événements | backend | P1 | V03, V08 | 1 j | Événements visibles en mode débogage | Validé |
-| V12 | Recette de la V0 et mesure PageSpeed | qa-tests | P1 | V09–V11 | 0,5 j | `docs/qa/rapport-v0.md` | À faire |
+| V12 | Recette de la V0 et mesure PageSpeed | qa-tests | P1 | V09–V11 | 0,5 j | `docs/qa/rapport-v0.md` | En cours |
 | V13 | Publication de la V0 | devops | P1 | V12 | 0,5 j | **V0 en ligne** | À faire |
 | **Phase 3 : Socle et pages (S3→S4)** ||||||||
 | V14 | Bilingue `/fr` et `/en`, hreflang, sélecteur de langue | backend | P1 | V13 | 1,5 j | Deux URL par page | À faire |
