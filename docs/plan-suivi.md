@@ -19,7 +19,7 @@ Outils gratuits : GA4 et Meta Pixel. `PLAT` = `https://edigi-learning.lovable.ap
 | `clic_inscription` | Clic sur tout bouton ou lien « S'inscrire » ou « Commencer la formation » qui **quitte le site vers la plateforme** (en V0 : y compris « S'inscrire » de l'en-tête) | Toutes | `formation_slug` (si fiche ou test), `destination` (`fiche_plateforme` ou `catalogue_plateforme`) | Standard `Lead` | **Oui** |
 | `clic_whatsapp` | Clic sur un lien WhatsApp (bouton flottant, boutons de page, pied) | Toutes | `formation_slug` (si fiche) | Standard `Contact` | **Oui** |
 | `formulaire_envoye` | Confirmation de réussite de Web3Forms (pas au clic) | `/contact` | `formation_slug` (choix dans la liste, pas le texte libre) | Standard `Contact` avec `content_name: formulaire` | **Oui** |
-| `clic_formation` | Clic sur une carte vers une fiche vitrine | Accueil, catalogue, tarifs, blog | `formation_slug` | Personnalisé `ClicFormation` | Non |
+| `clic_formation` | Clic sur une carte vers une fiche vitrine, **ou sur le nom d'une formation dans le pied de page** (décision de Marc, 16/12/2026, reportée en V11) | Accueil, catalogue, tarifs, blog ; pied de page (toutes les pages, `emplacement = pied`) | `formation_slug` (+ `destination` en V0) | Personnalisé `ClicFormation` | Non |
 | `vue_formation` | Chargement d'une fiche vitrine | Fiches | `formation_slug` | Standard `ViewContent` (`content_ids: [slug]`) | Non |
 | `clic_connexion` | Clic sur « Se connecter » | Toutes | — | Aucun (pas envoyé à Meta) | Non |
 | `clic_partage_test` | Clic sur « Partager mon score sur WhatsApp » | `/test-gratuit` | `score` | Aucun | Non |
@@ -28,7 +28,7 @@ Outils gratuits : GA4 et Meta Pixel. `PLAT` = `https://edigi-learning.lovable.ap
 **En V0** (seules `/fr/`, `/fr/test-gratuit` et `/fr/politique-confidentialite` existent, voir `docs/arborescence.md`, section 3 bis) :
 - Actifs : `clic_test`, `test_demarre`, `test_termine`, `clic_inscription`, `clic_whatsapp`, `clic_formation`, `clic_connexion`, `clic_partage_test`.
 - « S'inscrire » de l'en-tête mène à la plateforme : il déclenche `clic_inscription` (`destination = catalogue_plateforme`, `emplacement = entete`). **En V1**, ce bouton mène à `/fr/formations` : frontend change son `data-track` en `clic_catalogue`. Le nombre de `clic_inscription` baissera donc mécaniquement au passage en V1 : ne pas y voir une chute de performance.
-- `clic_formation` : les cartes mènent à la fiche de la plateforme (`destination = fiche_plateforme`). Ce n'est pas un `clic_inscription`.
+- `clic_formation` : les cartes **et les liens des formations du pied de page** (`emplacement = pied`) mènent à la fiche de la plateforme (`destination = fiche_plateforme`). Ce n'est pas un `clic_inscription`.
 - Pas encore actifs (pages absentes) : `formulaire_envoye`, `vue_formation`, `clic_langue`.
 
 Notes pour backend :
@@ -144,3 +144,22 @@ Pour une nouvelle pub, changer `utm_content` (`visuel-2`, `video-1`...).
 
 **Ne jamais** copier un mot de passe ni un jeton privé dans le dépôt. Les identifiants GA4 et Pixel sont publics par nature, mais restent dans `.env` (non versionné).
 À vérifier : la vérification de domaine Meta peut exiger un domaine propre. Si elle est bloquée sur `pages.dev`, les publicités fonctionnent quand même, avec des options de mesure limitées.
+
+---
+
+## 6. Précisions techniques (V11)
+
+Mise en œuvre : `src/scripts/suivi.ts` (script), `src/components/BanniereCookies.astro` (bannière), `src/config/mesure.ts` et `src/config/consentement.ts` (réglages).
+
+- **Identifiants** : variables `PUBLIC_GA4_ID` (format `G-` + 6 à 14 lettres majuscules ou chiffres) et `PUBLIC_META_PIXEL_ID` (10 à 20 chiffres), lues au build. Format faux : le build échoue. Aucun identifiant : ni script, ni bannière, ni stockage, ni « Gérer les cookies ». Un seul identifiant : seul cet outil est chargé.
+- **Choix** : `localStorage`, clé `edigi_consentement`, contenu `{choix, date, version, outils}`. Valable 6 mois. Redemandé si la version (`VERSION_MESURE`) ou la liste des outils actifs change. Une date dans le futur est refusée.
+- **Origine de la visite** : `sessionStorage`, clé `edigi_origine`, contenu `{chemin, utm, referrer}`. Le referrer est gardé sans ses paramètres, et seulement s'il vient d'un autre site. Jamais `fbclid`. Effacée dès le choix. Rien n'est noté si un choix valable existe déjà.
+- **Page d'entrée = page courante** (même chemin) : un seul `page_view`, celui de l'entrée, avec `page_location` (chemin et `utm_*`) et `page_referrer` d'origine. Limite : un visiteur qui revient plus tard sur ce même chemin dans l'onglet ne reçoit pas de `page_view` courant en plus.
+- **GA4** : `send_page_view: false` (les `page_view` sont envoyés à la main), `allow_google_signals: false`, `allow_ad_personalization_signals: false`, consentement publicitaire refusé (`ad_storage`, `ad_user_data`, `ad_personalization`), cookie `_ga` limité à 180 jours. **La mesure améliorée doit être désactivée dans la console GA4** (flux de données) : le code ne peut pas le garantir, et activée elle envoie des événements hors plan (défilement, liens sortants avec leur adresse). Les clics sont envoyés avec `transport_type: beacon` pour survivre au changement de page.
+- **Pixel** : `autoConfig` désactivé (ni correspondance avancée automatique, ni détection automatique des boutons). Les événements du tableau de la section 1 sont les seuls envoyés ; « Aucun » = rien n'est envoyé à Meta.
+- **Paramètres** : un événement n'emporte que `langue`, `type_page`, `emplacement` et les paramètres que le tableau lui attribue (`formation_slug`, `destination`, `score`, `niveau`, `langue_cible`). Toute valeur de texte hors de la forme `[a-z0-9_-]` (60 signes au plus) est écartée : aucun texte libre ne peut partir.
+- **Avant l'accord** : un événement est jeté, jamais mis en file d'attente. Aucune règle du plan n'impose de les conserver.
+- **Retrait de l'accord** : envois coupés (`ga-disable`), cookies `_ga*`, `_gid`, `_gat*`, `_gcl_*`, `_fbp`, `_fbc` supprimés, page rechargée si les outils étaient déjà chargés.
+- **Événements émis par le site** : tout `data-track` (clic, y compris clic du milieu et Ctrl + clic) et le `CustomEvent` `edigi:suivi` (quiz ; `formulaire_envoye` en V16, avec `parametres: { formation_slug }`). `vue_formation` part au chargement d'une page dont `<body data-type-page="fiche" data-formation-slug="...">`.
+- **Essai** : `?edigi_debug=1` dans l'adresse active le mode DebugView de GA4 pour cette seule page.
+- **Domaines à autoriser** si une Content-Security-Policy est ajoutée (devops) : `googletagmanager.com`, `google-analytics.com`, `analytics.google.com`, `connect.facebook.net`, `facebook.com`.

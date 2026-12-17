@@ -1,0 +1,105 @@
+---
+// Bannière de consentement (V11). Rendue seulement si au moins un identifiant de mesure existe (src/config/mesure.ts).
+// Le script (src/scripts/suivi.ts) l'affiche s'il n'y a pas de choix valable, et charge GA4 / Pixel après « Accepter » seulement.
+// Aucun code de suivi tiers ici : les identifiants sont de simples attributs, rien n'est appelé avant l'accord.
+import Bouton from './Bouton.astro';
+import { adresse } from '../config/navigation';
+import { GA4_ID, PIXEL_ID, OUTILS_ACTIFS } from '../config/mesure';
+import { VERSION_MESURE } from '../config/consentement';
+import { textes, type Langue } from '../i18n';
+
+interface Props {
+  langue?: Langue;
+}
+
+const { langue = 'fr' } = Astro.props;
+const t = textes(langue).cookies;
+const texte = GA4_ID && PIXEL_ID ? t.texteDeuxOutils : GA4_ID ? t.texteGa4 : t.texteMeta;
+---
+
+<section
+  class="cookies"
+  hidden
+  aria-label={t.regionLabel}
+  tabindex="-1"
+  data-cookies
+  data-ga4={GA4_ID || undefined}
+  data-pixel={PIXEL_ID || undefined}
+  data-outils={OUTILS_ACTIFS}
+  data-version={VERSION_MESURE}
+  data-annonce-accepte={t.annonceAccepte}
+  data-annonce-refuse={t.annonceRefuse}
+>
+  <p class="cookies__texte">
+    {texte}{' '}<a href={adresse(langue, 'confidentialite')}>{t.enSavoirPlus}<span class="sr-only">{t.enSavoirPlusSuite}</span></a>
+  </p>
+  <div class="cookies__actions">
+    <Bouton variante="secondaire" langue={langue} attrs={{ 'data-cookies-choix': 'accepte' }}>{t.accepter}</Bouton>
+    <Bouton variante="secondaire" langue={langue} attrs={{ 'data-cookies-choix': 'refuse' }}>{t.refuser}</Bouton>
+  </div>
+</section>
+<!-- Annonce pour les lecteurs d'écran après le choix (la bannière disparaît, le focus est déplacé) -->
+<p class="sr-only" role="status" aria-live="polite" data-cookies-annonce></p>
+
+<script>
+  import '../scripts/suivi';
+</script>
+
+<style>
+  /* Mobile d'abord : bandeau en bas de l'écran, sur toute la largeur. Fixe : n'ajoute aucun décalage de mise en page. */
+  .cookies {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: var(--z-cookies);
+    padding: var(--space-4) var(--gutter) calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+    background: var(--color-white);
+    color: var(--color-text);
+    border-top: 1px solid var(--color-border);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    box-shadow: var(--shadow-lg);
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  .cookies:focus {
+    outline: none;
+  }
+  .cookies__texte {
+    font-size: var(--text-base);
+    line-height: var(--leading-snug);
+  }
+  /* Deux boutons de même taille, même style, côte à côte */
+  .cookies__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+  .cookies__actions :global(.bouton) {
+    padding-inline: var(--space-3);
+  }
+
+  /* Pendant que la bannière est ouverte : le bouton WhatsApp reste visible au-dessus d'elle, et le bas de la page reste atteignable */
+  :global(html[data-cookies-ouvert] .whatsapp-flottant) {
+    bottom: calc(var(--space-3) + var(--cookies-hauteur, 0px));
+  }
+  :global(html[data-cookies-ouvert] body) {
+    padding-bottom: var(--cookies-hauteur, 0px);
+  }
+
+  /* Tablette et ordinateur : petite carte en bas à gauche, le bouton WhatsApp (à droite) n'est pas recouvert */
+  @media (min-width: 768px) {
+    .cookies {
+      inset: auto auto var(--space-4) var(--space-4);
+      width: min(26rem, calc(100vw - 2 * var(--space-4)));
+      padding-bottom: var(--space-4);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+    :global(html[data-cookies-ouvert] .whatsapp-flottant) {
+      bottom: var(--space-4);
+    }
+    :global(html[data-cookies-ouvert] body) {
+      padding-bottom: 0;
+    }
+  }
+</style>

@@ -5,6 +5,8 @@ import '../styles/global.css';
 import EnTete from '../components/EnTete.astro';
 import PiedDePage from '../components/PiedDePage.astro';
 import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
+import BanniereCookies from '../components/BanniereCookies.astro';
+import { MESURE_ACTIVE } from '../config/mesure';
 import { lienWhatsapp } from '../config/liens';
 import { messageParTypePage, type CleMessageWhatsapp, type TypePage } from '../config/suivi';
 import type { CleMenu } from '../config/navigation';
@@ -58,7 +60,7 @@ const policesPrechargees = ['inter-latin-400-normal.woff2', 'cormorant-garamond-
     <!-- Emplacement réservé à l'agent backend (V11 suivi, V17 SEO technique) : ne rien y mettre ici -->
     <slot name="head" />
   </head>
-  <body data-langue={langue} data-type-page={typePage}>
+  <body data-langue={langue} data-type-page={typePage} data-formation-slug={formation?.slug}>
     <a class="lien-evitement" href="#contenu">{t.accessibilite.allerAuContenu}</a>
     <EnTete langue={langue} pageActive={pageActive} />
     <main id="contenu" tabindex="-1">
@@ -66,5 +68,7 @@ const policesPrechargees = ['inter-latin-400-normal.woff2', 'cormorant-garamond-
     </main>
     <PiedDePage urlWhatsapp={urlWhatsapp} formationSlug={formation?.slug} langue={langue} />
     <BoutonWhatsApp url={urlWhatsapp} formationSlug={formation?.slug} urlApresResultat={urlApresResultat} langue={langue} />
+    {/* Bannière et script de suivi : rendus seulement si un identifiant GA4 ou Pixel existe (src/config/mesure.ts) */}
+    {MESURE_ACTIVE && <BanniereCookies langue={langue} />}
   </body>
 </html>

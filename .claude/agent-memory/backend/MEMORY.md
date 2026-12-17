@@ -1,0 +1,1 @@
+- [V11 suivi et consentement](project_v11_suivi.md) — code, pièges (.env.example bloqué, outDir), méthode de test Chrome CDP

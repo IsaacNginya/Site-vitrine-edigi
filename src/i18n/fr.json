@@ -224,5 +224,17 @@
   },
   "confidentialite": {
     "titrePage": "Politique de confidentialité | E-digi Learning"
+  },
+  "cookies": {
+    "regionLabel": "Choix sur les cookies",
+    "texteDeuxOutils": "Avec votre accord, nous mesurons les visites avec Google Analytics et Meta Pixel. Sans accord, rien n'est envoyé.",
+    "texteGa4": "Avec votre accord, nous mesurons les visites avec Google Analytics. Sans accord, rien n'est envoyé.",
+    "texteMeta": "Avec votre accord, nous mesurons l'effet de nos publicités avec Meta Pixel. Sans accord, rien n'est envoyé.",
+    "accepter": "Accepter",
+    "refuser": "Refuser",
+    "enSavoirPlus": "En savoir plus",
+    "enSavoirPlusSuite": " sur les cookies",
+    "annonceAccepte": "Votre choix est enregistré : mesure d'audience acceptée.",
+    "annonceRefuse": "Votre choix est enregistré : mesure d'audience refusée."
   }
 }

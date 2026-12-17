@@ -3,6 +3,7 @@
 import { liens, ficheFormation, lienWhatsapp } from './liens';
 import { textes, type Langue } from '../i18n';
 import type { CleMessageWhatsapp, Suivi } from './suivi';
+import { MESURE_ACTIVE } from './mesure';
 
 export type Version = 'V0' | 'V1';
 
@@ -10,10 +11,11 @@ export type Version = 'V0' | 'V1';
 export const VERSION: Version = 'V0';
 
 /**
- * « Gérer les cookies » : le bouton n'est rendu que si ce réglage est à true.
- * V11 le passe à true en même temps qu'il branche la bannière (attribut `data-gerer-cookies`).
+ * « Gérer les cookies » : le bouton n'est rendu que si la mesure est active, c'est-à-dire si au moins
+ * un identifiant (GA4 ou Pixel) est fourni en variable d'environnement (src/config/mesure.ts).
+ * Rien à régler à la main : la bannière et ce bouton apparaissent et disparaissent ensemble.
  */
-export const COOKIES_ACTIFS = false;
+export const COOKIES_ACTIFS: boolean = MESURE_ACTIVE;
 
 /** Sélecteur FR/EN : visible en V1 seulement (V14 fournit le composant). */
 export const AFFICHER_SELECTEUR_LANGUE: boolean = VERSION !== 'V0';
