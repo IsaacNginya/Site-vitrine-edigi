@@ -146,3 +146,79 @@ main:focus { outline: none; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* ----- Apparition douce au défilement -----
+   Activée uniquement quand <html> porte « js-anim » (script inline du <head> de Base.astro) :
+   sans JavaScript, tout reste visible. Le script pose « est-visible » au fil du défilement.
+   On utilise une @keyframes (et non une transition) pour ne pas entrer en conflit avec les
+   transitions de survol des cartes et boutons. Seules l'opacité et la translation bougent
+   (aucune modification de mise en page : CLS = 0). fill-mode « backwards » : pendant le délai
+   l'élément reste masqué, puis la règle .est-visible reprend la main (survol possible). */
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js-anim main > section:not(:first-child),
+  .js-anim .carte {
+    opacity: 0;
+  }
+  .js-anim main > section.est-visible,
+  .js-anim .carte.est-visible {
+    opacity: 1;
+    animation: apparition 520ms var(--transition-ease) var(--apparition-delai, 0ms) backwards;
+  }
+  /* Léger décalage entre cartes voisines : effet de vague discret */
+  .js-anim .carte:nth-child(2) { --apparition-delai: 80ms; }
+  .js-anim .carte:nth-child(3) { --apparition-delai: 160ms; }
+  .js-anim .carte:nth-child(4) { --apparition-delai: 240ms; }
+}
+
+/* ----- Micro-interactions au survol (boutons, cartes, WhatsApp) -----
+   Réservées aux appareils à survol réel et aux utilisateurs sans mouvement réduit.
+   Les sélecteurs répétés (ex. .carte.carte.carte) servent uniquement à passer devant les
+   styles scopés d'Astro (.carte[data-astro-cid]), injectés après ce fichier.
+   :not(:focus-visible) préserve l'anneau de focus au clavier. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bouton.bouton.bouton {
+    transition:
+      background-color var(--transition-duration) var(--transition-ease),
+      color var(--transition-duration) var(--transition-ease),
+      box-shadow var(--transition-duration) var(--transition-ease),
+      transform var(--transition-duration) var(--transition-ease);
+  }
+  .bouton.bouton.bouton:hover:not(:focus-visible) {
+    transform: translateY(-2px);
+  }
+  .bouton.bouton.bouton:active {
+    transform: translateY(0);
+  }
+  .bouton--principal.bouton--principal.bouton--principal:hover:not(:focus-visible) {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .carte.carte.carte {
+    transition:
+      box-shadow var(--transition-duration) var(--transition-ease),
+      transform var(--transition-duration) var(--transition-ease),
+      border-color var(--transition-duration) var(--transition-ease);
+  }
+  .carte.carte.carte:hover:not(:focus-within) {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-gold);
+  }
+
+  .whatsapp-flottant.whatsapp-flottant.whatsapp-flottant {
+    transition:
+      transform var(--transition-duration) var(--transition-ease),
+      box-shadow var(--transition-duration) var(--transition-ease);
+  }
+  .whatsapp-flottant.whatsapp-flottant.whatsapp-flottant:hover:not(:focus-visible) {
+    transform: translateY(-3px) scale(1.06);
+    box-shadow: var(--shadow-lg);
+  }
+  .whatsapp-flottant.whatsapp-flottant.whatsapp-flottant:active {
+    transform: translateY(0) scale(1);
+  }
+}

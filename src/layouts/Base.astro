@@ -57,6 +57,13 @@ const policesPrechargees = ['inter-latin-400-normal.woff2', 'cormorant-garamond-
         <link rel="preload" href={`/fonts/${fichier}`} as="font" type="font/woff2" crossorigin />
       ))
     }
+    <!-- Animation d'apparition : la classe js-anim est posée avant le premier rendu (pas de clignotement).
+         Sans ce script, ou avec « mouvement réduit », tout le contenu reste immédiatement visible. -->
+    <script is:inline>
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-anim');
+      }
+    </script>
     <!-- Emplacement réservé à l'agent backend (V11 suivi, V17 SEO technique) : ne rien y mettre ici -->
     <slot name="head" />
   </head>
@@ -70,5 +77,29 @@ const policesPrechargees = ['inter-latin-400-normal.woff2', 'cormorant-garamond-
     <BoutonWhatsApp url={urlWhatsapp} formationSlug={formation?.slug} urlApresResultat={urlApresResultat} langue={langue} />
     {/* Bannière et script de suivi : rendus seulement si un identifiant GA4 ou Pixel existe (src/config/mesure.ts) */}
     {MESURE_ACTIVE && <BanniereCookies langue={langue} />}
+    <!-- Apparition douce au défilement (sections après la bannière et cartes de formations).
+         Uniquement si js-anim est présent ; éléments déjà visibles révélés tout de suite. -->
+    <script is:inline>
+      (() => {
+        if (!document.documentElement.classList.contains('js-anim')) return;
+        const cibles = document.querySelectorAll('main > section:not(:first-child), .carte');
+        if (!cibles.length) return;
+        const io = new IntersectionObserver(
+          (entrees) => {
+            for (const entree of entrees) {
+              if (!entree.isIntersecting) continue;
+              entree.target.classList.add('est-visible');
+              io.unobserve(entree.target);
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.02 },
+        );
+        cibles.forEach((el) => io.observe(el));
+        // Filet de sécurité : si l'utilisateur a déjà défilé (retour arrière, ancre), tout est révélé
+        window.addEventListener('pageshow', () => cibles.forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('est-visible');
+        }));
+      })();
+    </script>
   </body>
 </html>
