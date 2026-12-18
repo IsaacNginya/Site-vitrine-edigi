@@ -275,7 +275,7 @@ const formationsOptions = formations.map((f) => ({
   </section>
 </Base>
 
-<script>
+<script lang="ts">
   // 1. Apparition douce au défilement
   const reduireMouvement = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const elementsAnimes = document.querySelectorAll('.anim-apparition');
@@ -325,7 +325,7 @@ const formationsOptions = formations.map((f) => ({
       (entrees) => {
         entrees.forEach((entree) => {
           if (entree.isIntersecting) {
-            animerCompteur(entree.target as HTMLElement);
+            animerCompteur(entree.target);
             obsCompteurs.unobserve(entree.target);
           }
         });
