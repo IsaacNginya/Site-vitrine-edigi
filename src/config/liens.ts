@@ -1,5 +1,5 @@
 // Fichier unique des liens externes (source de vérité : CLAUDE.md).
-const PLATEFORME = 'https://edigi-learning.lovable.app';
+const PLATEFORME = 'https://edigi-learning.vercel.app';
 
 export const liens = {
   plateforme: PLATEFORME,
