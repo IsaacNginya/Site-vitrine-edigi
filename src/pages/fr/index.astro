@@ -298,8 +298,8 @@ const formationsOptions = formations.map((f) => ({
   }
 
   // 2. Compteurs animés pour les chiffres clés
-  const compteurs = document.querySelectorAll<HTMLElement>('[data-compteur]');
-  const animerCompteur = (el: HTMLElement) => {
+  const compteurs = document.querySelectorAll('[data-compteur]');
+  const animerCompteur = (el) => {
     const texteOriginal = el.dataset.compteur ?? el.textContent ?? '';
     const correspondance = texteOriginal.match(/^([^\d])(\d+)(.)$/);
     if (!correspondance) return;
@@ -311,7 +311,7 @@ const formationsOptions = formations.map((f) => ({
     const duree = 1100;
     const debut = performance.now();
 
-    const etape = (maintenant: number) => {
+    const etape = (maintenant) => {
       const progression = Math.min((maintenant - debut) / duree, 1);
       const valeurCourante = Math.round(cible * (1 - Math.pow(1 - progression, 3)));
       el.textContent = ${prefixe}${valeurCourante}${suffixe};
